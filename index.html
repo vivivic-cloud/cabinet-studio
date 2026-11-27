@@ -5309,7 +5309,7 @@ $('#btnUndo').addEventListener('click', 되돌리기한단계);
 const 조혼부품 = 'https://vivivic-cloud.github.io/vivivic-apps/shared/';
 const 조혼FB = {apiKey:"AIzaSyB9X_hzd2D3goQ7oenK53Pz805P1c7oSqs",authDomain:"vivivic-4b7ef.firebaseapp.com",projectId:"vivivic-4b7ef",
   storageBucket:"vivivic-4b7ef.firebasestorage.app",messagingSenderId:"830175660542",appId:"1:830175660542:web:9054030480c8280af8d8af"};
-const 원장 = { data:null, file:'', loading:null, err:'', sup:'조혼가구' };
+const 원장 = { data:null, file:'', loading:null, err:'', sup:'조혼가구', 등록:null };
 let 고른상품 = null;
 function 스크립트(src){ return new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src;
   sc.onload = ok; sc.onerror = () => { sc.remove(); no(new Error(src)); }; document.head.appendChild(sc); }); }
@@ -5324,13 +5324,22 @@ function 원장읽기(){
     import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-firestore.js')
   ]).then(([, , A, U, F]) => {
     const app = A.getApps().find(a => a.name === 'nrs') || A.initializeApp(조혼FB, 'nrs');
-    return U.signInAnonymously(U.getAuth(app)).then(() => F.getDocs(F.collection(F.getFirestore(app), 발주상품검색.metaPath())));
+    /* 영림원 등록완료 품목 = 입력폼(앱 이름 'erp-input') 로그인을 같이 쓴다(로앤·이룸산업과 같은 길, 읽기만) — erp_items status=완료 · 품명 = 원장 단품명 또는 「T」+단품명 */
+    const 폼 = A.getApps().find(a => a.name === 'erp-input') || A.initializeApp(조혼FB, 'erp-input'), 폼auth = U.getAuth(폼);
+    const 등록 = (폼auth.authStateReady ? 폼auth.authStateReady() : Promise.resolve()).then(() => {
+      if (!폼auth.currentUser || 폼auth.currentUser.isAnonymous) throw new Error('입력폼 로그인 없음');
+      return F.getDocs(F.query(F.collection(F.getFirestore(폼), 'erp_items'), F.where('status', '==', '완료')));
+    }).then(q => { const set = new Set(); q.docs.forEach(d => { const x = d.data() || {}; if (x.ylwGone) return; const n = String(x.name == null ? '' : x.name).trim(); if (n) set.add(n); }); 원장.등록 = set; });
+    return 등록.then(() => U.signInAnonymously(U.getAuth(app))).then(() => F.getDocs(F.collection(F.getFirestore(app), 발주상품검색.metaPath())));
   }).then(snap => {
     const m = 발주상품검색.latestMeta(snap.docs.map(d => d.data()));
     if (!m || !m.downloadURL) throw new Error('원장 엑셀 없음');
     원장.file = m.fileName || '';
     return fetch(m.downloadURL).then(r => { if (!r.ok) throw new Error('원장 엑셀 ' + r.status); return r.arrayBuffer(); });
-  }).then(buf => { 원장.data = 발주상품검색.readSheet(window.XLSX, buf); })
+  }).then(buf => {
+    const 줄 = 발주상품검색.readSheet(window.XLSX, buf), 등록 = 원장.등록;
+    원장.data = 줄.filter((r, i) => i === 0 || (r && (등록.has(String(r[0] == null ? '' : r[0]).trim()) || 등록.has('T' + String(r[0] == null ? '' : r[0]).trim()))));   /* 영림원 등록완료 품목만 */
+  })
     .catch(e => { 원장.err = (e && e.message) || '원장 못 읽음'; 원장.loading = null; console.warn('원장', e); });
   return 원장.loading;
 }
