@@ -5531,7 +5531,8 @@ function 영림원부속읽기(){
   };
   $('#btnMatch').addEventListener('click', () => {
     닫기(); 그리기(); 판.showModal();
-    if (!영림원부속.목록) 영림원부속읽기().then(() => { 그리기(); if (!팝.hidden) 목록그리기(); });
+    const 전목록 = JSON.stringify(영림원부속.목록), 전글 = 영림원부속.글;
+    영림원부속읽기().then(() => { if (JSON.stringify(영림원부속.목록) === 전목록 && 영림원부속.글 === 전글 && 전목록 !== 'null') return; 그리기(); if (!팝.hidden) 목록그리기(); });
   });
   $('#matchX').addEventListener('click', () => 판.close());
   판.addEventListener('close', 닫기);
