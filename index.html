@@ -513,6 +513,8 @@ dialog::backdrop{background:rgba(17,17,16,.4)}
 /* 상품검색 판 (12-03) — 영림원 등록완료 제품명 목록 · 고른 이름 아래에 부속카드 */
 #srchDlg{max-height:90dvh}
 .dlg.sdlg{max-height:90dvh;overflow:auto;-webkit-overflow-scrolling:touch}
+/* 「도면생성」 은 목록을 내려도 머리 바로 밑에 붙어 있다 */
+#srchBar{position:sticky;top:69px;z-index:2;display:flex;flex-direction:column;background:var(--surface);padding-bottom:6px}
 #srchList{display:flex;flex-direction:column}
 #srchList>button{flex:none;min-height:44px;padding:6px 8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;font:inherit;font-size:14px;text-align:left;color:var(--head);word-break:keep-all;overflow-wrap:anywhere;cursor:pointer}
 #srchList>button.on{background:var(--fill2);font-weight:700}
@@ -927,7 +929,7 @@ dialog.phone[open]{display:flex;flex-direction:column}
 <!-- 상품검색 (12-03 사장님 말씀) — 영림원 등록완료 제품명만. 이름을 누르면 그 제품의 부속. -->
 <dialog id="srchDlg"><div class="dlg sdlg">
   <div class="dlghead"><h3>상품검색</h3><button type="button" class="dlgx" id="srchX" aria-label="닫기">×</button></div>
-  <button type="button" id="srchGen" class="primary" disabled>도면생성</button>
+  <div id="srchBar"><button type="button" id="srchGen" class="primary" disabled>도면생성</button></div>
   <p id="srchMsg" role="status" aria-live="polite" hidden></p>
   <div id="srchList"></div>
 </div></dialog>
