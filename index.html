@@ -5779,7 +5779,8 @@ function 새품목만들기(이름, 참, 줄들, 상품){
     if (!고른상품 || !고른상품.parts.length) return;
     상품 = { 이름:고른상품.name, code:고른상품.code, 분류:고른상품.small, 발주처:'' };
     // 두께는 원장 품명의 「…T」 에서만 읽는다(`원장두께`). 엣지필름 이름(「1T」)이 섞이지 않게 마감은 비운다.
-    줄들 = 고른상품.parts.map(p => ({ 부속명:p.부속명, 원장명:p.원장.map(o => o.이름).join(' + '), 마감:'',
+    // 부속명 = 품명의 마지막 「_」 뒤(부속매칭 목록과 같은 길) — 「크림버치_상판」 → 「상판」.
+    줄들 = 고른상품.parts.map(p => ({ 부속명:String(p.부속명).slice(String(p.부속명).lastIndexOf('_') + 1).trim() || p.부속명, 원장명:p.원장.map(o => o.이름).join(' + '), 마감:'',
       w:p.w, d:p.d, 수량:p.수량, 공급처:'', isAmt:true, 짝:'' }));
     $('#genName').textContent = 상품.이름;
     참고칸.innerHTML = `<option value="">참고 품목</option>` + 품목값.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
