@@ -94,6 +94,7 @@ select:focus{border-color:var(--head)}
 .field.gr>.opt{grid-area:옵션}
 .segs{display:flex;gap:6px;min-width:0}
 .segs>.seg{flex:1 1 0;min-width:0}
+#bomBody tr.다름 td{color:#c2410c}
 /* 부속명 단추 — 보이는 글자는 예전 이름표 그대로 둔다 */
 /* 칸을 내려도 줄은 이 단추가 붙잡고 있었다 — 그래서 부속 사이가 안 좁아졌다(사장님 09-30 · 10-03).
    10-03 사장님 말씀 「이제 입력칸의 높이가 줄었으니 **부속간의 간격도 줄여줘**」 로 **입력칸과 같은 23** 이다.
@@ -1915,6 +1916,7 @@ function buildModel(s){
     let x = 안왼;
     중측들.forEach(c => { x += 틈;
       add(c.이름, x, 도어물림, bz + Tbot, c.T, 선반깊이, innerH, [0,-0.55,0], {L:innerH, W:선반깊이, T:c.T, grain:'세로'});
+      const 원 = 원장치수(c); if (원) 규격다름(parts[parts.length-1], 원.L, 원.W);
       x += c.T; });
   }
   // 밴드가 오르내릴 수 있는 칸과, 「걸리는」 자리 (밴드 아랫끝 기준).
@@ -1988,6 +1990,7 @@ function buildModel(s){
   //   짐작으로 더하지 않는다. 그래야 규칙이 늘어도 저절로 맞는다 —
   //   덮기 뒷판(뒤로) · 아웃도어 경첩유격+도어 두께(앞으로) · 측판 내밈(앞으로) 이 다 저절로 들어간다.
   //   **숨긴 것·지운 것은 뺀다** — 실제로 서는 부속만 감싼다.
+  규격입히기(산것, s.품목);
   const 보임 = 산것.filter(p => !p.숨김);
   const 자 = (앞, 뒤) => 보임.length ? +(Math.max(...보임.map(뒤)) - Math.min(...보임.map(앞))).toFixed(3) : 0;
   const 외경 = { W: 자(p => p.x, p => p.x + p.w), D: 자(p => p.y, p => p.y + p.d), H: 자(p => p.z, p => p.z + p.h) };
@@ -2000,6 +2003,35 @@ function buildModel(s){
               고르개와 **같은 자**(`레일맞춤`)를 쓴다 — 깊이가 줄어 못 쓰게 된 레일은 들어가는 가장 긴 것이 된다. */
            레일길이: 서랍칸.length ? 레일맞춤(선반깊이, 규칙.레일길이) : 0,
            서랍칸수: 서랍칸.length };
+}
+
+/* 12-04 사장님 말씀 「영림원 등록완료된 부속의 정보가 정확하게 적용된 도면」 — 도면생성으로 만든 품목(`규격적용`)은
+   부속의 재단 치수를 영림원 규격 그대로 적는다. 놓이는 자리·네모는 관계(외경·관계제어판)대로이고,
+   둘이 0.5 넘게 다르면 `다름` 에 도면 자리 치수를 담는다(부품표가 색으로 보인다). */
+function 규격다름(p, w, d, T){
+  if (!Number.isFinite(w) || !Number.isFinite(d)) return;
+  const 곧 = Math.abs(w - p.cut.L) + Math.abs(d - p.cut.W), 뒤 = Math.abs(d - p.cut.L) + Math.abs(w - p.cut.W);
+  const L = 곧 <= 뒤 ? w : d, W = 곧 <= 뒤 ? d : w;
+  if (Math.abs(L - p.cut.L) > 0.5 || Math.abs(W - p.cut.W) > 0.5) p.다름 = `${+p.cut.L.toFixed(1)} × ${+p.cut.W.toFixed(1)}`;
+  p.cut = { ...p.cut, L, W, T:Number.isFinite(T) ? T : p.cut.T };
+}
+function 규격입히기(parts, 품){
+  const 새 = 새품목들.find(y => y.이름 === 품);
+  if (!새 || !새.규격적용) return;
+  const 남은 = {};
+  새.짝.forEach(r => { if (!r.짝 || r.짝 === '새 부속' || r.짝.startsWith('만든:')) return;
+    const 쪽 = (/([LR])$/.exec(String(r.부속명).trim()) || [])[1];
+    for (let i = 0, n = Math.max(1, Math.round(Number(r.수량) || 1)); i < n; i++) (남은[r.짝] = 남은[r.짝] || []).push({ r, 쪽 }); });
+  const 마지막 = {};
+  parts.forEach(p => {
+    const 본 = 본이름(p.name, 품), 줄 = 남은[본];
+    if (!줄) return;
+    let i = 줄.findIndex(x => p.쪽 && x.쪽 === p.쪽); if (i < 0) i = 0;
+    const x = 줄.length ? 줄.splice(i, 1)[0] : 마지막[본];
+    if (!x) return;
+    마지막[본] = x;
+    규격다름(p, x.r.w, x.r.d, 원장두께(x.r));
+  });
 }
 
 /* ───────── 2D 도면: 프리미티브 생성 (SVG·DXF 공용) ───────── */
@@ -2267,6 +2299,7 @@ function bomRows(m){
     const 갈 = 쪽갈림(p), k = `${p.name}|${p.cut.L}|${p.cut.W}|${p.cut.T}` + (갈 ? `|${p.쪽}` : '');
     // 결은 사장님이 켠 것만 적는다 — 안 켰으면 빈칸이다(§4.96)
     if (!map.has(k)) map.set(k, {name:p.name, 쪽:갈 ? p.쪽 : undefined, qty:0, 비고: (홈글 && 홈부속.includes(p.name)) ? 홈글 : '', ...p.cut, grain:결표기(본이름(p.name))});
+    if (p.다름) map.get(k).다름 = p.다름;
     map.get(k).qty += 1 + (p.더 || 0);
   });
   // 만든 부속 — 재단은 선반과 같은 규칙(내부 폭 × 몸통 깊이)을 쓴다. 자리 규칙은 아직 없다.
@@ -3759,7 +3792,7 @@ function update(){
   pidKey = m.parts.map(p => `${p.name}|${p.cut.L}|${p.cut.W}|${p.cut.T}`);
   const 비고있나 = rows.some(r => r.비고);        // 뒷판을 끼울 때만 「비고」 칸이 생긴다
   $('#bomHead').innerHTML = '<tr><th>부품</th><th>수량</th><th>결 길이</th><th>결 폭</th><th>두께</th><th>결</th>' + (비고있나 ? '<th>비고</th>' : '') + '</tr>';
-  $('#bomBody').innerHTML = rows.map(r => `<tr data-key="${r.name}|${r.L}|${r.W}|${r.T}"><td>${esc(표시(r.name, undefined, r.쪽))}</td><td class="mono">${r.qty}</td><td class="mono">${fmt(r.L)}</td><td class="mono">${fmt(r.W)}</td><td class="mono">${r.T}</td><td class="grain">${r.grain}</td>` + (비고있나 ? `<td class="mono">${esc(r.비고 || '')}</td>` : '') + `</tr>`).join('');
+  $('#bomBody').innerHTML = rows.map(r => `<tr data-key="${r.name}|${r.L}|${r.W}|${r.T}"${r.다름 ? ` class="다름" title="도면 자리 ${esc(r.다름)}"` : ''}><td>${esc(표시(r.name, undefined, r.쪽))}</td><td class="mono">${r.qty}</td><td class="mono">${fmt(r.L)}</td><td class="mono">${fmt(r.W)}</td><td class="mono">${r.T}</td><td class="grain">${r.grain}</td>` + (비고있나 ? `<td class="mono">${esc(r.비고 || '')}</td>` : '') + `</tr>`).join('');
   const area = {}; rows.forEach(r => area[r.T] = (area[r.T]||0) + r.qty*r.L*r.W/1e6);
   $('#bomFoot').textContent = `총 ${rows.reduce((a,r)=>a+r.qty,0)}개`;
   $('#stPitch').textContent = (state.shelves + m.이동단) ? fmt(m.pitch) + ' mm' : fmt(m.innerH) + ' mm';
@@ -5610,7 +5643,7 @@ function 생성단추(){ const b = $('#srchGen'); if (b) b.disabled = !(고른�
    차례 — ① 참고 품목(지금 있는 품목 이름 고르개) ② 원장 부속마다 짝(참고 품목의 부속 · 「새 부속」 · 비움=안 씀)
    ③ 「만들기」 — 참고 품목의 곳간 일곱을 **글 그대로** 새 품목 칸으로 베끼고(서랍장 첫 베끼기와 같은 길 · §4.9876),
       그 품목으로 바꾼 뒤 원장 값으로 두께·외경·수량을 넣는다. 짝마다 무엇을 넣는지는 `원장넣기` 한 자리다.
-   ⚠ **짝을 저절로 고르지 않는다** — 사장님이 고르신다(말씀에 「자동」 이 없다). 비워 둔 부속은 도면에 안 쓴다. */
+   짝은 참고 품목을 고르면 `자동짝` 이 채운다(12-04 사장님 말씀) — 고쳐 고를 수 있고, 「—」 로 비운 부속은 안 쓴다. */
 const 짝본 = ['측판','상판','하판','고정선반','이동선반','문짝','전면밴드','뒷판','서랍재W','서랍재D','서랍바닥'];
 const 짝두께 = { 측판:'Tside', 상판:'Ttop', 하판:'Tbot', 고정선반:'Tshelf', 이동선반:'Tshelf2', 문짝:'Tdoor',
                  전면밴드:'Tplinth', 뒷판:'TB', 서랍재W:'Tsw', 서랍재D:'Tsd', 서랍바닥:'Tsb' };
@@ -5623,6 +5656,25 @@ function 참고부속(참){
   if (참 === 지금품목) 만든 = 만든부속;
   (Array.isArray(만든) ? 만든 : []).forEach(c => { if (c && c.이름) 목록.push({ 값:'만든:' + c.이름, 글:c.이름 }); });
   return 목록;
+}
+/* 12-04 사장님 말씀 「부속매칭에 맞게 보드선택에 적용 · 매칭 안 된 부속은 해당 부속명으로」.
+   참고 품목의 `부속짝`(NRS → 영림원)을 거꾸로 읽고, 없으면 이름이 같은 부속(측판·도어는 뒤의 L·R 허용). 그 밖은 「새 부속」. */
+function 자동짝(참, 부속명){
+  const 이름 = String(부속명 || '').replace(/\s/g, '');
+  if (!이름) return '새 부속';
+  const 값들 = new Set(참고부속(참).map(o => o.값)), m = 부속짝[참] || {};
+  for (const k of Object.keys(m)){
+    if (String(m[k]).replace(/\s/g, '') !== 이름) continue;
+    const 본 = k.replace(/ [RL]$/, '');
+    if (값들.has(본)) return 본;
+    if (값들.has('만든:' + 본)) return '만든:' + 본;
+  }
+  for (const o of 참고부속(참)){
+    const 본 = o.값.replace(/^만든:/, ''), 글들 = [본, o.글].map(x => x.replace(/\s/g, ''));
+    if (글들.includes(이름)) return o.값;
+    if ((본 === '측판' || 본 === '문짝') && 글들.some(g => 이름 === g + 'L' || 이름 === g + 'R')) return o.값;
+  }
+  return '새 부속';
 }
 // 원장 값을 지금 품목(방금 만든 새 품목)에 넣는다. 짝마다 하나씩 — 넣는 자리는 여기 한 곳이다.
 function 원장넣기(줄들){
@@ -5660,6 +5712,36 @@ function 원장넣기(줄들){
   if (수.문짝 !== undefined) state.doors = Math.max(0, Math.min((품목이름[본] || {}).문짝 === '마이다' ? 8 : 2, Math.round(수.문짝)));
   if (규칙.이름) delete 규칙.이름;          // 참고 품목의 품목구분명이 새 품목 이름을 덮지 않게
 }
+/* 12-04 「해당 부속이 모두 적용되도록」 — 제품에 없는 참고 품목 부속은 보드선택과 도면에서 뺀다.
+   빼는 길은 줄의 × 와 같다(`손질.지움` · `지난부속`) — 「부속추가」 로 되살아난다. 쓴 부속의 이름은 영림원 이름으로 보인다. */
+function 없는부속빼기(줄들, 참){
+  const 쓴 = new Set(줄들.map(r => r.짝).filter(Boolean));
+  만든부속.filter(c => !c.새 && !쓴.has('만든:' + c.이름)).forEach(c => {
+    지난부속 = [...지난부속.filter(x => x.이름 !== c.이름), { ...c }]; });
+  만든부속 = 만든부속.filter(c => c.새 || 쓴.has('만든:' + c.이름));
+  const 없음 = 짝본.filter(n => !품목밖(n) && !쓴.has(n));
+  const 둔 = 손질; 손질 = { 숨김:[], 지움:[], 복제:{} };
+  let 전체 = null; try { 전체 = buildModel(state); } finally { 손질 = 둔; }
+  없음.forEach(n => { const 이름 = 부속이름(n);
+    [`${이름}@짝:0`, ...전체.parts.filter(p => p.name === 이름).map(p => p.단열쇠 || 자리(p))]
+      .forEach(k => { if (!손질.지움.includes(k)) 손질.지움.push(k); }); });
+  // 있는 부속에 남아 있던 참고 품목의 지움·숨김은 푼다 — 제품의 부속은 모두 서야 한다.
+  const 있음 = new Set([...쓴].map(n => 부속이름(n)));
+  손질.지움 = 손질.지움.filter(k => !있음.has(k.split('@')[0]));
+  손질.숨김 = 손질.숨김.filter(k => !있음.has(k.split('@')[0]));
+  // 셈에서도 없앤다 — 없는 선반이 칸 나눔을 차지하지 않게. 전면밴드가 없으면 하판은 바닥(임시).
+  if (!쓴.has('고정선반')) state.shelves = 0;
+  if (!쓴.has('이동선반')) state.shelvesM = 0;
+  if (!쓴.has('문짝')) state.doors = 0;
+  if (!쓴.has('전면밴드')) state.plinth = 0;
+  const m = { ...(부속짝[참] || {}) }, 이름들 = {};
+  줄들.forEach(r => { if (!짝본.includes(r.짝) || !r.부속명) return;
+    const 이름 = String(r.부속명).trim(), 쪽 = (/([LR])$/.exec(이름) || [])[1];
+    (쪽있는본(r.짝) ? (쪽 ? [`${r.짝} ${쪽}`] : [`${r.짝} R`, `${r.짝} L`]) : [r.짝])
+      .forEach(k => (이름들[k] = 이름들[k] || new Set()).add(이름)); });
+  Object.keys(이름들).forEach(k => { if (이름들[k].size === 1) m[k] = [...이름들[k]][0]; else delete m[k]; });
+  부속짝[state.품목] = m; 짝저장();
+}
 function 새품목만들기(이름, 참, 줄들, 상품){
   let 새 = 이름 || '새 품목', n = 2;
   while (품목값.includes(새)) 새 = `${이름} (${n++})`;
@@ -5668,12 +5750,13 @@ function 새품목만들기(이름, 참, 줄들, 상품){
     ['규칙','부속','손질','지난부속','결','상태','엣지'].forEach(k => {
       const v = localStorage.getItem(칸(k, 참)); if (v !== null) localStorage.setItem(칸(k, 새), v); });
   } catch (e) {}
-  새품목들.push({ 이름:새, 참고:참, 상품, 짝:줄들.map(r => ({ 부속명:r.부속명, 원장명:r.원장명, 마감:r.마감,
+  새품목들.push({ 이름:새, 참고:참, 상품, 규격적용:true, 짝:줄들.map(r => ({ 부속명:r.부속명, 원장명:r.원장명, 마감:r.마감,
     w:r.w, d:r.d, 수량:r.수량, 공급처:r.공급처, 짝:r.짝 })) });
   품목값.push(새);
   try { localStorage.setItem(곳간 + '.새품목', JSON.stringify(새품목들)); } catch (e) {}
   품목바꾸기(새);
   원장넣기(줄들);
+  없는부속빼기(줄들, 참);
   마지막한벌 = 한벌();                      // 원장을 넣은 이 모습이 새 품목의 첫 걸음이다
   담기(); 품목고르개맞추기(); 부속그리기(); 결단추갱신(); update(); 상태칸맞추기();
   return 새;
@@ -5704,7 +5787,7 @@ function 새품목만들기(이름, 참, 줄들, 상품){
     $('#srchDlg').close();
     판.showModal();
   });
-  참고칸.addEventListener('change', () => { 줄들.forEach(r => r.짝 = ''); 카드그리기(); });
+  참고칸.addEventListener('change', () => { 줄들.forEach(r => r.짝 = 참고칸.value ? 자동짝(참고칸.value, r.부속명) : ''); 카드그리기(); });
   칸들.addEventListener('change', e => { const el = e.target.closest('select[data-gi]'); if (el) 줄들[+el.dataset.gi].짝 = el.value; });
   만듦.addEventListener('click', () => {
     if (!참고칸.value) return;
