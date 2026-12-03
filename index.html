@@ -95,6 +95,7 @@ select:focus{border-color:var(--head)}
 .segs{display:flex;gap:6px;min-width:0}
 .segs>.seg{flex:1 1 0;min-width:0}
 #bomBody tr.다름 td{color:#c2410c}
+.params .field.없는줄>:not(.opt){opacity:.4}
 /* 부속명 단추 — 보이는 글자는 예전 이름표 그대로 둔다 */
 /* 칸을 내려도 줄은 이 단추가 붙잡고 있었다 — 그래서 부속 사이가 안 좁아졌다(사장님 09-30 · 10-03).
    10-03 사장님 말씀 「이제 입력칸의 높이가 줄었으니 **부속간의 간격도 줄여줘**」 로 **입력칸과 같은 23** 이다.
@@ -3811,6 +3812,7 @@ function update(){
   표값갱신();
   비활성갱신();                                                    // 지운 줄을 「비활성 부속」 으로 (사장님 말씀 09-22)
   이름칸갱신();                                                    // 품목마다 이름표·사이즈 칸 (사장님 말씀 10-02)
+  제품줄갱신();                                                    // 이름칸갱신 뒤 — 제품 부속 이름을 덮어쓰지 않게
   지우기단추갱신();                                                // 두께 줄의 × 상태 (사장님 말씀 09-17)
   보링고르개맞추기();                                              // 11-02 — 품목·되돌리기를 따라온다 (§4.98270)
   결단추갱신();                                                    // 두께 줄의 결 방향 단추 (사장님 말씀 09-22)
@@ -5105,11 +5107,45 @@ function 비활성갱신(){
   // 그 품목에 발생하지 않는 부속은 줄째 안 보인다 — 지움·숨김 손질과 **섞지 않는다**
   // (사장님이 수납장에서 지워 두신 것이 서랍장에 묻으면 안 된다).
   document.querySelectorAll('.params .field[data-home]').forEach(줄 => {
-    줄.style.display = (품목밖(줄.dataset.part) || 죽은.has(부속이름(줄.dataset.part))) ? 'none' : '';
+    /* 12-04 사장님 말씀 「부속매칭에서 매칭된 부속명은 보드선택의 부속으로 계속 유지」 — 제품에 없어도(지워졌어도)
+       줄은 남기고 흐리게만 한다. 도면에는 세우지 않는다. */
+    const 본 = 줄.dataset.part, m = 부속짝[state.품목] || {}, 없다 = 죽은.has(부속이름(본));
+    const 매칭 = !!(m[본] || m[본 + ' R'] || m[본 + ' L']);
+    줄.style.display = (품목밖(본) || (없다 && !매칭)) ? 'none' : '';
+    줄.classList.toggle('없는줄', 없다 && 매칭);
   });
   // 10-05 — 서랍이 없는 품목에서는 「서랍설정」 메뉴도 없다. 아무것도 안 가리키는 메뉴를 두지 않는다.
   const 서랍칸보임 = $('#drawerSetBox');
   if (서랍칸보임) 서랍칸보임.style.display = 품목밖('서랍재W') ? 'none' : '';
+}
+/* 12-04 사장님 말씀 「일단 보드선택에 제품으로부터 온 부속이 모두 나타나야」 — 도면생성 품목(`규격적용`)에서
+   붙박이 한 줄에 제품 부속이 여럿 걸리면(측판L·측판R …) 부속마다 한 줄씩 보인다. 첫 줄 = 붙박이 줄, 나머지 = 따름 줄
+   (두께·상세옵션은 같은 붙박이 것). */
+function 제품줄갱신(){
+  document.querySelectorAll('.params .field.따름').forEach(e => e.remove());
+  const 새 = 새품목들.find(y => y.이름 === state.품목);
+  if (!새 || !새.규격적용) return;
+  document.querySelectorAll('.params .field[data-home]').forEach(줄 => {
+    const 본 = 줄.dataset.part, 이름표 = 줄.querySelector('.pname'), 칸 = 줄.querySelector('.two [data-key]');
+    const 이름들 = [...new Set(새.짝.filter(r => r.짝 === 본 && r.부속명).map(r => String(r.부속명).trim()))];
+    if (!이름들.length || !이름표) return;
+    이름표.textContent = 이름들[0];
+    let 뒤 = 줄;
+    이름들.slice(1).forEach(이름 => {
+      const 따 = document.createElement('div'); 따.className = 'field gr 따름';
+      따.innerHTML = `<button type="button" class="pname">${esc(이름)}</button><div class="two"></div>`;
+      따.querySelector('.pname').addEventListener('click', e => { e.stopPropagation(); 이름표.click(); });
+      if (칸){
+        const 벌 = 칸.cloneNode(true); 벌.removeAttribute('id'); 벌.removeAttribute('data-key'); 벌.removeAttribute('name');
+        벌.value = 칸.value; 벌.setAttribute('aria-label', `${이름} 두께`);
+        const 옮김 = e => { e.stopPropagation(); 칸.value = 벌.value;
+          칸.dispatchEvent(new Event('input', { bubbles:true })); 칸.dispatchEvent(new Event('change', { bubbles:true })); };
+        벌.addEventListener('input', e => e.stopPropagation()); 벌.addEventListener('change', 옮김);
+        따.querySelector('.two').appendChild(벌);
+      }
+      뒤.after(따); 뒤 = 따;
+    });
+  });
 }
 function 지우기단추갱신(){
   const 선것 = new Set((모델 && 모델.parts ? 모델.parts : []).map(p => p.name));
