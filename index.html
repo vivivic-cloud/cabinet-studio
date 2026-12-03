@@ -5506,7 +5506,7 @@ function 보드두께모으기(){
 
 /* ───────── 부속매칭 (11-27 사장님 말씀) ─────────
    「NRS 에 임시로 현재 적용된 부속이름 영림원과 매칭시킬 수 있는 메뉴 … 선택목록은 영림원 품목등록쪽에서 받아올 수 있어」
-   목록 = 입력폼(앱 이름 'erp-input' 로그인을 같이 쓴다) `erp_items` 중 status=완료 · 품목자산분류(asset)=반제품 · ylwGone 아님.
+   목록 = 입력폼(앱 이름 'erp-input' 로그인을 같이 쓴다) `erp_items` 중 status=완료 · 품목자산분류(asset)=반제품 · ylwGone 아님 · 품목상태(state) 「폐기」 아님(12-04).
    이름 = 품명 마지막 「_」 뒤(발주역입력/부속명통일.js 와 같은 길 — 부속명은 품명의 꼬리다). 읽기만 한다 · 금액 칸은 안 꺼낸다.
    고르면 `부속짝` 에 담고 `표시()` 가 그 이름을 낸다 · 비우면 원래 이름. */
 const 영림원부속 = { 목록:null, 읽는중:null, 글:'' };
@@ -5523,7 +5523,7 @@ function 영림원부속읽기(){
       });
     }).then(q => {
       const set = new Set();
-      q.docs.forEach(d => { const x = d.data() || {}; if (x.ylwGone || String(x.asset || '').trim() !== '반제품') return;
+      q.docs.forEach(d => { const x = d.data() || {}; if (x.ylwGone || String(x.asset || '').trim() !== '반제품' || String(x.state || '').trim() === '폐기') return;
         const n = String(x.name == null ? '' : x.name), i = n.lastIndexOf('_'), t = (i >= 0 ? n.slice(i + 1) : '').trim(); if (t) set.add(t); });
       영림원부속.목록 = [...set].sort((a, b) => a.localeCompare(b, 'ko'));
     }).catch(e => { 영림원부속.글 = (e && e.message) || '못 읽음'; console.warn('영림원부속', e); })
