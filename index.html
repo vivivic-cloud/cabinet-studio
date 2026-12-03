@@ -510,10 +510,15 @@ dialog{border:1px solid var(--line);border-radius:20px;background:var(--surface)
   font-size:20px;line-height:1;color:var(--ink3)}
 .dlgx:hover{background:var(--fill2);color:var(--head)}
 dialog::backdrop{background:rgba(17,17,16,.4)}
-/* 조혼가구 상품검색 판 (11-02) — 판은 굴러가고 틀(iframe) 높이는 틀 안에서 제가 맞춘다(발주상품고르기.html) */
+/* 상품검색 판 (12-03) — 영림원 등록완료 제품명 목록 · 고른 이름 아래에 부속카드 */
 #srchDlg{max-height:90dvh}
 .dlg.sdlg{max-height:90dvh;overflow:auto;-webkit-overflow-scrolling:touch}
-#srchFrame{display:block;flex:none;width:100%;height:420px;border:0;background:transparent}
+#srchList{display:flex;flex-direction:column}
+#srchList>button{flex:none;min-height:44px;padding:6px 8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;font:inherit;font-size:14px;text-align:left;color:var(--head);word-break:keep-all;overflow-wrap:anywhere;cursor:pointer}
+#srchList>button.on{background:var(--fill2);font-weight:700}
+#srchList>button small{margin-left:6px;color:var(--ink3);font-weight:400}
+#srchParts{display:flex;flex-direction:column;gap:8px;padding:8px 0}
+#srchParts .gcard{grid-template-columns:minmax(0,1fr);gap:2px;overflow-wrap:anywhere}
 /* 도면생성 설문 판 (11-02) — 참고 품목 고르개 하나 + 원장 부속마다 짝 고르개 하나. 고르개는 품목 고르개와 같은 44px */
 #srchGen{min-height:44px}
 #genDlg{max-height:90dvh;width:min(560px,calc(100vw - 24px))}
@@ -919,13 +924,12 @@ dialog.phone[open]{display:flex;flex-direction:column}
   </div>
 </div></dialog>
 
-<!-- 조혼가구 상품검색 (11-02 사장님 말씀) — 검색칸·부속카드는 vivivic-apps 공용 부품을 그대로 띄운다. 여기서 그리지 않는다. -->
+<!-- 상품검색 (12-03 사장님 말씀) — 영림원 등록완료 제품명만. 이름을 누르면 그 제품의 부속. -->
 <dialog id="srchDlg"><div class="dlg sdlg">
   <div class="dlghead"><h3>상품검색</h3><button type="button" class="dlgx" id="srchX" aria-label="닫기">×</button></div>
-  <select id="srchSup" aria-label="발주처"></select>
   <button type="button" id="srchGen" class="primary" disabled>도면생성</button>
   <p id="srchMsg" role="status" aria-live="polite" hidden></p>
-  <iframe id="srchFrame" title="상품검색"></iframe>
+  <div id="srchList"></div>
 </div></dialog>
 
 <!-- 단가관리 (11-09 사장님 말씀) — 도면에 쓰인 보드 두께마다 단가 한 칸. 금액 셈은 아직 없다. -->
@@ -5351,78 +5355,102 @@ $('#btnUndo').addEventListener('click', 되돌리기한단계);
   addEventListener('keydown', e => { if (e.key === 'Escape' && 판.open){ e.preventDefault(); 닫기(); } });
 })();
 
-/* ───────── 조혼가구 상품검색 (11-02 사장님 말씀) ─────────
-   사장님 말씀: 「… 이프로그램에서 조혼가구 상품검색을 통해서 검색이 되게 해주고 검색된 부속이 나타나게 해줘」
-   **베끼지 않는다** — 조혼가구와 같은 공용 부품(vivivic-apps/shared)을 그대로 부른다. 영림원외주입력 psLoad·psBox 가 본보기다.
-     · 원장 읽기 — shared/발주상품검색.js 의 metaPath·latestMeta·readSheet (파이어스토어 excel_metadata 의 가장 늦은 원장 엑셀 · 익명 로그인)
-     · 검색칸·부속카드 — shared/발주상품고르기.html 을 틀(iframe)로 띄워 `발주상품고르기보기.열기(원장, 발주처)`
-   ⚠ 틀 안을 부르려면 **같은 출처**여야 한다 — 배포(vivivic-cloud.github.io)에서는 NRS 와 vivivic-apps 가 같은 출처다.
-   ⚠ 읽기만 한다. 금액 칸은 꺼내지 않는다(발주상품검색.js 머리 주석). 처음 열 때만 불러온다 — NRS 여는 길은 안 느려진다.
-   고른 상품은 `고른상품`(pick 결과 · 풀리면 null)에 둔다 — 도면 자동생성(다음 지시)이 여기서 이어받는다. */
-const 조혼부품 = 'https://vivivic-cloud.github.io/vivivic-apps/shared/';
+/* ───────── 상품검색 (12-03 사장님 말씀) ─────────
+   「영림원에 등록완료된 제품의 부속정보를 제품명별로 NRS 에 불러와 주세요」 · 「상품검색에 나타나게 해주면 되겠네요」
+   「기존의 검색 품목논리는 적용하지 않습니다 영림원에 등록완료된 제품명만 보여주면 됩니다」 — 원장 엑셀·공용 고르개(발주처·ING단품명·카테고리)는 안 쓴다.
+   목록 = 입력폼 `erp_items` status=완료 · 품목자산분류(asset)=제품 · ylwGone 아님.
+   부속 = 입력폼 「조립발주」 `hqParts()` 와 **같은 셈** — `erp_boms`(pcode=제품 품번) 하위 줄 중 완료 반제품만, 원장·엣지필름은 `erp_itemmats` 재단·엣지 줄의 원자재.
+   읽기만 한다 · 금액 칸은 안 꺼낸다 · 창을 열 때마다 다시 읽는다. 로그인은 입력폼(앱 이름 'erp-input')과 같이 쓴다. */
 const 조혼FB = {apiKey:"AIzaSyB9X_hzd2D3goQ7oenK53Pz805P1c7oSqs",authDomain:"vivivic-4b7ef.firebaseapp.com",projectId:"vivivic-4b7ef",
   storageBucket:"vivivic-4b7ef.firebasestorage.app",messagingSenderId:"830175660542",appId:"1:830175660542:web:9054030480c8280af8d8af"};
-const 원장 = { data:null, file:'', loading:null, err:'', sup:'조혼가구', 등록:null };
-let 고른상품 = null;
-function 스크립트(src){ return new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = src;
-  sc.onload = ok; sc.onerror = () => { sc.remove(); no(new Error(src)); }; document.head.appendChild(sc); }); }
-function 원장읽기(){
-  if (원장.data) return Promise.resolve();
-  if (원장.loading) return 원장.loading;
-  원장.err = '';
+const 영림원상품 = { 자료:null, 읽는중:null, 글:'' };
+let 고른상품 = null;                         // { code, name, small, parts:[…] } · 안 골랐으면 null
+const 다듬 = x => String(x == null ? '' : x).trim();
+const 영림원삭제 = r => !!(r && r.ylwGone && r.status === '완료');          // 입력폼 ylwGone() 그대로
+const 차수 = v => { const t = 다듬(v); return /^\d$/.test(t) ? '0' + t : t; };   // 입력폼 verPad() 그대로
+function 영림원상품읽기(){
+  if (영림원상품.읽는중) return 영림원상품.읽는중;
+  영림원상품.글 = '';
   const V = 'https://www.gstatic.com/firebasejs/11.2.0/';
-  원장.loading = Promise.all([
-    window.발주상품검색 ? null : 스크립트(조혼부품 + encodeURIComponent('발주상품검색') + '.js'),
-    window.XLSX ? null : 스크립트('https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js'),
-    import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-firestore.js')
-  ]).then(([, , A, U, F]) => {
-    const app = A.getApps().find(a => a.name === 'nrs') || A.initializeApp(조혼FB, 'nrs');
-    /* 영림원 등록완료 품목 = 입력폼(앱 이름 'erp-input') 로그인을 같이 쓴다(로앤·이룸산업과 같은 길, 읽기만) — erp_items status=완료 · 품명 = 원장 단품명 또는 「T」+단품명 */
-    const 폼 = A.getApps().find(a => a.name === 'erp-input') || A.initializeApp(조혼FB, 'erp-input'), 폼auth = U.getAuth(폼);
-    const 등록 = (폼auth.authStateReady ? 폼auth.authStateReady() : Promise.resolve()).then(() => {
-      if (!폼auth.currentUser || 폼auth.currentUser.isAnonymous) throw new Error('입력폼 로그인 없음');
-      return F.getDocs(F.query(F.collection(F.getFirestore(폼), 'erp_items'), F.where('status', '==', '완료')));
-    }).then(q => { const set = new Set(); q.docs.forEach(d => { const x = d.data() || {}; if (x.ylwGone) return; const n = String(x.name == null ? '' : x.name).trim(); if (n) set.add(n); }); 원장.등록 = set; });
-    return 등록.then(() => U.signInAnonymously(U.getAuth(app))).then(() => F.getDocs(F.collection(F.getFirestore(app), 발주상품검색.metaPath())));
-  }).then(snap => {
-    const m = 발주상품검색.latestMeta(snap.docs.map(d => d.data()));
-    if (!m || !m.downloadURL) throw new Error('원장 엑셀 없음');
-    원장.file = m.fileName || '';
-    return fetch(m.downloadURL).then(r => { if (!r.ok) throw new Error('원장 엑셀 ' + r.status); return r.arrayBuffer(); });
-  }).then(buf => {
-    const 줄 = 발주상품검색.readSheet(window.XLSX, buf), 등록 = 원장.등록;
-    원장.data = 줄.filter((r, i) => i === 0 || (r && (등록.has(String(r[0] == null ? '' : r[0]).trim()) || 등록.has('T' + String(r[0] == null ? '' : r[0]).trim()))));   /* 영림원 등록완료 품목만 */
-  })
-    .catch(e => { 원장.err = (e && e.message) || '원장 못 읽음'; 원장.loading = null; console.warn('원장', e); });
-  return 원장.loading;
+  영림원상품.읽는중 = Promise.all([import(V + 'firebase-app.js'), import(V + 'firebase-auth.js'), import(V + 'firebase-firestore.js')])
+    .then(([A, U, F]) => {
+      const 폼 = A.getApps().find(a => a.name === 'erp-input') || A.initializeApp(조혼FB, 'erp-input'), au = U.getAuth(폼);
+      return (au.authStateReady ? au.authStateReady() : Promise.resolve()).then(() => {
+        if (!au.currentUser || au.currentUser.isAnonymous) throw new Error('입력폼 로그인 없음');
+        return Promise.all(['erp_items', 'erp_boms', 'erp_itemmats', 'erp_materials']
+          .map(c => F.getDocs(F.collection(F.getFirestore(폼), c)).then(q => q.docs.map(d => d.data() || {}))));
+      });
+    }).then(([items, boms, itemmats, materials]) => { 영림원상품.자료 = { items, boms, itemmats, materials }; })
+    .catch(e => { 영림원상품.글 = (e && e.message) || '못 읽음'; console.warn('영림원상품', e); })
+    .then(() => { 영림원상품.읽는중 = null; });
+  return 영림원상품.읽는중;
+}
+const 완료제품 = () => ((영림원상품.자료 || {}).items || [])
+  .filter(x => x.status === '완료' && !영림원삭제(x) && 다듬(x.asset) === '제품' && 다듬(x.name))
+  .sort((a, b) => 다듬(a.name).localeCompare(다듬(b.name), 'ko') || 다듬(a.code).localeCompare(다듬(b.code)));
+/* 한 제품의 부속 — 입력폼 hqParts() 의 셈. 거기에 NRS 도면이 쓰는 품번·규격·소요량·원장 품명을 같이 든다.
+   규격 「가*세」 = 원장 재단W*재단D 와 같은 차례(상판 = 폭*깊이 · 측판 = 높이*깊이). 꼴이 다르면 w·d 를 비운다. */
+function 제품부속(제품){
+  const D = 영림원상품.자료, c = 다듬(제품.code); if (!D || !c) return [];
+  const ds = D.boms.filter(d => d.status !== '오류' && !영림원삭제(d) && 다듬(d.pcode) === c)
+    .sort((a, b) => 차수(a.pver) < 차수(b.pver) ? -1 : 차수(a.pver) > 차수(b.pver) ? 1 : (다듬(a.proc) < 다듬(b.proc) ? -1 : 1));
+  const 반제품 = cc => D.items.find(x => 다듬(x.code) === cc && 다듬(x.asset) === '반제품' && x.status === '완료' && !영림원삭제(x));
+  const 자재 = cc => D.materials.find(x => 다듬(x.code) === cc && x.status !== '오류' && !영림원삭제(x));
+  const 앞이름 = [다듬(제품.name)].concat(D.items.filter(x => 다듬(x.code) === c && x.status !== '오류').map(x => 다듬(x.name)), ds.map(d => 다듬(d.pname)))
+    .filter(Boolean).sort((a, b) => b.length - a.length);
+  const 짧게 = n => { for (const p of 앞이름) if (n.startsWith(p)){ const r = n.slice(p.length).replace(/^[\s\-_·]+/, ''); if (r) return r; } return n; };
+  const 나온 = [], 봄 = new Set();
+  ds.forEach(d => (d.rows || []).filter(r => r && (다듬(r.ccode) || 다듬(r.cname))).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)).forEach(r => {
+    const it = 반제품(다듬(r.ccode)); if (!it || 봄.has(다듬(it.code))) return; 봄.add(다듬(it.code));
+    const im = D.itemmats.filter(x => 다듬(x.code) === 다듬(it.code) && x.status !== '오류' && !영림원삭제(x)).sort((a, b) => 차수(a.rev) < 차수(b.rev) ? -1 : 1)[0];
+    const 원장 = [], 엣지 = [], 겹 = new Set();
+    ((im && im.mats) || []).forEach(x => { const cc = 다듬(x && x.ccode), m = 자재(cc); if (!m || 다듬(m.asset) !== '원자재') return;
+      const 공 = 다듬(x.proc), o = { 코드:cc, 이름:다듬(m.name), 규격:다듬(m.spec) };
+      if (겹.has(공 + '|' + cc)) return; 겹.add(공 + '|' + cc);
+      if (/^T?재단$/.test(공)) 원장.push(o); else if (/^T?엣지$/.test(공)) 엣지.push(o); });
+    const 규격 = 다듬(it.spec), g = /^(\d+(?:\.\d+)?)\s*\*\s*(\d+(?:\.\d+)?)$/.exec(규격);
+    const qn = Number(r.qn), qd = Number(r.qd), 수량 = qn > 0 && qd > 0 ? qn / qd : 0;
+    나온.push({ 부속명:짧게(다듬(it.name)), 품번:다듬(it.code), 규격, w:g ? Number(g[1]) : NaN, d:g ? Number(g[2]) : NaN,
+      수량, 소요량:수량 ? (qd === 1 ? String(qn) : `${qn}/${qd}`) : '', 원장, 엣지 });
+  }));
+  return 나온;
 }
 (function(){
-  const 판 = $('#srchDlg'), 틀 = $('#srchFrame'), 고르개 = $('#srchSup'), 알림 = $('#srchMsg');
-  let 틀됨 = false, 넘긴발주처 = null;          // 다시 열 때는 넘기지 않는다 — 보던 검색이 그대로 남는다
-  const 넘기기 = () => {
-    let w = null; try { w = 틀.contentWindow; } catch (e) {}
-    if (!틀됨 || !원장.data || !w || !w.발주상품고르기보기 || 넘긴발주처 === 원장.sup) return;
-    넘긴발주처 = 원장.sup;
-    w.발주상품고르기보기.고르면(k => { 고른상품 = k; 생성단추(); });
-    w.발주상품고르기보기.열기(원장.data, 원장.sup);
-  };
-  const 알리기 = () => {
-    const 글 = 원장.err || (원장.data ? '' : '원장 불러오는 중');
-    알림.textContent = 글; 알림.hidden = !글;
-  };
-  틀.addEventListener('load', () => { 틀됨 = !!틀.getAttribute('src'); 넘긴발주처 = null; 넘기기(); });
-  고르개.addEventListener('change', () => { 원장.sup = 고르개.value; 고른상품 = null; 생성단추(); 넘기기(); });
-  $('#btnSrch').addEventListener('click', () => {
-    if (!틀.getAttribute('src')) 틀.src = 조혼부품 + encodeURIComponent('발주상품고르기') + '.html';
-    판.showModal();
-    알리기();
-    원장읽기().then(() => {
-      if (window.발주상품검색 && !고르개.options.length){
-        고르개.innerHTML = 발주상품검색.SUPPLIERS.map(x => `<option value="${esc(x[1])}">${esc(x[0])}</option>`).join('');
-        고르개.value = 원장.sup;
+  const 판 = $('#srchDlg'), 목록 = $('#srchList'), 알림 = $('#srchMsg');
+  let 고른code = null;
+  const 자재줄 = (머리, l) => l.map(o => `<span>${esc([머리, o.코드, o.이름, o.규격].filter(Boolean).join(' · '))}</span>`).join('');
+  const 카드 = p => `<div class="gcard"><div><b>${esc(p.부속명)}</b><span>${esc([p.품번, p.규격, p.소요량].filter(Boolean).join(' · '))}</span>` +
+    `${자재줄('원장', p.원장)}${자재줄('엣지', p.엣지)}</div></div>`;
+  const 그리기 = () => {
+    const 제품 = 완료제품(), 수 = {};
+    제품.forEach(x => { const n = 다듬(x.name); 수[n] = (수[n] || 0) + 1; });
+    고른상품 = null;
+    목록.innerHTML = 제품.map(x => {
+      const code = 다듬(x.code), name = 다듬(x.name), on = code === 고른code;
+      let 아래 = '';
+      if (on){
+        const parts = 제품부속(x);
+        고른상품 = { code, name, small:다듬(x.small), parts };
+        아래 = `<div id="srchParts">${parts.length ? parts.map(카드).join('') : '<span>없음</span>'}</div>`;
       }
-      알리기(); 넘기기();
-    });
+      return `<button type="button" data-code="${esc(code)}" aria-expanded="${on}"${on ? ' class="on"' : ''}>${esc(name)}` +
+        `${수[name] > 1 ? `<small>${esc(code)}</small>` : ''}</button>${아래}`;
+    }).join('');
+    const 글 = 영림원상품.글 || (영림원상품.자료 ? '' : '불러오는 중');
+    알림.textContent = 글; 알림.hidden = !글;
+    생성단추();
+  };
+  목록.addEventListener('click', e => {
+    const b = e.target.closest('button[data-code]'); if (!b) return;
+    고른code = 고른code === b.dataset.code ? null : b.dataset.code;
+    그리기();
+    const 새 = 목록.querySelector('button.on'); if (새) 새.focus({ preventScroll:true });
+  });
+  $('#btnSrch').addEventListener('click', () => {
+    판.showModal();
+    그리기();
+    const 전 = JSON.stringify([영림원상품.자료, 영림원상품.글]);
+    영림원상품읽기().then(() => { if (JSON.stringify([영림원상품.자료, 영림원상품.글]) !== 전) 그리기(); });
   });
   $('#srchX').addEventListener('click', () => 판.close());
 })();
@@ -5556,7 +5584,7 @@ function 영림원부속읽기(){
     const tw = $('#matchTbl').getBoundingClientRect().width; 열.style.width = Math.max(60, Math.min(tw - 60, 끌.w + e.clientX - 끌.x)) + 'px'; });
   document.querySelector('.mtrs').addEventListener('pointerup', () => { 끌 = null; });
 })();
-function 생성단추(){ const b = $('#srchGen'); if (b) b.disabled = !(고른상품 && 고른상품.rowIndexes && 고른상품.rowIndexes.length); }
+function 생성단추(){ const b = $('#srchGen'); if (b) b.disabled = !(고른상품 && 고른상품.parts.length); }
 
 /* ───────── 도면생성 — 고른 상품으로 새 품목을 만든다 (11-02 사장님 말씀) ─────────
    사장님 말씀: 「상품이 선택되면 해당 상품의 이름으로 새로운 품목이 생성되어 … 해당 제품의 원본데이터에 따른 제품의
@@ -5643,16 +5671,17 @@ function 새품목만들기(이름, 참, 줄들, 상품){
     if (!참){ 칸들.innerHTML = ''; return; }
     const 고를 = [{ 값:'', 글:'—' }, ...참고부속(참), { 값:'새 부속', 글:'새 부속' }];
     칸들.innerHTML = 줄들.map((r, i) => `<div class="gcard${r.isAmt ? '' : ' amt0'}"><div><b>${esc(r.부속명 || r.원장명)}</b>` +
-      `<span>${[`${fmt(r.w)} × ${fmt(r.d)}`, r.원장명, r.마감, fmt(r.수량)].filter(v => v && !/정보없음$/.test(v)).map(esc).join(' · ')}</span></div>` +
+      `<span>${[Number.isFinite(r.w) && Number.isFinite(r.d) ? `${fmt(r.w)} × ${fmt(r.d)}` : '', r.원장명, r.마감, fmt(r.수량)].filter(v => v && !/정보없음$/.test(v)).map(esc).join(' · ')}</span></div>` +
       `<select data-gi="${i}" aria-label="${esc(r.부속명 || r.원장명)}">` +
       고를.map(o => `<option value="${esc(o.값)}"${o.값 === r.짝 ? ' selected' : ''}>${esc(o.글)}</option>`).join('') +
       `</select></div>`).join('');
   };
   $('#srchGen').addEventListener('click', () => {
-    if (!고른상품 || !원장.data || !window.발주상품검색) return;
-    // 이름은 검색 목록에 보이던 그 이름(`code`)이다 — `displayName` 은 분류를 이어 붙인 것이라 다르다
-    상품 = { 이름:고른상품.code || 고른상품.displayName, code:고른상품.code, 분류:고른상품.displayName, 발주처:고른상품.supplier };
-    줄들 = 고른상품.rowIndexes.map(i => 발주상품검색.part(원장.data, i)).filter(Boolean).map(p => ({ ...p, 짝:'' }));
+    if (!고른상품 || !고른상품.parts.length) return;
+    상품 = { 이름:고른상품.name, code:고른상품.code, 분류:고른상품.small, 발주처:'' };
+    // 두께는 원장 품명의 「…T」 에서만 읽는다(`원장두께`). 엣지필름 이름(「1T」)이 섞이지 않게 마감은 비운다.
+    줄들 = 고른상품.parts.map(p => ({ 부속명:p.부속명, 원장명:p.원장.map(o => o.이름).join(' + '), 마감:'',
+      w:p.w, d:p.d, 수량:p.수량, 공급처:'', isAmt:true, 짝:'' }));
     $('#genName').textContent = 상품.이름;
     참고칸.innerHTML = `<option value="">참고 품목</option>` + 품목값.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
     카드그리기();
