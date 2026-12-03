@@ -5142,6 +5142,7 @@ function 제품줄갱신(){
           칸.dispatchEvent(new Event('input', { bubbles:true })); 칸.dispatchEvent(new Event('change', { bubbles:true })); };
         벌.addEventListener('input', e => e.stopPropagation()); 벌.addEventListener('change', 옮김);
         따.querySelector('.two').appendChild(벌);
+        const 빈 = 줄.querySelector('.two .x'); if (빈){ const x = document.createElement('span'); x.className = 'x'; x.style.visibility = 'hidden'; x.style.width = 빈.offsetWidth + 'px'; 따.querySelector('.two').appendChild(x); }
       }
       뒤.after(따); 뒤 = 따;
     });
