@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* 10-01 사장님 말씀: 「**부품표는 부품표보기 버튼으로 보이게 해줘 도면에 집중할 수 있도록**」
+/* 10-01 요청
 
      ① 부품표 칸이 화면에서 안 보인다 (3D·2D 두 모드 다)
      ② 머리에 「부품표」 단추가 있고 누르면 판이 열린다 (예전 「크게 보기」 판 그대로)
@@ -90,8 +90,8 @@ const 잠 = ms => new Promise(r => setTimeout(r, ms));
     { const r = await p.evaluate(() => { const d = document.querySelector('.draw').getBoundingClientRect();
         const pg = document.querySelector('#pageBox .page').getBoundingClientRect();
         return [+d.height.toFixed(0), +pg.width.toFixed(0) + '×' + pg.height.toFixed(0)]; });
-      /* 10-03 사장님 말씀(「도면조절 옵션들 … 도면 밖으로」)으로 폰 2D 는 도면에 84vh 를 그대로 주고
-         조절 띠를 그 **아래**에 깐다 — 그래서 칸이 655 → 753 이 되고 A4 가 329×465 → **375×530** 으로 는다. */
+      /* (10-03) 요청(「도면조절 옵션들 … 도면 밖으로」)으로 폰 2D 는 도면에 84vh 를 그대로 주고 조절 띠를 그
+         **아래**에 깐다 칸이 655 → 753 이 되고 A4 가 329×465 → **375×530** 으로 는다. */
       맞나('도면 칸 높이 · A4 한 쪽', r, 폭 === 375 ? [753, '375×530'] : [831, '453×641']); }
 
     맞나('오류', 터짐, []);
