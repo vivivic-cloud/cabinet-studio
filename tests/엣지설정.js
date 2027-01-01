@@ -1,19 +1,16 @@
 #!/usr/bin/env node
-/* 10-06 사장님 말씀: 「**모든 품목에 엣지설정 옵션을 추가해 주세요. … W, D 에대해 각각 0/1/2 … 엣지필름 두께
-   0.45/1/1.5/2 … RT 가공 … 0.5/1/1.5/2 … 이 두가지 설정으로 재단 사이즈라는 중요한 정보가 발생합니다. …
-   도면상 W 800 … 엣지필름 두께가 1mm 이고 W-2, D-2 이고 RT가공이 0.5라면 … 799가 되어야 한다. …
-   0.45 는 편의상 … 0.5로 계산**」
+/* 10-06 요청
 
-     ① **사장님이 드신 보기** — W 800 · 필름 1 · W-2 · D-2 · RT 0.5 → 재단 W **799**  (1순위)
+     ① **사용자가 제시한 예** — W 800 · 필름 1 · W-2 · D-2 · RT 0.5 → 재단 W **799** (1순위)
      ② 면 0·1·2 × 필름 넷 × RT 넷 = **48갈래**가 식과 맞는다 · **0.45 는 0.5 로 센다**
      ③ **기본(W-0 · D-0)이면 재단 줄이 안 뜬다** — 오늘 도면과 한 톨도 안 달라진다
      ④ 두 품목 **모든 부속 판**에 칸 넷(겉 25 · **안 23** · 줄 25) · 「서랍설정」 에는 없다 · 가로 넘침 0
      ⑤ **「저장」 을 눌러야 먹는다** · 「닫기」 는 버린다
      ⑥ 2D 부속 쪽에 「재단 사이즈」 가 뜨고 **3D 우측칸에도 같이** 뜬다 · A4 밖 0
      ⑦ 품목마다 갈라진다 · 새로 열면 그대로 · **깨진 글에도 안 터진다**
-     ⑧ RT 목록에 **「RT없음」(0)** — 10-07 사장님 말씀. 고르면 재단이 필름 두께만큼만 작아진다
-     ⑨ **서랍재D 는 D면에 엣지를 안 한다**(10-09 사장님 말씀) — 한쪽은 마이다와 맞닿고 반대쪽은 안 보이는 자리다.
-        다른 부속 여덟의 기본값은 **10-08 그대로** · 고르개로 고르시면 **그 값이 이긴다**
+     ⑧ RT 목록에 **「RT없음」(0)** — (10-07). 고르면 재단이 필름 두께만큼만 작아진다
+     ⑨ **서랍재D 는 D면에 엣지를 안 한다** (10-09) — 한쪽은 마이다와 맞닿고 반대쪽은 안 보이는 자리다.
+        다른 부속 여덟의 기본값은 **10-08 그대로** · 고르개로 고르면 **그 값이 이긴다**
 
    돌리는 법:  node tests/엣지설정.js
    화면을 보는 시험이라 three.min.js 사본이 있어야 한다(`TH=<경로>`). 없으면 건너뛴다(끝값 0 · §7). */
@@ -82,7 +79,7 @@ const 잠 = ms => new Promise(r => setTimeout(r, ms));
   const 엣지보기 = () => p.evaluate(() => window.__probe.엣지());
   const 재단 = (n, L, W) => p.evaluate(([a,b,c]) => window.__probe.재단(a,b,c), [n,L,W]);
 
-  console.log('① 사장님이 드신 보기 — 800 · 필름 1 · W-2 · D-2 · RT 0.5 → 799');
+  console.log('① 사용자 예시 — 800 · 필름 1 · W-2 · D-2 · RT 0.5 → 799');
   { const r = await p.evaluate(() => {
       const e = window.__probe.엣지(); if (!e) return null;
       e['시험'] = { W:2, D:2, 필름:1, RT:0.5 };
@@ -108,9 +105,9 @@ const 잠 = ms => new Promise(r => setTimeout(r, ms));
     맞나('면 1 은 한쪽만 준다', z && z.find(x => x[0]===1 && x[1]===1 && x[2]===0.5)[3], 799.5);
     맞나('RT 가 필름보다 크면 재단이 커진다', z && z.find(x => x[0]===2 && x[1]===1 && x[2]===2)[3], 802); }
 
-  /* ③ 은 10-08 에 뒤집혔다 — 사장님이 「접촉에 따른 자동 설정은 건들면 안 된다」 고 못 박으셔서
-        기본세팅이 **켜진 채**다(§4.9842). 그래서 「어디서나 안 뜬다」 가 아니라
-        **엣지가 안 붙는 부속(전면밴드)에서만 안 뜬다** 가 맞다. DXF 불변은 그대로다. */
+  /* ③ 은 10-08 에 뒤집혔다 — 기본세팅이 **켜진 채**다(§4.9842). 그래서 「어디서나
+        안 뜬다」 가 아니라 **엣지가 안 붙는 부속(전면밴드)에서만 안 뜬다** 가 맞다. DXF 불변은
+        그대로다. */
   console.log('③ 담긴 것이 없으면 접촉 기본세팅이 낸다 · 엣지가 없는 부속은 재단 줄이 안 뜬다');
   { 맞나('담긴 것이 없다', await 엣지보기(), {});
     await p.evaluate(() => window.__probe.set({ backMode:'cover', topStyle:'inset', doorMode:'out', W:800, D:400, H:1800, shelvesM:0, TB:2.7 })); await 잠(400);
@@ -226,7 +223,7 @@ const 잠 = ms => new Promise(r => setTimeout(r, ms));
     await p.evaluate(() => window.__probe.set({ backMode:'cover', topStyle:'inset', doorMode:'out', W:800, D:400, H:1800, shelvesM:0, TB:2.7 })); await 잠(400);
     맞나('깨진 값 자리는 기본세팅이 메운다', await 재단('측판', 1800, 400), { L:1799.5, W:399.5 }); }
 
-  console.log('⑧ RT 목록에 「RT없음」(0) — 10-07 사장님 말씀');
+  console.log('⑧ RT 목록에 「RT없음」(0) — 10-07');
   { await p.evaluate(() => { localStorage.removeItem('cabinet-studio.수납장.엣지'); });
     await p.reload({ waitUntil:'domcontentloaded' });
     await p.waitForFunction(() => window.__probe, null, { timeout:20000 }); await 잠(700);
@@ -256,13 +253,12 @@ const 잠 = ms => new Promise(r => setTimeout(r, ms));
     맞나('재단 1800×400 → 1798×398', await 재단('측판', 1800, 400), { L:1798, W:398 });
     맞나('가로 넘침', await p.evaluate(() => document.documentElement.scrollWidth), 375); }
 
-  /* ⑨ 10-09 사장님 말씀 — 「**서랍재 D의 경우 d면의 한부분은 마이다와 접촉되어 있기 때문에 엣지 작업을 하지
-     않습니다. -또한 d면의 마이다 반대족의 경우 실제 물리적 현실에서 보이지 않는 부분이기때문에**」. */
-  console.log('⑨ 서랍재D 는 D면에 엣지를 안 한다 (10-09 사장님 말씀)');
+  /* ⑨ (10-09). */
+  console.log('⑨ 서랍재D 는 D면에 엣지를 안 한다 (10-09)');
   { await p.evaluate(() => localStorage.clear());
     await p.reload({ waitUntil:'domcontentloaded' });
     await p.waitForFunction(() => window.__probe, null, { timeout:20000 }); await 잠(800);
-    // ㉮ 수납장 기본 여덟은 10-08 그대로다 — 사장님이 보기로 확인해 주신 값이다
+    // ㉮ 수납장 기본 여덟은 10-08 그대로다 — 사용자가 보기로 확인해 준 값이다
     await p.evaluate(() => window.__probe.set({ backMode:'insert', topStyle:'overlay', shelvesM:2, doors:2 }));
     await 잠(500);
     맞나('수납장 기본 여덟 — 10-08 그대로', await p.evaluate(() => {

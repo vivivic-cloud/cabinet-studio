@@ -1,7 +1,5 @@
 #!/usr/bin/env node
-/* 10-02 사장님 말씀: 「**서랍장 품목의 고정선반의 명칭은 가로대 입니다 — 이 가로대의 사이즈는
-   0.5mm단위로 임의 입력할 수 있습니다.**」
-   §4.9895 에 적힌 대로 사장님이 「사이즈 입력칸」 이라 부르시는 것은 **줄의 두께 고르개**다.
+/* §4.9895 에 적힌 대로 사용자가 「사이즈 입력칸」 이라 부르는 것은 **줄의 두께 고르개**다.
 
      ① 수납장은 한 톨도 안 바뀐다 — 줄 이름표 「고정 선반」 · 고르개(select) · 부품표·도면 이름 「고정선반」
      ② **진짜 손가락**으로 서랍장을 고르면 줄 이름표·부품표·도면·3D 이름이 다 **「가로대」** 다
@@ -71,8 +69,8 @@ const 잠 = ms => new Promise(r => setTimeout(r, ms));
     await cdp.send('Input.dispatchTouchEvent', { type:'touchStart', touchPoints:[{ x, y }] });
     await cdp.send('Input.dispatchTouchEvent', { type:'touchEnd', touchPoints:[] });
     await 잠(350); return true; };
-  /* 10-03 사장님 말씀 — 품목은 **드롭다운**이다. 진짜 손가락으로 고르개를 짚고 목록에서 고른다
-     (붙박이 목록은 브라우저가 그리는 것이라 이 방에서 그 목록 자체를 손가락으로 못 짚는다 · §7). */
+  /* 10-03 — 품목은 **드롭다운**이다. 진짜 손가락으로 고르개를 짚고 목록에서 고른다 (붙박이 목록은
+     브라우저가 그리는 것이라 이 방에서 그 목록 자체를 손가락으로 못 짚는다 · §7). */
   const 품목고르기 = async 품 => { const r = await 손가락('#itemSel');
     await p.selectOption('#itemSel', 품); await 잠(500); return r; };
   // 칸도 손가락으로 톡 쳐 초점을 잡고 친다 — 진짜로 쓰는 길이다
@@ -136,8 +134,8 @@ const 잠 = ms => new Promise(r => setTimeout(r, ms));
   console.log('⑤ 수납장으로 도로 — 고르개로 돌아오고 거짓말하지 않는다');
   맞나('수납장을 눌렀나', await 품목고르기('수납장'), true);
   맞나('줄 이름표 · 고르개', [await 이름표(), (await 칸꼴()).태그], ['고정 선반', 'SELECT']);
-  /* ⚠ 10-02 사장님 말씀(§4.9872)으로 `Tshelf` 도 품목마다 갈렸다 —
-     수납장은 **제 값 18** 을 쥐고 있고 서랍장의 7.5 는 서랍장에 남는다. */
+  /* ⚠ (10-02) 요청(§4.9872)으로 `Tshelf` 도 품목마다 갈렸다 — 수납장은 **제 값 18** 을 쥐고 있고
+     서랍장의 7.5 는 서랍장에 남는다. */
   맞나('수납장은 제 값 18 이다', (await 칸꼴()).값, '18');
   맞나('부속 이름이 도로 고정선반', (await 부속이름들()).includes('고정선반'), true);
   await 품목고르기('서랍장');
@@ -154,8 +152,8 @@ const 잠 = ms => new Promise(r => setTimeout(r, ms));
     r.dispatchEvent(new Event('input', {bubbles:true})); }); await 잠(400);
   맞나('단수 5 → 가로대 5장', await p.evaluate(() =>
     window.__probe.model().parts.filter(x => x.name === '가로대').length), 5);
-  /* 10-03 사장님 말씀 — 서랍장 가로대 판은 「선반유격」 이 아니라 **「깊이」** 칸이다(§4.9863).
-     이 시험이 보는 것(단수·결·× 가 그대로 먹는다)은 한 자도 안 바뀌었다 — 칸 이름만 옮겨 적는다. */
+  /* 10-03 — 서랍장 가로대 판은 「선반유격」 이 아니라 **「깊이」** 칸이다(§4.9863). 이 시험이 보는
+     것(단수·결·× 가 그대로 먹는다)은 한 자도 안 바뀌었다 — 칸 이름만 옮겨 적는다. */
   맞나('「깊이」 칸이 있고 「선반유격」 은 없다', await p.evaluate(() =>
     [!!document.querySelector('.opt[data-opt="고정선반"] input[data-rule="가로대깊이"]'),
      !!document.querySelector('.opt[data-opt="고정선반"] input[data-rule="고정선반들임"]')]), [true, false]);

@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-/* 10-02 사장님 말씀: 「**수납장과 서랍장은 다른개념의 제품이므로 동일 외경입력치를 적용받지 않습니다.
-   품목변환시 각각의 입력에 맞는 제품도면이 나타나야 합니다.**」
+/* 10-02 요청
 
      ① 처음 서랍장을 고르면 보시던 수납장 값을 그대로 이어받는다 (「일단 동일하게」)
      ② 서랍장에서 외경을 고치면 **수납장은 한 톨도 안 움직인다**
@@ -69,8 +68,8 @@ const 잠 = ms => new Promise(r => setTimeout(r, ms));
     await cdp.send('Input.dispatchTouchEvent', { type:'touchStart', touchPoints:[{ x, y }] });
     await cdp.send('Input.dispatchTouchEvent', { type:'touchEnd', touchPoints:[] });
     await 잠(350); return true; };
-  /* 10-03 사장님 말씀 — 품목은 **드롭다운**이다. 진짜 손가락으로 고르개를 짚고 목록에서 고른다
-     (붙박이 목록은 브라우저가 그리는 것이라 이 방에서 그 목록 자체를 손가락으로 못 짚는다 · §7). */
+  /* 10-03 — 품목은 **드롭다운**이다. 진짜 손가락으로 고르개를 짚고 목록에서 고른다 (붙박이 목록은
+     브라우저가 그리는 것이라 이 방에서 그 목록 자체를 손가락으로 못 짚는다 · §7). */
   const 품목고르기 = async 품 => { const r = await 손가락('#itemSel');
     await p.selectOption('#itemSel', 품); await 잠(500); return r; };
   // 칸도 손가락으로 톡 쳐 초점을 잡고 친다 — 진짜로 쓰는 길이다

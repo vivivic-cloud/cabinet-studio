@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-/* 10-03 사장님 말씀: 「**이런 도면조절 옵션들 모바일에서는 도면 밖으로 빼야지 이게뭐냐 화면 다가리고**」
-   10-04 사장님 말씀: 「**모바일 환경에서 이런 조정부를 도면 위쪽에 위치하게 해줘**」 (아래 → **위**)
+/* (10-04) (아래 → **위**)
 
      ① 폰 3D — 도면을 **덮고 있는 것이 0개** · 덮은 넓이 0 · 캔버스 375×540 그대로
                 그리고 띠가 다 **캔버스 위**에 선다
@@ -202,7 +201,7 @@ const 덮은것 = `(() => {
         const c = document.querySelector('#c3d').getBoundingClientRect();
         return q.top >= c.bottom - 0.5; }), true);
     }
-    if (폰){   // 3D 를 톡 치면 설정 칸이 접힌다(§4.7) — 사장님이 실제로 쓰시는 자리다
+    if (폰){   // 3D 를 톡 치면 설정 칸이 접힌다(§4.7) — 사용자가 실제로 쓰는 자리다
       await p.evaluate(() => document.querySelector('#c3d').scrollIntoView({block:'center'}));
       await 잠(300);
       const r = await p.evaluate(() => { const b2 = document.querySelector('#c3d').getBoundingClientRect();

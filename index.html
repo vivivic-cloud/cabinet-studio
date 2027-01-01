@@ -13,9 +13,8 @@
   --line:#E2E2DF; --line2:#EDEDEB; --accent:#111110; --accent-ink:#FFFFFF; --accent-soft:#F4F4F2;
   --dim:#FF3B30; --hidden:#9C9C98; --hatch:#9C9C98; --grid:#E2E2DF; --grid2:#EDEDEB; --ok:#6E6E6A;
   --head:#111110; --fill2:#EAEAE7;
-  /* 10-09 사장님 말씀 — 「2d도면에서 엣지 작업부는 밝은 초록색으로 표현해줘」.
-     이 집에서 짙은 글자색 말고 쓰는 색은 `--dim:#FF3B30`(아이오에스 빨강) 하나뿐이다.
-     그 짝이 되는 밝은 초록이 **#34C759**(아이오에스 초록)라 그것으로 골랐다 — 혼자 다른 색 집안이 되지 않는다.
+  /* 이 프로그램에서 짙은 글자색 말고 쓰는 색은 `--dim:#FF3B30`(아이오에스 빨강) 하나뿐이다. 그 짝이 되는
+     밝은 초록이 **#34C759**(아이오에스 초록)라 그것으로 골랐다 — 혼자 다른 색 집안이 되지 않는다.
      ⚠ **색값은 여기 한 자리에만 둔다.** 2D 가 이것을 본다(`.pg .엣지`). 쓰는 자리가 늘면 이 이름을 보게 해라. */
   --엣지:#34C759;
 }
@@ -23,8 +22,7 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;font-variant-numeric:tabular-nums}
-/* 10-01 사장님 말씀 — 「부품표는 부품표보기 버튼으로 보이게 해줘 도면에 집중할 수 있도록」.
-   그래서 부품표 칸은 칸 나눔에서 빠졌다. 머리의 「부품표」 단추가 예전 「크게 보기」 판을 연다.
+/* 부품표 칸은 칸 나눔에서 빠졌다. 머리의 「부품표」 단추가 예전 「크게 보기」 판을 연다.
    ⚠ `display:none` 은 **`.bom` 제 규칙에서** 꺼야 한다 — 여기 적으면 뒤에 오는 `.bom{display:flex}` 가 이긴다.
    안 끄면 칸 나눔에 없는 칸이 **저절로 끼어들어** 3D·도면 칸이 40px 로 쭈그러든다(한 번 그랬다). */
 .app{display:grid;min-height:100vh;grid-template-columns:284px minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(440px,1fr);
@@ -44,8 +42,7 @@ button.primary:hover{background:var(--ink);border-color:var(--ink)}
 button:disabled{opacity:.5;cursor:default}
 .params{grid-area:params;padding:18px 20px 24px;display:flex;flex-direction:column;gap:18px;overflow:auto}
 .group{display:flex;flex-direction:column;gap:10px}
-/* 10-02 사장님 말씀 「과거의 설정으로 한단계씩 되돌아 갈 수 있는 버튼」 — 머리의 「저장」 곁이다.
-   단추라 44px 이다(§0). 되돌릴 것이 없으면 흐리고 안 눌린다. */
+/* 머리의 「저장」 곁이다. 단추라 44px 이다(§0). 되돌릴 것이 없으면 흐리고 안 눌린다. */
 #btnUndo{min-height:44px}
 #btnUndo[disabled]{opacity:.35}
 .group h2{margin:0;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:800;
@@ -77,12 +74,10 @@ select:focus{border-color:var(--head)}
 .field.wide{grid-template-columns:1fr}
 /* 뒷판 줄 — 덮기·끼우기를 이름과 두께 사이 빈자리에 작게 넣는다 */
 .field.back,.field.band{grid-template-columns:auto minmax(0,1fr) 112px;gap:8px}
-/* 상세옵션 — 사장님 말씀(09-28): 「각 부속의 가로 세로 사이즈를 제시하고 해당 사이즈에 체크시
-   결방향이 적용… 각 부속명 클릭시 상세옵션설정이 나타나게… 기본값은 결 없음」.
-   부속명이 단추가 되어 제 줄 아래 상세옵션 칸을 펴고 접는다. 결 방향은 이제 거기서만 고른다. */
-/* 사장님 말씀(09-28): 「각 부속이 차지하는 높이 영역이 너무 크다 … 조금더 촘촘히 붙어 있게」.
-   접힌 줄의 둘째 칸(옵션)은 비어 있는데 `gap:10px` 이 그만큼 세로를 먹고 있었다(줄 54 → 44).
-   그래서 세로 틈은 0 으로 두고, 칸이 펴질 때만 `.opt` 가 제 여백을 낸다. */
+/* 상세옵션 — (09-28). 부속명이 단추가 되어 제 줄 아래 상세옵션 칸을 펴고 접는다. 결 방향은 이제
+   거기서만 고른다. */
+/* 접힌 줄의 둘째 칸(옵션)은 비어 있는데 `gap:10px` 이 그만큼 세로를 먹고 있었다(줄 54 → 44). 그래서
+   세로 틈은 0 으로 두고, 칸이 펴질 때만 `.opt` 가 제 여백을 낸다. */
 .field.gr{grid-template-columns:minmax(0,1fr) 96px;grid-template-areas:"이름 두께" "옵션 옵션";
   column-gap:10px;row-gap:0}
 .field.gr>.opt:not([hidden]){margin-top:8px}
@@ -97,9 +92,9 @@ select:focus{border-color:var(--head)}
 #bomBody tr.다름 td{color:#c2410c}
 .params .field.없는줄>:not(.opt){opacity:.4}
 /* 부속명 단추 — 보이는 글자는 예전 이름표 그대로 둔다 */
-/* 칸을 내려도 줄은 이 단추가 붙잡고 있었다 — 그래서 부속 사이가 안 좁아졌다(사장님 09-30 · 10-03).
-   10-03 사장님 말씀 「이제 입력칸의 높이가 줄었으니 **부속간의 간격도 줄여줘**」 로 **입력칸과 같은 23** 이다.
-   줄을 더 내리려면 여기 한 줄이다. 폭이 237px 라 23px 로도 글자 줄 전체가 손에 닿는다. */
+/* 칸을 내려도 줄은 이 단추가 붙잡고 있었다 부속 사이가 안 좁아졌다. 10-03 부터
+   **입력칸과 같은 23** 이다. 줄을 더 내리려면 여기 한 줄이다. 폭이 237px 라 23px 로도 글자 줄 전체가
+   손에 닿는다. */
 .pname{display:flex;align-items:center;gap:6px;min-height:23px;padding:0;
   border:0;background:none;color:var(--ink);font:inherit;font-weight:600;
   text-align:left;word-break:keep-all;border-radius:10px}
@@ -110,14 +105,10 @@ select:focus{border-color:var(--head)}
 /* 10-05 — 「서랍설정」 은 부속 이름표가 아니라 **메뉴 단추**다. 단추는 44px 이다(§0). */
 .pname.big{min-height:44px}
 .opt[hidden]{display:none}
- /* 09-28 사장님 말씀 **두 번** — 「이런 입력칸의 높이가 너무 커 … 좀 작게좀 조절해줘」,
-   그리고 「이노무 입력칸좀 줄여달라니까」. 첫 판은 44px 을 지켜 46px 줄이 그대로여서 **눈에 안 띄었다.**
-   **그래서 입력칸은 34px 이었다. 44px 규칙은 단추에만 쓴다** (관리자가 제 말을 물렸다 · 사장님 글자가 이긴다).
-   × · 세그먼트 · 「추가」 같은 **단추는 44px 그대로 둔다** — 사장님이 짚으신 것은 글자 넣는 칸이다.
-   10-02 사장님 말씀: 「**입력부 칸의 높이가 여전히 큽니다. 현재의 3분의 2 수준으로 줄여줘**」.
-   **그래서 입력칸은 이제 23px 이다**(34 × 2/3 = 22.67 → 23). 줄(`.optnum`)도 36 → **24** 로 같이 내렸다 —
-   칸만 줄이고 줄을 그대로 두면 **사장님 눈에 아무것도 안 바뀐다**(09-28 에 그렇게 한 번 헛일했다).
-   **34 로도 46 으로도 되돌리지 마라.** */
+ /* (09-28) 첫 판은 44px 을 지켜 46px 줄이 그대로여서 **눈에 안 띄었다.**
+   **그래서 입력칸은 34px 이었다. 44px 규칙은 단추에만 쓴다** (09-28). × · 세그먼트 · 「추가」 같은 **단추는 44px 그대로 둔다** — 사용자가 지정한 것은 글자 넣는
+   칸이다. **10-02 부터 입력칸은 23px 이다**(34 × 2/3 = 22.67 → 23). 줄(`.optnum`)도 36 →
+   **24** 로 같이 내렸다 — 칸만 줄이고 줄을 그대로 두면 화면에서 차이가 안 보인다. **34 로도 46 으로도 되돌리지 않는다.** */
 .opt{display:flex;flex-direction:column;gap:2px;margin-top:-4px;padding:5px 8px 6px;
   border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
 .opthead{font-size:12px;font-weight:700;color:var(--ink2);padding-bottom:2px}
@@ -157,10 +148,9 @@ select:focus{border-color:var(--head)}
    겉이 25 가 된다. `select` 는 테두리가 제 몸에 있으므로 23 으로 두면 **2px 짧아 보인다**(재서 잡았다).
    `.optnum .num` 과 같은 폭(82)·같은 둥글기라 유격 칸들과 한 줄에서 나란히 선다. */
 .optnum select{flex:none;width:82px;height:25px;min-height:25px;padding:0 6px;font-size:13px;border-radius:11px}
-/* 10-01 사장님 말씀 — 상세옵션의 수치는 「저장」 을 눌러야 적용된다.
-   「저장 닫기 버튼 너무 크다 너무 커요 지금의 4분의 1수준으로 조절해줘」 — 그래서 꽉 채우지 않고
-   오른쪽에 작게 둔다. **보이는 크기는 1/4 로 줄이고 닿는 자리는 `::after` 로 36px 을 남겼다**
-   (위 틈 8 + 아래 여백 6 안에 들어가므로 윗줄과 안 겹친다. 44 로 넓히면 윗줄을 먹는다 — 재서 잡았다). */
+/* 10-01 — 상세옵션의 수치는 「저장」 을 눌러야 적용된다. 꽉 채우지 않고 오른쪽에 작게 둔다. **보이는
+   크기는 1/4 로 줄이고 닿는 자리는 `::after` 로 36px 을 남겼다** (위 틈 8 + 아래 여백 6 안에 들어가므로
+   윗줄과 안 겹친다. 44 로 넓히면 윗줄을 먹는다 — 재서 잡았다). */
 .optbtns{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:8px}   /* 좁으면 「닫기」 가 아랫줄로 — 판 밖으로 나가지 않는다 */
 .optbtns button{flex:none;min-height:28px;padding:0 14px;font-size:12px;position:relative}
 .optbtns button::after{content:'';position:absolute;left:0;right:0;top:-4px;bottom:-4px}
@@ -175,7 +165,7 @@ input[type=range]{width:100%;accent-color:var(--head)}
 .stat{display:flex;flex-direction:column;gap:1px}
 .stat b{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;font-weight:500;font-size:15px;font-variant-numeric:tabular-nums}
 .stat span{font-size:11px;color:var(--ink2);letter-spacing:.04em}
-/* 10-10 사장님 말씀 — 3D 칸도 2D 칸과 같은 꼴이다: **머리줄 + 본문** 두 켜(`.draw` 와 같다).
+/* 10-10 — 3D 칸도 2D 칸과 같은 꼴이다: **머리줄 + 본문** 두 켜(`.draw` 와 같다).
    ⚠ 떠 있는 것들(치수 띠·도구줄·시점줄·분해 띠·고른 부속 칸)은 **본문(`.v3body`) 기준**이다 —
       그래야 `top:12`·`top:70`·`top:134` 가 한 톨도 안 바뀐다(머리줄 기준으로 두면 65px 씩 밀린다). */
 .view3d{grid-area:view3d;display:flex;flex-direction:column;background:var(--surface2);min-height:440px}
@@ -184,16 +174,16 @@ input[type=range]{width:100%;accent-color:var(--head)}
   -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .hud{position:absolute;left:14px;top:70px;right:14px;   /* 치수 띠(12 + 46 + 12) 밑으로 내렸다 */display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;pointer-events:none}
 .hud>div{display:flex;gap:4px;pointer-events:auto;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px}
-/* 손에 닿는 자리는 44px — 사장님 말씀(09-22) 「숨기기 취소 어디갔니?」 로 짚으신 그 줄이다.
-   폰에서 도구줄은 돌리기·옮기기의 유일한 길이다. 줌은 **두 손가락으로 확대·축소**도 된다(09-30 사장님 말씀 · §4.7).
-   단추를 없애지 마라 — 핀치는 더한 것이다. 375px 에서 두 줄이 각각 한 줄에 들어간다. */
+/* 손에 닿는 자리는 44px — (09-22)  기준이다. 폰에서 도구줄은 돌리기·옮기기의 유일한 길이다.
+   줌은 **두 손가락으로 확대·축소**도 된다(09-30 · §4.7). 단추를 없애지 않는다 — 핀치는 더한 것이다.
+   375px 에서 두 줄이 각각 한 줄에 들어간다. */
 .hud button{min-height:44px;min-width:44px;padding:0 12px;font-size:12px;background:transparent;border-color:transparent;border-radius:999px}
 .hud button:hover{background:var(--fill2)}
 .hud button[aria-pressed="true"]{background:#fff;color:var(--head);font-weight:700;border-color:transparent;box-shadow:0 1px 3px rgba(0,0,0,.07)}
 .hud>div[hidden]{display:none}
 .hud .hidbar{flex-basis:100%;justify-content:flex-end;gap:6px;background:none;border:0;padding:0;pointer-events:none}
 .hidbar button{pointer-events:auto}
-/* 사장님 말씀(09-22) 「숨기기 취소 어디갔니?」 — 28px 이라 손에 안 닿았다. 집 규칙대로 44px 로 올렸다. */
+/* 28px 이라 손에 안 닿았다. 집 규칙대로 44px 로 올렸다. */
 .hidbar button{background:var(--surface2);border:1px solid var(--line);border-radius:999px;
   min-height:44px;padding:0 14px;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
 .hidbar #btnHid{font-weight:700}
@@ -217,10 +207,10 @@ input[type=range]{width:100%;accent-color:var(--head)}
   padding:2px 7px;border:1px solid var(--line);border-radius:999px;background:var(--surface);
   font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);white-space:nowrap;
   box-shadow:0 1px 4px rgba(0,0,0,.14)}
-/* 도구줄(선택·궤도·이동·줌·전체)은 마우스 있는 곳에서는 감춘다 — 사장님 말씀(09-17 「마우스로 다 된다」).
-   마우스는 이 단추를 아예 안 본다: 왼쪽 끌기=이동 · 휠 끌기=궤도 · 스크롤=줌 · Shift+Z=전체.
-   손가락으로 돌리기·옮기기는 이 단추가 유일한 길이다 — 폰에서는 그대로 둔다.
-   줌은 09-30 부터 **두 손가락으로도** 된다(사장님 말씀). 단추는 그대로 남긴다. */
+/* 도구줄(선택·궤도·이동·줌·전체)은 마우스 있는 곳에서는 감춘다 — 사용자 요청(09-17 「마우스로 다
+   된다」). 마우스는 이 단추를 아예 안 본다: 왼쪽 끌기=이동 · 휠 끌기=궤도 · 스크롤=줌 · Shift+Z=전체.
+   손가락으로 돌리기·옮기기는 이 단추가 유일한 길이다 — 폰에서는 그대로 둔다. 줌은 09-30 부터 **두
+   손가락으로도** 된다(사용자 요청). 단추는 그대로 남긴다. */
 .mouseonly{display:none}
 @media (hover:hover) and (pointer:fine){ .hud .tools{display:none} .mouseonly{display:inline} }
 .explode{position:absolute;right:14px;bottom:12px;left:14px;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;max-width:360px;margin-left:auto}
@@ -256,16 +246,15 @@ input[type=range]{width:100%;accent-color:var(--head)}
 .panelhead{display:flex;align-items:baseline;gap:10px;padding:12px 18px 8px;border-bottom:1px solid var(--line2)}
 .panelhead h2{margin:0;font-size:15px;font-weight:700;letter-spacing:-.3px;color:var(--head)}
 .panelhead .eyebrow{margin-left:auto}
-/* ── 2D·3D 모드 — 한 번에 하나만 보인다 (09-22 사장님 말씀) ──────────────────
+/* ── 2D·3D 모드 — 한 번에 하나만 보인다 (09-22) ──────────────────
    가르는 것은 `.view3d` 와 `.draw` 딱 둘이다. **부속표(`.bom`)는 두 모드 다 그대로 둔다.**
    `display:none` 으로 확실히 숨긴다 — 자리만 차지하면 도면이 안 커진다.
    바꾸는 단추는 두 칸에 하나씩 둔다. 한 번에 하나만 보이므로 늘 눈앞에 있다. */
 .modeseg{display:flex;gap:4px;flex:none;align-self:center}
 .panelhead .modeseg{margin-left:10px}
 /* 외형 치수 띠 — `.hud` 와 같은 본이다. 떠 있으므로 칸 높이를 한 픽셀도 안 뺏는다. */
-/* 10-01 사장님 말씀 — 「2D/3D 변환시 외경입력부의 이질감이 없도록 해줘 두가지의 입력부가 너무 다르게
-   생겼고 위치도 다름」. 그래서 **두 모드가 같은 폭·같은 자리**다 — 칸 왼위에서 14·12 띄우고 270px 이다.
-   2D 는 머리줄 밑이 칸의 시작이라 `모드띠맞추기()` 가 머리줄 높이에 12 를 더해 준다(상대 자리가 같다). */
+/* **두 모드가 같은 폭·같은 자리**다 — 칸 왼위에서 14·12 띄우고 270px 이다. 2D 는 머리줄 밑이 칸의
+   시작이라 `모드띠맞추기` 가 머리줄 높이에 12 를 더해 준다(상대 자리가 같다). */
 .dims{position:absolute;z-index:6;left:14px;right:auto;top:12px;width:min(calc(100% - 28px), 270px);display:flex;gap:4px}
 .dims .d{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:2px;
   background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:0 6px 0 7px}
@@ -306,9 +295,7 @@ input[type=range]{width:100%;accent-color:var(--head)}
    쪽 하나가 A4 한 장(210×297mm) 비율이라 인쇄하면 그대로 종이 한 장이 된다. */
 .svgwrap .page{position:relative;width:100%;aspect-ratio:210/297;margin:0 auto 12px;border:1px solid var(--line);background:var(--surface)}
 .svgwrap .page:last-child{margin-bottom:0}
-/* 한 쪽씩 보고 아래 썸네일로 고른다 — 사장님 말씀(09-22)
-   「2d시 화면이 너무 커서 전체를 둘러보기 어렵습니다. 현재페이지를 적당한 사이즈로 줄이고
-     나머지 부분은 아래에 썸네일로 페이지 선택해서 볼 수 있게」 */
+/* 한 쪽씩 보고 아래 썸네일로 고른다 — 09-22 요청 */
 #svgwrap{display:flex;flex-direction:column;overflow:hidden;padding:10px}
 .pagebox{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;
   overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
@@ -354,7 +341,7 @@ dialog.zoom::backdrop{background:rgba(17,17,16,.72)}
 .zoomwrap{position:relative;flex:1 1 auto;min-height:0;padding:0;overflow:hidden;
   touch-action:none;background:var(--fill2);display:block;cursor:grab}
 .zoomwrap.끄는중{cursor:grabbing}
-/* 10-09 사장님 말씀 — 「확대시 도면라인과 텍스트가 명확하지 않다」.
+/* 10-09.
    ⚠ `transform:scale` 로 키우면 **375px 로 그려 둔 그림을 늘인다**(레이아웃 375 · 보임 3000).
       `will-change:transform` 은 그 그림을 레이어로 굳혀 다시 안 그리게 한다. 둘 다 뺐다 — §4.9838. */
 .zoomwrap .zoombox{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -374,7 +361,7 @@ dialog.zoom::backdrop{background:rgba(17,17,16,.72)}
 .pg text{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;fill:var(--ink2);dominant-baseline:central}
 .pg .ln{stroke:var(--ink);stroke-width:.35px;fill:none}
 /* 엣지가 붙는 변 — 겉면 선(.35)의 2.6배. 재서 고른 값이다: .35 는 안 보이고 1.4 는 치수선을 먹는다 */
-/* 색은 10-09 사장님 말씀으로 밝은 초록이다(`--엣지` · :root 한 자리). **굵기 .9 는 한 톨도 안 건드렸다.** */
+/* 색은 (10-09) 요청으로 밝은 초록이다(`--엣지` · :root 한 자리). **굵기 .9 는 한 톨도 안 건드렸다.** */
 .pg .엣지{stroke:var(--엣지);stroke-width:.9px;fill:none}
 .pg .ln2{stroke:var(--ink3);stroke-width:.2px}
 .pg .dim{stroke:var(--dim);stroke-width:.18px}
@@ -386,7 +373,7 @@ dialog.zoom::backdrop{background:rgba(17,17,16,.72)}
 .pg .t5{font-size:2.5px;fill:var(--ink3)}
 /* 긴 값(재단 사이즈 따위)이 이름표를 덮을 때만 쓰는 한 단 작은 자 — 재서 골랐다(§4.9844) */
 .pg .tv{font-size:3.2px;fill:var(--ink)}
-/* 제품 스펙서의 상표 글자 (10-09 사장님 말씀 · §4.9834). 다른 자(t1~t5·tv)는 한 글자도 안 건드렸다. */
+/* 제품 스펙서의 상표 글자 (10-09 · §4.9834). 다른 자(t1~t5·tv)는 한 글자도 안 건드렸다. */
 .pg .tb{font-size:9px;fill:var(--head);font-weight:800;letter-spacing:.4px}
 @media (max-width:760px){.pg .t1{font-size:8px}.pg .t2{font-size:6px}.pg .t3{font-size:5.2px}.pg .t4{font-size:4.8px}.pg .t5{font-size:4.2px}.pg .tv{font-size:4.6px}.pg .tb{font-size:14px}}
 .bom{grid-area:bom;display:none;flex-direction:column}   /* 10-01 — 「부품표」 단추로만 본다 */
@@ -396,8 +383,7 @@ dialog.zoom::backdrop{background:rgba(17,17,16,.72)}
 .bom td:first-child,.bom th:first-child{text-align:left}
 .bom td.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,monospace}
 .addrow{display:flex;align-items:center;gap:6px;position:relative}
-/* 「부속 이름」 칸에 붙는 드롭다운 — 칸 바로 아래에 이어 붙는다(따로 뜨는 판이 아니다).
-   사장님 말씀(09-17): 「칸 안에 드롭다운 목록으로, 딸림말 없이 이름만, 도면에 있는 것은 빼고」. */
+/* 「부속 이름」 칸에 붙는 드롭다운 — 칸 바로 아래에 이어 붙는다(따로 뜨는 판이 아니다). (09-17). */
 .namedrop{position:absolute;left:0;top:calc(100% + 2px);width:calc(100% - 66px);z-index:30;
   border:1px solid var(--head);border-radius:13px;background:#fff;overflow:hidden auto;max-height:228px;
   box-shadow:0 6px 18px rgba(0,0,0,.12)}
@@ -410,26 +396,26 @@ dialog.zoom::backdrop{background:rgba(17,17,16,.72)}
 .addrow input:focus{outline:none;border-color:var(--head)}
 .addrow button{flex:none;min-height:44px}   /* 단추는 44px 그대로 — 칸만 23 으로 내렸다 */
 .two{display:flex;gap:10px;align-items:center}   /* 두께 칸과 × 를 띄운다 — 잘못 눌리지 않게 */
-/* 보이는 것은 줄이고 닿는 자리는 44px 을 지킨다 (09-28 사장님 말씀 · 집 규칙 §0).
-   select 는 ::after 를 못 얹으므로 **제 몸이 곧 닿는 자리**다 — 높이 44 는 지키고 폭·글자를 줄였다. */
-/* 09-30 사장님 말씀: 「이곳 사이즈 입력칸 아직도 커요 이로인해 부속간 여백이 커져있습니다」(측판 줄을 짚으시고).
-   이 고르개가 곧 사장님이 말씀하시는 「사이즈 입력칸」 이다 — §0 의 입력칸 자를 여기에도 댄다.
-   `select` 는 `::after` 를 못 얹으니 제 몸이 곧 닿는 자리다. 10-02 에 **23** 으로 내렸다. */
+/* 보이는 것은 줄이고 닿는 자리는 44px 을 지킨다 (09-28 · 집 규칙 §0). select 는 ::after 를 못 얹으므로
+   **제 몸이 곧 닿는 자리**다 — 높이 44 는 지키고 폭·글자를 줄였다. */
+/* 09-30 요청(측판 줄을 지정하고). 이 고르개가 곧 사용자가 말하는 「사이즈 입력칸」 이다 — §0 의 입력칸
+   자를 여기에도 댄다. `select` 는 `::after` 를 못 얹으니 제 몸이 곧 닿는 자리다. 10-02 에 **23** 으로
+   내렸다. */
 .two select,.two input{flex:1;min-width:0;width:0;height:23px;min-height:23px;padding:0 6px;font-size:13px;border-radius:11px}
-/* 10-03 사장님 말씀: 「삭제버튼은 여전히 크니 **지금의 절반정도로** 줄여줘」 → 28 → **20**(넓이 절반).
-   한 변을 절반(14)으로 보면 글자가 눌려 ×가 안 읽힌다 — §4.9891 에서 「4분의 1 수준」 을 넓이로 읽은 그 자다. */
+/* 28 → **20**(넓이 절반). 한 변을 절반(14)으로 보면 글자가 눌려 ×가 안 읽힌다 — §4.9891 에서 「4분의
+   1 수준」 을 넓이로 읽은 그 자다. */
 .two .x{flex:none;width:20px;height:20px;padding:0;border-radius:50%;line-height:1;font-size:13px;color:var(--ink3);position:relative}
 /* 보이는 것은 줄이고 손 닿는 자리만 넓힌다 (집 규칙) */
 .two .x::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:40px;height:27px}
-/* ⚠ **보이는 크기와 닿는 자리는 다른 것이다** (10-03 관리자 · 집 규칙 §0).
-   사장님 「절반으로」 는 **눈에 보이는 ×** 이야기다 — 그건 28 → 20 으로 이미 했다.
-   닿는 자리는 눈에 안 보이므로 같이 줄일 까닭이 없고, **지우는 단추라 작은 과녁은 제일 나쁘다.**
-   (한 번 22×20 으로 줄였다가 관리자가 되돌리라 해서 40×27 로 돌아왔다.)
-   세로 27 = 줄 23 + 틈 4 · 가로 40 = × 20 + 양옆 틈 10 — **이보다 넓히면 이웃 줄·두께 칸을 뺏는다.** */
+/* ⚠ **보이는 크기와 닿는 자리는 다른 것이다** (10-03 관리자 · 집 규칙 §0). 줄이는 것은 **눈에 보이는 ×**
+   이다 — 그건 28 → 20 으로 이미 했다. 닿는 자리는 눈에 안 보이므로 같이 줄일 까닭이 없고,
+   **지우는 단추라 작은 과녁은 제일 나쁘다.** (한 번 22×20 으로 줄였다가 관리자가 되돌리라 해서 40×27 로
+   돌아왔다.) 세로 27 = 줄 23 + 틈 4 · 가로 40 = × 20 + 양옆 틈 10 — **이보다 넓히면 이웃 줄·두께 칸을
+   뺏는다.** */
 #boardBox{gap:4px}                /* 줄끼리 촘촘히 — 23px 줄에 4px 틈이면 닿는 자리가 안 겹친다 */
 .two .x.없음{opacity:.3}          /* 이미 도면에서 빠진 것 */
-/* 지운 부속은 「비활성 부속」 무리로 목록 아래에 모은다 (09-22 사장님 말씀).
-   설정 때문에 없는 줄(도어 0짝 · 이동선반 0단 · 전면밴드 0)은 **안 내린다** — 제자리에 둔다. */
+/* 지운 부속은 「비활성 부속」 무리로 목록 아래에 모은다 (09-22). 설정 때문에 없는 줄(도어 0짝 ·
+   이동선반 0단 · 전면밴드 0)은 **안 내린다** — 제자리에 둔다. */
 
 .two .x:hover{background:var(--surface2);color:var(--dim)}
 .linkbtn{background:none;border:0;padding:4px 0;font-size:12px;color:var(--ink3);text-decoration:underline;text-underline-offset:3px;cursor:pointer;border-radius:0}
@@ -473,9 +459,8 @@ dialog.zoom::backdrop{background:rgba(17,17,16,.72)}
 #pmenu b{padding:6px 12px 4px;font-size:12px;font-weight:600;color:var(--ink3)}
 #pmenu button{min-height:44px;padding:11px 12px;text-align:left;border:0;border-radius:10px;background:none}
 #pmenu button:hover{background:var(--surface2)}
-/* 10-04 사장님 말씀 — 「도면에서 부속선택시 옵션보기 … 해당부속의 옵션조정 화면이 팝업」.
-   `#pmenu` 보다 위에 뜬다(60 → 70). 폰에서 아래로 안 내려가도 되게 **고정 자리에 가운데**다.
-   판이 길면 제 안에서 굴러간다 — 바깥(도면·입력칸)은 한 픽셀도 안 밀린다. */
+/* `#pmenu` 보다 위에 뜬다(60 → 70). 폰에서 아래로 안 내려가도 되게 **고정 자리에 가운데**다. 판이 길면
+   제 안에서 굴러간다 — 바깥(도면·입력칸)은 한 픽셀도 안 밀린다. */
 /* ⚠ 10-04 — 폰에서 「상부 일부만 나오고 모두 잘려요」. **보이는 높이를 안 보고 있었다.**
    `100vh` 와 `top:50%` 는 **깔림 화면(layout viewport)** 을 잰다. 아이폰은 글쇠가 올라오거나
    주소창이 보이거나 손가락으로 벌리면 **보이는 화면(visual viewport)이 그보다 작아진다** —
@@ -501,9 +486,8 @@ dialog.optpop::backdrop{background:rgba(17,17,16,.28)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--head);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:20}
 .toast.show{opacity:1;transform:translateX(-50%)}
 dialog{border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);padding:0;width:min(720px,92vw)}
-/* 판 머리에 늘 보이는 나가기 — 굴려도 따라온다.
-   관계제어판은 `.dlg` 가 굴러가는 칸이다(속 3,887px / 보이는 593px). 그래서 맨 아래 「닫기」 가
-   y3,927 에 있어 한참 굴려야 나왔다 — 사장님이 「나가기 버튼 없어요」 하신 자리다. */
+/* 판 머리에 늘 보이는 나가기 — 굴려도 따라온다. 관계제어판은 `.dlg` 가 굴러가는 칸이다(속 3,887px /
+   보이는 593px). 그래서 맨 아래 「닫기」 가 y3,927 에 있어 한참 굴려야 나왔다  */
 .dlg.rdlg,.dlg.sdlg{padding-top:0}                 /* 머리가 맨 위에 딱 붙게 — 위에 틈이 있으면 글이 그 틈으로 비친다 */
 .dlghead{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:10px;
   margin:0 -20px 0;padding:14px 10px 10px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
@@ -606,7 +590,7 @@ dialog::backdrop{background:rgba(17,17,16,.4)}
 @media (min-width:1101px){
   .app.m3d{grid-template-columns:284px minmax(0,1fr);grid-template-areas:"head head" "params view3d";
     grid-template-rows:auto minmax(440px,1fr)}
-  /* 2D 모드는 도면을 보러 들어간 자리다. 부품표 칸이 빠진 자리를 도면이 통째로 가져간다(10-01 사장님 말씀). */
+  /* 2D 모드는 도면을 보러 들어간 자리다. 부품표 칸이 빠진 자리를 도면이 통째로 가져간다 (10-01). */
   .app.m2d{grid-template-columns:284px minmax(0,1fr);grid-template-areas:"head head" "params draw";
     grid-template-rows:auto minmax(440px,1fr)}
 }
@@ -614,17 +598,16 @@ dialog::backdrop{background:rgba(17,17,16,.4)}
   .app.m3d{grid-template-rows:auto auto minmax(380px,60vh);grid-template-areas:"head" "params" "view3d"}
   .app.m2d{grid-template-rows:auto auto minmax(380px,84vh);grid-template-areas:"head" "params" "draw"}
 }
-/* 10-03 사장님 말씀 — 「모바일에서 … 화면이 좌우여유 유격이 있어서 화면 조정이 힘들다 화면유격이 없게 해줘」
-      → 폰에서만 **좌우** 여백을 0 으로 두었다(위아래는 한 톨도 안 건드렸다 — 사장님이 「좌우」 라 하셨다).
-   10-10 사장님 말씀 — 「모바일 화면에서 **설정목록의 텍스트와 입력칸들이 화면의 너무 끝부분까지 잡아 먹고 있어
-      여백을 만들어 가시성을 좋게** 만들어줘」 (짚은자리 `aside.params > #boardBox > .field.wide`).
-      **나중 것이 이긴다**(§0) — `header` 와 `.params` 에 좌우 **12px** 을 되돌려 준다. §4.9861 이 지금 모습이다.
+/* 10-03 요청
+      → 폰에서만 **좌우** 여백을 0 으로 두었다(위아래는 한 톨도 안 건드렸다 — 사용자가 「좌우」 라
+   했다). 10-10 에 바뀌었다(`aside.params > #boardBox > .field.wide`) —
+   `header` 와 `.params` 에 좌우 **12px** 을 되돌려 준다. §4.9861 이 지금 모습이다.
    ⚠ **12 는 재서 고른 값이다** — × 의 닿는 자리(`.two .x::after` 40px)가 20px 단추 가운데에 걸려
       좌우로 **10px 씩** 비어져 나가므로 **10 이 바닥**이다(그 밑이면 닿는 자리가 화면 밖으로 잘린다).
-      10-03 전의 **20 은 사장님이 물리신 값**이라 안 쓴다. 0·8·10·12·14·16·20 을 320·375·430 에서
-      다 재 봤다 — 어느 값에서도 머리 3줄 175.8 · 깎인 글 0 · 넘침 0 · 44px 단추 그대로였다.
-   ⚠ `#svgwrap` 은 **0 그대로다** — 사장님이 짚으신 것은 「설정목록」 이고, 여기에 12 를 주면
-      **A4 한 쪽이 375×530 → 351×496 으로 준다**(잰 값). 도면을 깎는 것은 청하신 일이 아니다.
+      10-03 전의 **20 은 사용자가 물린 값**이라 안 쓴다. 0·8·10·12·14·16·20 을 320·375·430 에서 다 재
+      봤다 — 어느 값에서도 머리 3줄 175.8 · 깎인 글 0 · 넘침 0 · 44px 단추 그대로였다.
+   ⚠ `#svgwrap` 은 **0 그대로다** — 사용자가 지정한 것은 「설정목록」 이고, 여기에 12 를 주면 **A4 한
+      쪽이 375×530 → 351×496 으로 준다**(잰 값). 도면은 깎지 않는다.
    ⚠ 넓은 화면(≥1101px)은 세 칸으로 갈라져 있어 제 여백이 있어야 읽힌다 — 그래서 `@media` 안이다.
    ⚠ `#svgwrap` 은 **아이디로** 적는다 — 245줄의 `#svgwrap{padding:10px}` 을 이겨야 하고,
       `.svgwrap` 으로 적으면 같은 클래스를 쓰는 **큰그림(`.zoomwrap`)** 까지 끌려 들어간다(§4.75). */
@@ -635,10 +618,10 @@ dialog::backdrop{background:rgba(17,17,16,.4)}
   .params{padding-left:12px;padding-right:12px;overflow-x:hidden}
   #svgwrap{padding-left:0;padding-right:0}
 }
-/* ── 10-03 사장님 말씀 — 「이런 도면조절 옵션들 모바일에서는 도면 밖으로 빼야지 이게뭐냐 화면 다가리고」 ──
-   10-04 사장님 말씀 — 「모바일 환경에서 이런 조정부를 도면 위쪽에 위치하게 해줘」 (아래 → **위**).
-   폰에서는 도면 위에 **떠 있던** 것을 흐름 안으로 내려 **도면 위쪽 띠**로 세운다 — 치수 띠 · 모드 ·
-   도구줄 · 시점줄 · 숨김바 · 분해도. **아무것도 없애지 않았다. 자리만 옮긴 것이다** — 닿는 자리 44px 그대로다.
+/* ── 폰 조절 띠 (아래 → **위**) ──
+   폰에서는 도면 위에 **떠 있던** 것을 흐름 안으로 내려 **도면 위쪽 띠**로 세운다 —
+   치수 띠 · 모드 · 도구줄 · 시점줄 · 숨김바 · 분해도. **아무것도 없애지 않았다. 자리만 옮긴 것이다** —
+   닿는 자리 44px 그대로다.
    ⚠ 위·아래는 `order` 하나로 가른다(DOM·자바스크립트는 한 글자도 안 건드린다).
       `모드띠맞추기()` 가 `appendChild` 로 붙이므로 DOM 으로는 띠가 늘 **맨 뒤**다 — 그래서 CSS 로 세운다.
       2D 의 머리줄(`.panelhead`)은 `order 0` 이라 **띠보다 위에 그대로 남는다**(제 칸 이름이다).
@@ -647,9 +630,9 @@ dialog::backdrop{background:rgba(17,17,16,.4)}
       (잰 값: 깎으면 141,345 → 125,625px² 로 준다). 그래서 3D 칸 줄을 `auto` 로 바꾸고 캔버스에 높이를 박았다.
    ⚠ 2D 는 줄을 안 건드렸다 — 쪽이 **폭에 걸려 있어**(375×530) 세로에 여유가 있다. 띠가 그 여유에서 난다.
    ⚠ 넓은 화면(≥1101px)은 한 줄도 안 바뀐다 — 거기는 안 가린다. */
-/* 고른 부속의 정보 칸 — 3D 칸 **오른쪽 여백**에 늘 자리 잡고 앉아 있다(10-06 사장님 말씀 「팝업이 아닙니다」).
-   `.hud` 와 같은 길이다 — `position:absolute` 라 **캔버스를 한 픽셀도 안 뺏는다**.
-   아무것도 안 고르면 접는다(§0 — 적을 것이 없는 칸을 띄우지 않는다). */
+/* 고른 부속의 정보 칸 — 3D 칸 **오른쪽 여백**에 늘 자리 잡고 앉아 있다 (10-06). `.hud` 와 같은 길이다
+   — `position:absolute` 라 **캔버스를 한 픽셀도 안 뺏는다**. 아무것도 안 고르면 접는다(§0 — 적을 것이
+   없는 칸을 띄우지 않는다). */
 .pinfo{position:absolute;right:14px;top:134px;max-height:calc(100% - 196px);width:min(26%,240px);
   display:flex;flex-direction:column;gap:2px;overflow:auto;z-index:4;
   background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px;
@@ -661,10 +644,10 @@ dialog::backdrop{background:rgba(17,17,16,.4)}
 .pinfo .pirow b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 
 @media screen and (max-width:1100px){
-  /* ⚠ 띠를 도면 위로 올리면 도면이 그만큼 아래로 밀린다 — 폰을 열자마자 도면이 한 점도 안 보였다
-     (잰 값 375×812: 도면 y 918 · 첫 화면 0px). 그래서 **입력칸 묶음을 도면 아래로** 내린다.
-     차례가 「머리 → 띠 → 도면 → 입력칸」 이라 띠는 여전히 도면 **위쪽**이고(사장님 말씀 그대로)
-     도면은 열자마자 보인다(y 440 · 첫 화면 372px). **외경 치수는 띠에 있어 맨 위 그대로다.**
+  /* ⚠ 띠를 도면 위로 올리면 도면이 그만큼 아래로 밀린다 — 폰을 열자마자 도면이 한 점도 안 보였다 (잰 값
+     375×812: 도면 y 918 · 첫 화면 0px). 그래서 **입력칸 묶음을 도면 아래로** 내린다. 차례가 「머리 →
+     띠 → 도면 → 입력칸」 이라 띠는 여전히 도면 **위쪽**이고(사용자 요청 그대로) 도면은 열자마자
+     보인다(y 440 · 첫 화면 372px). **외경 치수는 띠에 있어 맨 위 그대로다.**
      ⚠ 폰 격자는 `grid-template-areas` 로 자리를 잡으므로 `order` 가 안 먹는다 — 차례를 여기서 다시 적는다. */
   .app.m3d{grid-template-rows:auto auto auto;grid-template-areas:"head" "view3d" "params"}
   .v3body{display:flex;flex-direction:column;gap:8px;min-height:0;padding-bottom:8px}
@@ -672,15 +655,15 @@ dialog::backdrop{background:rgba(17,17,16,.4)}
   .app.집중 .view3d canvas{height:84vh}
   /* 폰에는 오른쪽 여백이 없다 — 흐름 안으로 들여 **캔버스 바로 위**(띠 묶음 끝)에 둔다(10-06).
      ⚠ 캔버스 **아래**로 두었다가 되돌렸다 — 고른 칸이 y 1005 로 **첫 화면 밖**에 떨어져 안 보였다.
-        사장님은 아이폰으로만 쓰신다. 폰에서 못 보면 안 한 것이다.
-     접혀 있을 때는 높이가 0 이라 평소 짜임이 한 픽셀도 안 바뀐다.
-     줄은 **가로로 눕힌다** — 세로로 쌓으면 133px 이 되어 도면을 그만큼 밀어낸다. */
+        주 사용 기기는 아이폰이다. 접혀 있을 때는 높이가 0 이라 평소
+        짜임이 한 픽셀도 안 바뀐다. 줄은 **가로로 눕힌다** — 세로로 쌓으면 133px 이 되어 도면을 그만큼
+        밀어낸다. */
   .pinfo{position:static;right:auto;top:auto;width:auto;max-height:none;order:1;margin:0 12px;
     flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:12px;row-gap:2px;
     padding:4px 0;border-left:0;border-right:0;border-radius:0;box-shadow:none}
   .pinfo .pititle{border-bottom:0;margin:0;padding:0;font-size:13px}
   .pinfo .pirow{justify-content:flex-start;gap:4px}
-  /* 10-10 사장님 말씀 — 좌우 **12px**. 머리·설정 칸과 같은 자다(위 §4.9861 묶음).
+  /* 10-10 — 좌우 **12px**. 머리·설정 칸과 같은 자다(위 §4.9861 묶음).
      ⚠ 띠에 여백을 주어도 **칸 높이가 한 픽셀도 안 바뀐다**(잰 값: `.hud` 176 · 분해 38 · 캔버스 y 439.8 ·
         첫 화면 372 — 375·320 둘 다 전·후 같음). 캔버스는 `.view3d` 의 칸을 다 쓰므로 안 줄어든다.
      ⚠ **두 모드에서 띠 크기가 같아야 한다**(§4.9888) — 그래서 `.draw>.dims` 도 같은 묶음에 있다. */
@@ -738,15 +721,13 @@ dialog.phone[open]{display:flex;flex-direction:column}
     <button type="button" id="btnParams" class="파람바">설정 펴기</button>
     <div class="group" id="itemBox">
       <h2>품목</h2>
-      <!-- 10-03 사장님 말씀: 「이런형태의 품목은 작업하면서 많이 발생할텐데 이런 버튼형식이 아닌
-           드롭다운목록 선택형태로 품목을 선택할 수 있게해줘」.
-           **목록은 비워 둔다 — `품목값` 에서 만든다**(아래 「품목고르개맞추기」). 손으로 option 을 박지 마라:
-           품목이 늘면 그 배열에 한 낱말 더하는 것으로 끝나야 한다. -->
+      <!-- **목록은 비워 둔다 — `품목값` 에서 만든다**(아래 「품목고르개맞추기」). 손으로 option 을 박지
+           않는다: 품목이 늘면 그 배열에 한 낱말 더하는 것으로 끝나야 한다. -->
       <div class="field wide"><select id="itemSel" name="품목" aria-label="품목"></select></div>
     </div>
-    <!-- 11-02 사장님 말씀 — 「각 품목의 도면에 보링항목을 두어 첫번째 체결방식인 미니픽스를 선택하게」.
-         값은 `state.보링` 이라 **품목마다 따로 담긴다**(§4.9872). 단추는 `보링값` 에서 짓는다(「보링고르개맞추기」).
-         `data-area` 는 바이글 손잡이가 짚은 자리 이름으로 가져간다 — 「보링 · 미니픽스」. -->
+    <!-- 값은 `state.보링` 이라 **품목마다 따로 담긴다**(§4.9872). 단추는 `보링값` 에서
+         짓는다(「보링고르개맞추기」). `data-area` 는 바이글 손잡이가 짚은 자리 이름으로 가져간다 —
+         「보링 · 미니픽스」. -->
     <div class="group" id="boringBox" data-area="보링">
       <h2>보링</h2>
       <div class="field wide"><div class="seg mini" id="boringSeg" role="group" aria-label="보링 체결방식"></div></div>
@@ -758,8 +739,9 @@ dialog.phone[open]{display:flex;flex-direction:column}
       <div class="field gr" data-home="2" data-part="고정선반"><button type="button" class="pname" data-opt="고정선반" aria-expanded="false">고정 선반</button><div class="two"><select id="Tshelf" data-key="Tshelf" aria-label="고정 선반 두께"><option>12</option><option>15</option><option selected>18</option><option>23</option><option>24</option><option>25</option><option>28</option><option>55</option></select><button type="button" class="x" data-kill="고정선반" aria-label="고정선반 지우기">×</button></div><div class="opt" data-opt="고정선반" hidden></div></div>
       <div class="field gr" data-home="3" data-part="이동선반"><button type="button" class="pname" data-opt="이동선반" aria-expanded="false">이동 선반</button><div class="two"><select id="Tshelf2" data-key="Tshelf2" aria-label="이동 선반 두께"><option>12</option><option>15</option><option selected>18</option><option>23</option><option>24</option><option>25</option><option>28</option><option>55</option></select><button type="button" class="x" data-kill="이동선반" aria-label="이동선반 지우기">×</button></div><div class="opt" data-opt="이동선반" hidden></div></div>
       <div class="field gr" data-home="4" data-part="문짝"><button type="button" class="pname" data-opt="문짝" aria-expanded="false">도어</button><div class="two"><select id="Tdoor" data-key="Tdoor" aria-label="도어 두께"><option>12</option><option>15</option><option selected>18</option><option>23</option><option>24</option><option>25</option><option>28</option><option>55</option></select><button type="button" class="x" data-kill="문짝" aria-label="문짝 지우기">×</button></div><div class="opt" data-opt="문짝" hidden></div></div>
-      <!-- 10-05 사장님 말씀 — 서랍재는 「마이다 바로 아래부분에 서랍재W 서랍재D 서랍바닥 의 부속으로」 나온다.
-           `data-home` 은 되살릴 자리 번호일 뿐 차례를 정하지 않는다(§4.9891) — 보이는 차례는 이 markup 차례다. -->
+      <!-- (10-05) — 서랍재는 「마이다 바로 아래부분에 서랍재W 서랍재D 서랍바닥 의 부속으로」 나온다.
+           `data-home` 은 되살릴 자리 번호일 뿐 차례를 정하지 않는다(§4.9891) — 보이는 차례는 이 markup
+           차례다. -->
       <div class="field gr" data-home="8" data-part="서랍재W"><button type="button" class="pname" data-opt="서랍재W" aria-expanded="false">서랍재W</button><div class="two"><select id="Tsw" data-key="Tsw" aria-label="서랍재W 두께"><option selected>12</option><option>15</option><option>18</option><option>23</option><option>24</option><option>25</option><option>28</option><option>55</option></select><button type="button" class="x" data-kill="서랍재W" aria-label="서랍재W 지우기">×</button></div><div class="opt" data-opt="서랍재W" hidden></div></div>
       <div class="field gr" data-home="9" data-part="서랍재D"><button type="button" class="pname" data-opt="서랍재D" aria-expanded="false">서랍재D</button><div class="two"><select id="Tsd" data-key="Tsd" aria-label="서랍재D 두께"><option selected>12</option><option>15</option><option>18</option><option>23</option><option>24</option><option>25</option><option>28</option><option>55</option></select><button type="button" class="x" data-kill="서랍재D" aria-label="서랍재D 지우기">×</button></div><div class="opt" data-opt="서랍재D" hidden></div></div>
       <div class="field gr" data-home="10" data-part="서랍바닥"><button type="button" class="pname" data-opt="서랍바닥" aria-expanded="false">서랍바닥</button><div class="two"><select id="Tsb" data-key="Tsb" aria-label="서랍바닥 두께"><option>2.7</option><option>3</option><option>5</option><option>6</option><option>9</option><option selected>12</option><option>15</option><option>18</option></select><button type="button" class="x" data-kill="서랍바닥" aria-label="서랍바닥 지우기">×</button></div><div class="opt" data-opt="서랍바닥" hidden></div></div>
@@ -767,15 +749,13 @@ dialog.phone[open]{display:flex;flex-direction:column}
       <div class="field gr" data-home="6" data-part="전면밴드"><button type="button" class="pname" data-opt="전면밴드" aria-expanded="false">전면밴드</button><div class="two"><select id="Tplinth" data-key="Tplinth" aria-label="전면밴드 두께"><option>12</option><option>15</option><option selected>18</option><option>23</option><option>24</option><option>25</option><option>28</option><option>55</option></select><button type="button" class="x" data-kill="전면밴드" aria-label="전면밴드 지우기">×</button></div><div class="opt" data-opt="전면밴드" hidden></div></div>
       <div class="field gr" data-home="7" data-part="뒷판"><button type="button" class="pname" data-opt="뒷판" aria-expanded="false">뒷판</button><div class="two"><select id="TB" data-key="TB" aria-label="뒷판 두께"><option selected>2.7</option><option>3</option><option>5</option><option>6</option><option>9</option><option>12</option><option>15</option><option>18</option><option>23</option><option>24</option><option>25</option><option>28</option><option>55</option></select><button type="button" class="x" data-kill="뒷판" aria-label="뒷판 지우기">×</button></div><div class="opt" data-opt="뒷판" hidden></div></div>
       <div id="customList"></div>
-      <!-- 지운 부속만 여기로 내려 모은다 (09-22 사장님 말씀). 설정 때문에 없는 줄은 제자리에 둔다. -->
+      <!-- 지운 부속만 여기로 내려 모은다 (09-22). 설정 때문에 없는 줄은 제자리에 둔다. -->
       <div class="field wide"><label for="newPart">부속추가</label>
         <div class="addrow"><input id="newPart" type="text" maxlength="20" placeholder="부속 이름" autocomplete="off"
              role="combobox" aria-expanded="false" aria-controls="partNames"><button id="btnAdd" type="button">추가</button>
           <div id="partNames" class="namedrop" role="listbox" hidden></div></div>
         <small id="addWarn" class="warn"></small></div>
-      <!-- 10-05 사장님 말씀: 「조립된 서랍과 마이다 측판사이의 공간 따위의 **조립된 서랍 자체의 구조 관계**는
-           **서랍설정** 이라는 메뉴를 **부속추가 아래**에 두어 조정 할 수 있어야 합니다」.
-           부속 상세옵션과 **같은 길**(`.pname[data-opt]` + `.opt[data-opt]`)이라 「저장」 을 눌러야 먹는다.
+      <!-- 부속 상세옵션과 **같은 길**(`.pname[data-opt]` + `.opt[data-opt]`)이라 「저장」 을 눌러야 먹는다.
            단추만 44px 이다 — 글자 칸이 아니라 누르는 것이다(§0). 서랍장에서만 보인다(`비활성갱신`). -->
       <div class="field wide" id="drawerSetBox"><button type="button" class="pname big" data-opt="서랍설정" aria-expanded="false">서랍설정</button><div class="opt" data-opt="서랍설정" hidden></div></div>
       <div class="field wide"><button id="btnRules" class="linkbtn" type="button">관계제어판</button></div>
@@ -783,26 +763,23 @@ dialog.phone[open]{display:flex;flex-direction:column}
   </aside>
 
   <main class="view3d" aria-label="3D 뷰">
-    <!-- 10-10 사장님 말씀 — 「3d 도면의 이 헤더부분도 2d의 헤더와 동일하게 해줘」.
-         2D 칸(`.draw`)의 머리줄과 **같은 markup·같은 CSS** 다. 모드 단추는 `.hud` 안에 있던 그것을
-         **옮긴 것**이고 새로 만든 것이 아니다 — 두 칸에 하나씩이라는 §4.58 은 그대로다. -->
+    <!-- 2D 칸(`.draw`)의 머리줄과 **같은 markup·같은 CSS** 다. 모드 단추는 `.hud` 안에 있던 그것을 **옮긴
+         것**이고 새로 만든 것이 아니다 — 두 칸에 하나씩이라는 §4.58 은 그대로다. -->
     <div class="panelhead"><h2>제작 도면</h2><div class="modeseg" role="group" aria-label="보기 모드"><button type="button" data-mode="3d" aria-pressed="true">3D</button><button type="button" data-mode="2d" aria-pressed="false">2D</button><button type="button" data-mode="sk" aria-pressed="false">스케치</button></div></div>
     <div class="v3body">
     <canvas id="c3d"></canvas>
-    <!-- 10-06 사장님 말씀 — 「동작시 서랍측면에 측판 끝으로 부터 몇mm 나오는지 표기해줘 **제일 하단서랍 1칸에**」.
-         떠 있는 딱지 하나다(`position:absolute`) — **칸 높이를 한 픽셀도 안 뺏는다**(§4.94 의 그 길).
+    <!-- 떠 있는 딱지 하나다(`position:absolute`) — **칸 높이를 한 픽셀도 안 뺏는다**(§4.94 의 그 길).
          `pointer-events:none` 이라 3D 를 짚는 손가락을 안 가로챈다. -->
     <div class="outtag" id="outTag" hidden></div>
-    <!-- 외형 치수 — 3D·2D 칸 위에 떠 있는 띠. 높이를 안 뺏는다 (사장님 말씀 09-28 · 관리자가 정한 길).
-         `모드띠맞추기()` 가 보이는 칸으로 옮겨 붙인다. -->
+    <!-- 외형 치수 — 3D·2D 칸 위에 떠 있는 띠. 높이를 안 뺏는다 (사용자 요청 09-28 · 관리자가 정한 길).
+         `모드띠맞추기` 가 보이는 칸으로 옮겨 붙인다. -->
     <div class="dims" id="dimsBar">
       <div class="d"><i>폭</i><input id="W" data-key="W" type="number" min="300" max="2400" step="1" value="800"><span>mm</span></div>
       <div class="d"><i>깊이</i><input id="D" data-key="D" type="number" min="200" max="800" step="1" value="400"><span>mm</span></div>
       <div class="d"><i>높이</i><input id="H" data-key="H" type="number" min="300" max="2400" step="1" value="1800"><span>mm</span></div>
     </div>
     <div class="hud">
-      <!-- 10-15 사장님 말씀 — 「그림 상부에 등각좌/등각우/ 정면/뒷면 선택으로 각 그림만 보여지게」.
-           `.hud` 안에 두면 떠 있는 알약 묶음 꼴·44px 이 그대로 오고 폰에서는 그림 바로 위에 선다. -->
+      <!-- `.hud` 안에 두면 떠 있는 알약 묶음 꼴·44px 이 그대로 오고 폰에서는 그림 바로 위에 선다. -->
       <div class="skv" role="group" aria-label="스케치 시점">
         <button type="button" data-skv="0">등각좌</button>
         <button type="button" data-skv="1" aria-pressed="true">등각우</button>
@@ -910,13 +887,13 @@ dialog.phone[open]{display:flex;flex-direction:column}
     </div>
   </div>
   <div class="bview" id="bomBig"></div>
-  <!-- 10-01 사장님 말씀 「이런 상세정보는 이곳에 나타날 필요없음」 — 왼쪽 설정 칸에서 여기로 **옮겼다**.
-       지운 것이 아니다. 같은 노드를 그대로 옮겼으므로 `update()` 가 채우는 길은 한 줄도 안 바뀐다. -->
+  <!-- 왼쪽 설정 칸에서 여기로 **옮겼다**. 지운 것이 아니다. 같은 노드를 그대로 옮겼으므로 `update` 가
+       채우는 길은 한 줄도 안 바뀐다. -->
   <div class="stats">
     <div class="stat"><b id="stPitch">–</b><span>선반 간격 (내부 유효)</span></div>
     <div class="stat"><b id="stInner">–</b><span>내부 폭 × 깊이</span></div>
-    <!-- 실제 외경 (09-30 사장님 말씀 「실제외경을 따로 표기」) — 입력과 같으면 update() 가 접는다.
-       `.stat` 은 이 집에 이미 있는 글줄 꼴이다. 새 모양을 만들지 않았다. -->
+    <!-- 실제 외경 (09-30) — 입력과 같으면 update 가 접는다. `.stat` 은 이 프로그램에 이미 있는 글줄
+       꼴이다. 새 모양을 만들지 않았다. -->
     <div class="stat" id="stOuterRow" style="grid-column:1/-1"><b id="stOuter">–</b><span>실제 외경</span></div>
     <div class="stat"><b id="stAreaT">–</b><span id="stAreaTLabel">18T 소요 면적</span></div>
     <div class="stat"><b id="stAreaB">–</b><span id="stAreaBLabel">9T 소요 면적</span></div>
@@ -928,7 +905,7 @@ dialog.phone[open]{display:flex;flex-direction:column}
   </div>
 </div></dialog>
 
-<!-- 상품검색 (12-03 사장님 말씀) — 영림원 등록완료 제품명만. 이름을 누르면 그 제품의 부속. -->
+<!-- 상품검색 (12-03) — 영림원 등록완료 제품명만. 이름을 누르면 그 제품의 부속. -->
 <dialog id="srchDlg"><div class="dlg sdlg">
   <div class="dlghead"><h3>상품검색</h3><button type="button" class="dlgx" id="srchX" aria-label="닫기">×</button></div>
   <div id="srchBar"><button type="button" id="srchGen" class="primary" disabled>도면생성</button></div>
@@ -936,13 +913,13 @@ dialog.phone[open]{display:flex;flex-direction:column}
   <div id="srchList"></div>
 </div></dialog>
 
-<!-- 단가관리 (11-09 사장님 말씀) — 도면에 쓰인 보드 두께마다 단가 한 칸. 금액 셈은 아직 없다. -->
+<!-- 단가관리 (11-09) — 도면에 쓰인 보드 두께마다 단가 한 칸. 금액 셈은 아직 없다. -->
 <dialog id="priceDlg"><div class="dlg sdlg">
   <div class="dlghead"><h3>단가관리</h3><button type="button" class="dlgx" id="priceX" aria-label="닫기">×</button></div>
   <div id="priceList"></div>
 </div></dialog>
 
-<!-- 부속매칭 (11-27 사장님 말씀) — 왼쪽 NRS 부속명 · 오른쪽 영림원 부속(완료 품목) 드롭다운 -->
+<!-- 부속매칭 (11-27) — 왼쪽 NRS 부속명 · 오른쪽 영림원 부속(완료 품목) 드롭다운 -->
 <dialog id="matchDlg"><div class="dlg sdlg" id="matchBox">
   <div class="dlghead"><h3>부속매칭</h3><button type="button" class="dlgx" id="matchX" aria-label="닫기">×</button></div>
   <div class="mtwrap"><table id="matchTbl"><colgroup><col id="mtc1"><col></colgroup>
@@ -951,7 +928,7 @@ dialog.phone[open]{display:flex;flex-direction:column}
   <div id="matchPick" hidden><input id="matchQ" type="search" aria-label="검색" autocomplete="off"><div id="matchList"></div></div>
 </div></dialog>
 
-<!-- 도면생성 설문 (11-02 사장님 말씀) — ① 참고 품목 ② 부속마다 참고 품목의 어느 부속인지 -->
+<!-- 도면생성 설문 (11-02) — ① 참고 품목 ② 부속마다 참고 품목의 어느 부속인지 -->
 <dialog id="genDlg"><div class="dlg sdlg">
   <div class="dlghead"><h3>도면생성</h3><button type="button" class="dlgx" id="genX" aria-label="닫기">×</button></div>
   <b id="genName"></b>
@@ -989,58 +966,49 @@ const 규칙기본 = { 이름:'', 이동좌우:1, 이동앞뒤:10, 뒷판키움:
                      둘이었다. **`전면밴드유격` 하나로 모았다**(기본 30 — 옛 `걸레앞` 기본과 같다).
                      재는 자리도 몸통 앞면(0)이 아니라 **하판 앞면**이다. 옛 값은 그대로 옮겨 읽는다. */
                   전면밴드유격:30,
-                  /* 10-02 사장님 말씀 — 전면밴드 「하판커버」 꼴의 유격이다. 「전면밴드유격은 전면밴드가
-                     0.5mm단위로 **하판의 위로** 위치」 — 밴드 윗면이 하판 윗면보다 이만큼 위다(위아래).
+                  /* 10-02 — 전면밴드 「하판커버」 꼴의 유격이다. 「전면밴드유격은 전면밴드가 0.5mm단위로 **하판의
+                     위로** 위치」 — 밴드 윗면이 하판 윗면보다 이만큼 위다(위아래).
                      ⚠ 옛 `전면밴드유격`(앞뒤로 물리는 값)에 **덮어쓰지 않았다** — 재는 방향이 다르다.
                      한 열쇠에 두 뜻을 담으면 반드시 사고 난다(관리자가 못 박았다). 기본 0 = 지금과 똑같이. */
                   밴드커버유격:0,
-                  // 09-28 사장님 말씀 — 부속마다 0.5mm 단위로 물리고 띄운다. **기본은 다 0 = 지금과 똑같이**.
+                  // 09-28 — 부속마다 0.5mm 단위로 물리고 띄운다. **기본은 다 0 = 지금과 똑같이**.
                   측판들임:0, 상판내림:0, 측판내밈:0, 고정선반들임:0, 이동선반들임:0,
                   하판측판들임:0,
-                  /* 10-02 사장님 말씀 — 「하판올림 옵션은 **전면밴드 사이즈높이 설정과 겹치므로 삭제**해 주세요」.
-                     그래서 `하판올림` 은 없앴다. 하판 밑면은 전면밴드 높이(`plinth`)가 정한다 — 그 한 값뿐이다.
-                     옛 설정에 담겨 있어도 **아무것도 안 가리킨다**(경첩 좌·우를 지울 때와 같은 길 · §4.94). */
-                  /* 10-01 사장님 말씀 — 「하판의 측판사이 옵션시 하판유격 옵션이 생성되어 측판의 안쪽으로
-                     0.5mm단위로 줄어들게 할 수 있어야 합니다」. **깊이** 쪽이다.
+                  /* `하판올림` 은 없앴다. 하판 밑면은 전면밴드 높이(`plinth`)가 정한다 — 그 한 값뿐이다. 옛 설정에 담겨
+                     있어도 **아무것도 안 가리킨다**(경첩 좌·우를 지울 때와 같은 길 · §4.94). */
+                  /* **깊이** 쪽이다.
                      ⚠ 「전면밴드유격」 은 옛 `걸레앞` 을 **옮겨 담은 것**이다 — 두 군데 있던 값을 하나로 모았다(§4.9884). */
                   하판유격:0,
-                  // 10-01 사장님 말씀 — 상판이 측판 위일 때 **측판 깊이가 줄어든다**(화면 이름 「측판 들임」).
-                  // 열쇠를 새로 둔 것은 옛 `측판들임`(= 이제 화면 이름 「상판유격」)이 좌우 자리를 맡고 있어서다.
+                  // 10-01 — 상판이 측판 위일 때 **측판 깊이가 줄어든다**(화면 이름 「측판 들임」). 열쇠를 새로 둔 것은
+                  // 옛 `측판들임`(= 이제 화면 이름 「상판유격」)이 좌우 자리를 맡고 있어서다.
                   측판깊이들임:0,
-                  /* 10-03 사장님 말씀 — 「서랍장의 가로대는 **깊이를 입력하는 방식**이고 선반유격은
-                     필요없는 옵션이야 가로대의 깊이 입력시 입력한 깊이의 가로대가 되어 **마이다의 안쪽에 붙는다**」.
-                     **기본 0 = 자동**(전처럼 안쪽 끝까지) — 0 이면 고치기 전과 한 톨도 같다.
+                  /* **기본 0 = 자동**(전처럼 안쪽 끝까지) — 0 이면 고치기 전과 한 톨도 같다.
                      ⚠ 열쇠를 새로 둔 것은 `고정선반들임`(유격 · 앞에서 빼는 값)과 **재는 뜻이 다르기 때문**이다.
                         한 열쇠에 두 뜻을 담으면 반드시 사고 난다(§0 · `밴드커버유격` 과 같은 길). */
                   가로대깊이:0,
-                  /* 10-05 사장님 말씀 — 서랍. 「서랍은 각 마이다의 하부 끝에서 **21mm 올라간 지점** 부터 위치하며
-                     좌우 양 끝은 **측판으로부터 13mm씩** 공간이 생기도록 사이징된다 … 서랍의 기본높이는 마이다의
-                     총높이에서 **하부 21mm 상부 21mm** 제외한 사이즈 … **- 50mm의값** … 홈가공의 시작점을
-                     서랍재의 바닥으로 부터 **20mm** 지점」.
-                     네 값은 「서랍설정」(부속추가 아래)에서, 홈 시작점은 **서랍바닥 제 옵션 판**에서 고친다.
+                  /* 10-05 — 서랍. 「서랍은 각 마이다의 하부 끝에서 **21mm 올라간 지점** 부터 위치하며 좌우 양 끝은
+                     **측판으로부터 13mm씩** 공간이 생기도록 사이징된다 … 서랍의 기본높이는 마이다의
+                     총높이에서 **하부 21mm 상부 21mm** 제외한 사이즈 … **- 50mm의값** … 홈가공의
+                     시작점을 서랍재의 바닥으로 부터 **20mm** 지점」. 네 값은 「서랍설정」(부속추가
+                     아래)에서, 홈 시작점은 **서랍바닥 제 옵션 판**에서 고친다.
                      ⚠ 열쇠를 새로 둔 것은 재는 뜻이 다 다르기 때문이다 — 한 열쇠에 두 뜻을 담으면 반드시 사고 난다(§0). */
                   서랍위유격:21, 서랍아래유격:21, 서랍레일:13, 서랍깊이줄임:50, 서랍홈시작:20,
-                  /* 10-06 사장님 말씀 — 「서랍설정에 **레일설정** 옵션을 추가 … 레일의 길이는
-                     250/300/350/400/450/500/550 이 있으며 **측판의 실제 사용깊이 보다 긴 레일은 선택할 수 없습니다**」.
-                     **0 = 안 고름**이고 그때는 **들어가는 가장 긴 것**을 보인다(§4.9851). 길이 말고는 아무것도 안 움직인다. */
+                  /* **0 = 안 고름**이고 그때는 **들어가는 가장 긴 것**을 보인다(§4.9851). 길이 말고는 아무것도 안
+                     움직인다. */
                   레일길이:0,
-                  /* 10-06 사장님 말씀 — 「마이다 옵션에 **측판과의 유격**을 결정하는 측판유격 옵션을 추가 …
-                     **측판보다 안쪽으로만** 들어갈 수 있으며 **0.5mm 단위** … **마이다의 이동에 맞춰 서랍이 이동하며
-                     이 서랍의 이동에 따라 서랍재의 사이징에 영향**이 가야 합니다」.
-                     **기본 0 이라 고치기 전과 한 톨도 같다.** 서랍장(마이다)에서만 쓴다 — 수납장 문짝은 안 본다.
+                  /* **기본 0 이라 고치기 전과 한 톨도 같다.** 서랍장(마이다)에서만 쓴다 — 수납장 문짝은 안 본다.
                      ⚠ 열쇠를 새로 둔 것은 **측판 판의 `측판내밈`(화면 이름도 「측판유격」)과 전혀 다른 값**이기 때문이다.
                         이름이 같다고 한 열쇠에 담으면 반드시 사고 난다(§0). */
                   마이다측판유격:0 };
-/* 10-02 사장님 말씀 — 「품목의 선택으로 해당 품목에 맞는 새로운 관계의 제품이 나타나게」.
-   **앞머리(`cabinet-studio`)는 안 건드린다**(§0). 품목 한 마디를 **뒤에** 더하는 것뿐이다.
-     cabinet-studio.품목                       ← 마지막에 보던 품목
-     cabinet-studio.<품목>.규칙 · .부속 · .손질 · .지난부속 · .결
-   설계는 §4.9876 에 적어 두었다. */
+/* **앞머리(`cabinet-studio`)는 안 건드린다**(§0). 품목 한 마디를 **뒤에** 더하는 것뿐이다.
+   cabinet-studio.품목 ← 마지막에 보던 품목 cabinet-studio.<품목>.규칙 · .부속 · .손질 · .지난부속 ·
+   .결 설계는 §4.9876 에 적어 두었다. */
 const 곳간 = 'cabinet-studio';
 const 품목값 = ['수납장', '서랍장'];
-/* 11-02 사장님 말씀 — 조혼가구 상품으로 **새 품목**을 만든다(「도면생성」 · 아래 설문 판).
-   새 품목은 `cabinet-studio.새품목` 한 줄에 목록으로 담기고, 제 곳간은 다른 품목과 똑같이 `cabinet-studio.<상품명>.*` 다.
-   **관계는 참고 품목의 것을 그대로 쓴다** — `본품목()` 이 새 품목을 그 바탕(수납장·서랍장)으로 돌려준다. */
+/* 11-02 — 조혼가구 상품으로 **새 품목**을 만든다(「도면생성」 · 아래 설문 판). 새 품목은
+   `cabinet-studio.새품목` 한 줄에 목록으로 담기고, 제 곳간은 다른 품목과 똑같이
+   `cabinet-studio.<상품명>.*` 다. **관계는 참고 품목의 것을 그대로 쓴다** — `본품목` 이 새 품목을 그
+   바탕(수납장·서랍장)으로 돌려준다. */
 const 새품목들 = [];
 try {
   const a = JSON.parse(localStorage.getItem(곳간 + '.새품목') || 'null');
@@ -1053,23 +1021,22 @@ const 본품목 = 품 => { let p = 품;
   for (let n = 0; n < 30; n++){ const x = 새품목들.find(y => y.이름 === p); if (!x) return p; p = x.참고; }
   return '수납장'; };
 const 품목키 = 품 => 본품목(품 || state.품목);
-/* 11-02 사장님 말씀 — 보링 체결방식. **지금은 미니픽스 하나뿐**이다. 체결방식이 늘면 여기 한 낱말을 더한다.
-   보링 위치·크기 규칙은 **아직 정해지지 않았다** — 도면에 구멍을 그리지 않는다(§4.98270). */
+/* 11-02 — 보링 체결방식. **지금은 미니픽스 하나뿐**이다. 체결방식이 늘면 여기 한 낱말을 더한다. 보링
+   위치·크기 규칙은 **아직 정해지지 않았다** — 도면에 구멍을 그리지 않는다(§4.98270). */
 const 보링값 = ['미니픽스'];
 let 지금품목 = '수납장';
 try { const v = localStorage.getItem(곳간 + '.품목'); if (품목값.includes(v)) 지금품목 = v; } catch (e) {}
 const 칸 = (이름, 품) => `${곳간}.${품 || 지금품목}.${이름}`;
 /* ───────── 품목마다 갈리는 관계 ─────────
-   10-02 사장님 말씀: 「**서랍장 품목에는 이동선반 부속이 발생하지 않습니다.**」
    품목마다 갈리는 첫 관계다. 앞으로 늘어날 자리이므로 **이 한 자리에 모아 둔다.**
-   ⚠ **`state` 값을 품목 때문에 0 으로 볼 때는 담긴 값을 절대 지우지 않는다.**
-      `state.shelvesM = 0` 으로 고쳐 버리면 사장님이 수납장에 맞춰 둔 단수가 날아간다
-      (`state` 는 품목마다 안 갈라진다 · §7.5). **셈에서만 0 으로 본다** —
-      하판 「측판 아래」 에서 전면밴드를 없앨 때와 같은 길이다(`걸레높이 = 아래덮 ? 0 : plinth`). */
+   ⚠ **`state` 값을 품목 때문에 0 으로 볼 때는 담긴 값을 절대 지우지 않는다.** `state.shelvesM = 0`
+      으로 고쳐 버리면 사용자가 수납장에 맞춰 둔 단수가 날아간다 (`state` 는 품목마다 안 갈라진다 ·
+      §7.5). **셈에서만 0 으로 본다** — 하판 「측판 아래」 에서 전면밴드를 없앨 때와 같은
+      길이다(`걸레높이 = 아래덮 ? 0 : plinth`). */
 // 10-05 — 서랍재 세 가지는 **서랍장에만** 발생한다(「서랍장 상태에서 발생되는 기본 부속」).
 const 품목없는부속 = { 수납장:['서랍재W','서랍재D','서랍바닥'], 서랍장:['이동선반'] };
 const 품목밖 = (이름, 품) => (품목없는부속[품목키(품)] || []).includes(이름);
-/* 품목마다 부속 **명칭**이 다르다 (10-02 사장님 말씀: 「**서랍장 품목의 고정선반의 명칭은 가로대 입니다**」).
+/* 품목마다 부속 **명칭**이 다르다 (10-02).
    ⚠ **저장 열쇠는 한 글자도 안 건드린다** — `data-part`·`data-opt`·`data-kill`·`Tshelf`·`규칙.고정선반들임`
       다 옛 이름 그대로다(§4.85 「전면밴드 = 옛 걸레받이」 와 같은 길 — 열쇠를 바꾸면 담긴 값이 날아간다).
       바뀌는 것은 **부속의 이름**뿐이다 — 부품표·도면·3D·화면 줄에 그 이름으로 나간다. */
@@ -1078,7 +1045,7 @@ const 부속이름 = (이름, 품) => (품목이름[품목키(품)] || {})[이�
 const 본이름 = (이름, 품) => { const m = 품목이름[품목키(품)] || {};        // 명칭 → 본이름(저장 열쇠)
   return Object.keys(m).find(k => m[k] === 이름) || 이름; };
 
-/* ───────── 부속명 짝 (11-27 사장님 말씀) — 임시 ─────────
+/* ───────── 부속명 짝 (11-27) — 임시 ─────────
    「현재 엔알에스에서 사용된 부속명 보여주고 옆에 해당값을 영림원의 부속으로 바꿀 수 있는 드롭다운선택칸」.
    ⚠ 표시 이름만 바꾼다. 모델 안 부속 이름·저장 열쇠(`data-part`·`data-opt`·`data-kill`·`Tshelf`·`규칙.*`·`자리`)는 그대로다 —
       화면에 이름을 내보내는 자리에서만 `표시()` 를 거친다. 짝이 없으면 `표시(n) === n` 이라 도면은 한 톨도 안 달라진다.
@@ -1087,10 +1054,10 @@ const 짝칸 = 곳간 + '.부속짝';
 let 부속짝 = {};
 try { const o = JSON.parse(localStorage.getItem(짝칸) || 'null'); if (o && typeof o === 'object' && !Array.isArray(o)) 부속짝 = o; } catch (e) {}
 const 짝저장 = () => { try { localStorage.setItem(짝칸, JSON.stringify(부속짝)); } catch (e) {} };
-/* 11-28 사장님 말씀 — 「측판과 도어를 R/L로 나눠야하고 R L 위치는 **정면에서 바라봤을때 오른쪽이 R 왼쪽이 L**」.
-   측판(두 장)과 수납장 문짝(도어, 두 짝)만 R·L 로 갈린다 — 담는 열쇠는 `측판 R`·`측판 L`·`문짝 R`·`문짝 L`(짝 담는 곳 안에서만).
-   부속의 `쪽`('R'|'L') 은 모델 부속에 붙는 **꼬리표**일 뿐 이름·저장 열쇠는 안 바뀐다. 옛 한 줄 값(`측판`·`문짝`)은 불러올 때 R·L 둘 다로 옮겨 담는다.
-   `쪽` 이 없으면(도어 한 장·서랍장 마이다·이름만 아는 자리) R·L 이 같은 값일 때만 그 이름을 쓴다. */
+/* 측판(두 장)과 수납장 문짝(도어, 두 짝)만 R·L 로 갈린다 — 담는 열쇠는 `측판 R`·`측판 L`·`문짝
+   R`·`문짝 L`(짝 담는 곳 안에서만). 부속의 `쪽`('R'|'L') 은 모델 부속에 붙는 **꼬리표**일 뿐 이름·저장
+   열쇠는 안 바뀐다. 옛 한 줄 값(`측판`·`문짝`)은 불러올 때 R·L 둘 다로 옮겨 담는다. `쪽` 이 없으면(도어
+   한 장·서랍장 마이다·이름만 아는 자리) R·L 이 같은 값일 때만 그 이름을 쓴다. */
 const 쪽있는본 = (본, 품) => 본 === '측판' || (본 === '문짝' && 품목키(품) !== '서랍장');
 Object.keys(부속짝).forEach(품 => { const m = 부속짝[품]; if (!m || typeof m !== 'object') return;
   ['측판', '문짝'].forEach(본 => { if (!쪽있는본(본, 품) || m[본] === undefined) return;
@@ -1101,24 +1068,24 @@ const 표시 = (이름, 품, 쪽) => { const m = 부속짝[품 || state.품목];
   if (쪽 === 'R' || 쪽 === 'L') return m[본 + ' ' + 쪽] || 이름;
   const R = m[본 + ' R'], L = m[본 + ' L']; return (R && R === L) ? R : 이름; };
 const 쪽갈림 = p => !!p.쪽 && 표시(p.name, undefined, 'R') !== 표시(p.name, undefined, 'L');
-/* 그 품목에서 **두께(사이즈)를 0.5mm 단위로 임의 입력**하는 부속 (같은 말씀).
-   줄의 두께 고르개(`select`)를 숫자 칸으로 갈아 끼운다 — 담는 열쇠(`Tshelf`)는 그대로다. */
+/* 그 품목에서 **두께(사이즈)를 0.5mm 단위로 임의 입력**하는 부속 (같은 요청). 줄의 두께
+   고르개(`select`)를 숫자 칸으로 갈아 끼운다 — 담는 열쇠(`Tshelf`)는 그대로다. */
 const 품목자유두께 = { 수납장:[], 서랍장:['고정선반'] };
-/* 그 품목에서 **깊이를 직접 입력**하는 부속 (10-03 사장님 말씀: 「서랍장의 가로대는 깊이를 입력하는
-   방식이고 **선반유격은 필요없는 옵션**이야」). 상세옵션의 「선반유격」 칸 자리에 **깊이 칸**이 선다.
+/* 그 품목에서 **깊이를 직접 입력**하는 부속 (10-03). 상세옵션의 「선반유격」 칸 자리에 **깊이 칸**이
+   선다.
    ⚠ **`품목밖`(`품목없는부속`)에 넣는 길로 가지 마라** — 그것은 `buildModel` 도 보는 자라
       거기 넣으면 가로대가 **도면에서 사라진다**(§4.9864 에서 한 번 짚은 덫이다).
    ⚠ 「선반유격」 은 칸만 감추지 않는다 — **셈에서도 0 으로 본다**(§4.9899 의 그 규칙).
       담긴 `고정선반들임` 값은 **안 지운다** — 수납장으로 돌아가면 그대로 살아난다. */
 const 품목깊이입력 = { 수납장:[], 서랍장:['고정선반'] };
 const 깊이입력인가 = (이름, 품) => (품목깊이입력[품목키(품)] || []).includes(이름);
-/* 도어 방식의 이름 — 서랍장은 「외부 / 내부」 다 (10-02 사장님 말씀: 「도어의 인도어 아웃도어 와
-   **동일 개념의 외부/내부** 선택이 가능하게」). **값(`out`·`in`)과 셈은 한 글자도 안 건드렸다 — 이름만이다.** */
+/* 도어 방식의 이름 — 서랍장은 「외부 / 내부」 다 (10-02). **값(`out`·`in`)과 셈은 한 글자도 안
+   건드렸다 — 이름만이다.** */
 const 모드값 = { 수납장:{ out:'아웃도어', in:'인도어' }, 서랍장:{ out:'외부', in:'내부' } };
 const 모드글 = (v, 품) => (모드값[품목키(품)] || 모드값.수납장)[v];
-/* 옛 한 벌(앞머리만 쓰던 것)을 **수납장** 으로 한 번만 옮겨 담는다.
-   값은 한 글자도 안 고치고 통째로 옮긴다. 새 열쇠가 이미 있으면 아무것도 안 한다.
-   **사장님이 맞춰 두신 값이 하나도 날아가면 안 된다** — 이것이 제일 중요하다(관리자). */
+/* 옛 한 벌(앞머리만 쓰던 것)을 **수납장** 으로 한 번만 옮겨 담는다. 값은 한 글자도 안 고치고 통째로
+   옮긴다. 새 열쇠가 이미 있으면 아무것도 안 한다. **사용자가 맞춰 둔 값이 하나도 날아가면 안 된다**
+   — 이것이 제일 중요하다(관리자). */
 try {
   const 다섯 = ['규칙', '부속', '손질', '지난부속', '결'];
   if (localStorage.getItem(칸('규칙', '수납장')) === null
@@ -1130,40 +1097,37 @@ try {
 let 규칙 = { ...규칙기본 }, 만든부속 = [];
 // 도면에서 부속을 골라 손질한 것. 자리(이름+좌표)로 짚는다 — 치수를 바꿔 그 자리가 없어지면 저절로 풀린다.
 let 손질 = { 숨김:[], 지움:[], 복제:{} };
-// 만들었다가 지운 부속을 기억해 둔다 — 「부속 만들기」 칸을 누르면 이 목록에서 되살린다(사장님 말씀 09-17).
+// 만들었다가 지운 부속을 기억해 둔다 — 「부속 만들기」 칸을 누르면 이 목록에서 되살린다(사용자 요청
+// 09-17).
 let 지난부속 = [];
-// 결 방향 — 사장님 말씀(09-22) 「결방향 표기 가로 세로 세팅 하게 해서 세팅없을시(결없음, 기본세팅)
-// 결방향 표기 안되게」. 부속 이름 → '가로'|'세로'. 없으면 「결없음」 이고 어디에도 결을 안 적는다.
-const 밴드꼴값 = ['하판아래','하판커버'];        // 10-02 사장님 말씀 — 전면밴드 두 가지 꼴
+// 결 방향 — (09-22). 부속 이름 → '가로'|'세로'. 없으면 「결없음」 이고 어디에도 결을 안 적는다.
+const 밴드꼴값 = ['하판아래','하판커버'];        // 10-02 — 전면밴드 두 가지 꼴
 const 결방향값 = ['가로','세로'];
 let 결설정 = {};
 const 결표기 = 이름 => 결방향값.includes(결설정[이름]) ? 결설정[이름] : '';
-/* ───────── 엣지설정 (10-06 사장님 말씀) ─────────
-   사장님 말씀: 「모든 품목에 엣지설정 옵션을 추가해 주세요. … 각 부품별 재단면에 대한 엣지필름 가공 부착 여부를
-   세팅하는곳 … W, D 에대해 각각 0/1/2 드롭다운 … 엣지필름 두께 0.45/1/1.5/2 … RT 가공 … 0.5/1/1.5/2 …
-   이 두가지 설정으로 **재단 사이즈**라는 중요한 정보가 발생합니다. 지금까지의 도면은 이 모든 가공이 완료
-   되었을때 기준의 부속 사이즈가 계산된 것 … 0.45 는 편의상 **0.5로 계산**」
+/* ───────── 엣지설정 (10-06) ─────────
+   요청
 
-   ⚠ **셈은 사장님이 드신 보기가 정한다** — W 800 · 필름 1 · W-2 · D-2 · RT 0.5 → 재단 W **799**.
-      재단판의 양 끝을 RT 로 깎고(−RT) 거기에 필름을 붙이므로(+필름), 한 면당 **(필름 − RT)** 만큼만 커진다.
-      그러니 거꾸로 재단 = 도면 − 면수 × (필름 − RT). 800 − 2×(1−0.5) = **799**. ✔
-   ⚠ **W·D 설정은 치수와 엇갈린다.** 사장님 글이 「**W는** ((0.5*2) **D면**의 RT … + (1*2) **D면**의 엣지 …)」 다.
-      「W-2」 는 **W(가로)면** 양쪽을 가공한다는 뜻이고, 그 두 면은 **D 치수**의 양 끝에 있다.
-      그래서 **W설정 → D 치수** · **D설정 → W 치수** 를 깎는다. 이 엇갈림을 바로잡지 마라.
+   ⚠ **셈은 사용자가 제시한 예가 정한다** — W 800 · 필름 1 · W-2 · D-2 · RT 0.5 → 재단 W **799**.
+      재단판의 양 끝을 RT 로 깎고(−RT) 거기에 필름을 붙이므로(+필름), 한 면당 **(필름 − RT)** 만큼만
+      커진다. 그러니 거꾸로 재단 = 도면 − 면수 × (필름 − RT). 800 − 2×(1−0.5) = **799**. ✔
+   ⚠ **W·D 설정은 치수와 엇갈린다.** 사용자 글이 「**W는** ((0.5*2) **D면**의 RT … + (1*2) **D면**의
+      엣지 …)」 다. 「W-2」 는 **W(가로)면** 양쪽을 가공한다는 뜻이고, 그 두 면은 **D 치수**의 양 끝에
+      있다. 그래서 **W설정 → D 치수** · **D설정 → W 치수** 를 깎는다. 이 엇갈림을 바로잡지 않는다.
    ⚠ **기본은 「지금과 똑같이 나오는 값」** — 면수 W-0 · D-0 이다. 그러면 (필름−RT) 가 무엇이든 0 이 곱해져
       재단 = 도면이고, 아래 `재단사이즈()` 가 **null** 을 돌려 도면에 줄이 안 붙는다. 오늘 도면과 한 톨도 안 달라진다. */
 const 엣지면값 = [0, 1, 2], 엣지필름값 = [0.45, 1, 1.5, 2], 엣지RT값 = [0, 0.5, 1, 1.5, 2];
-/* 「RT없음」 은 값 0 이다 (10-07 사장님 말씀) — 깎아 내는 두께가 없다는 뜻이라
-   `한면 = 필름 − RT` 가 곧 필름 두께가 된다. 뒷판 얇은 두께에서 엣지를 아예 안 하는 길이기도 하다. */
+/* 「RT없음」 은 값 0 이다 (10-07) — 깎아 내는 두께가 없다는 뜻이라 `한면 = 필름 − RT` 가 곧 필름
+   두께가 된다. 뒷판 얇은 두께에서 엣지를 아예 안 하는 길이기도 하다. */
 const RT이름 = v => Number(v) === 0 ? 'RT없음' : String(v);
-/* 엣지를 아예 안 하는 두께 (10-07 사장님 말씀 — 「뒷판 … 얇은 두께는 엣지 가공을 아예 안 한다」) */
+/* 엣지를 아예 안 하는 두께 (10-07) */
 const 엣지안함두께 = [2.7, 3, 5, 6, 9];
 const 엣지기본 = { 필름:1, RT:0.5 };
 let 엣지설정 = {}, 엣지기본표 = {};          // 기본표는 `update()` 가 모델을 세운 뒤 채운다
 const 엣지기본하나 = 이름 => 엣지기본표[이름] || { 면:[], RT:엣지기본.RT };
-/* ⚠ **기본값은 3D 접촉이 낸다** (10-07 사장님 말씀 · 10-08 에 사장님이 다시 못 박으셨다 —
-   「엣지설정은 이전설정으로」 는 **고르개** 이야기였고 **접촉에 따른 자동 설정은 건들면 안 된다**).
-   담는 꼴·고르개는 면수(W·D) 그대로다 — 사장님이 고르시면 그 값이, 안 고르시면 **접촉이 낸 값**이 쓰인다. */
+/* ⚠ **기본값은 3D 접촉이 낸다** (10-07) · 10-08 에 사용자가 다시 확정했다 — 「엣지설정은
+   이전설정으로」 는 **고르개** 이야기였고 **접촉에 따른 자동 설정은 건들면 안 된다**. 담는 꼴·고르개는
+   면수(W·D) 그대로다 — 사용자가 고르면 그 값이, 안 고르면 **접촉이 낸 값**이 쓰인다. */
 const 엣지 = 이름 => {
   const v = 엣지설정[이름] || {}, 기 = 엣지기본하나(이름);
   const 기W = 기.면.filter(x => 엣지W면.includes(x)).length;
@@ -1173,20 +1137,19 @@ const 엣지 = 이름 => {
            필름: 엣지필름값.includes(v.필름) ? v.필름 : 엣지기본.필름,
            RT: 엣지RT값.includes(v.RT) ? v.RT : 기.RT };
 };
-/* ── 엣지가 **어느 변**인가 — 도면에 그리기 위한 것뿐이다 (10-07 사장님 말씀) ──
-   사장님 말씀: 「지금 설정된 엣지상태로 엣지면이 어디인지 알 수 있지? 즉 고정선반의 경우 w면이 1 인데
-   w면은 두면 이잖아 이럴때 **어느면인지 특정이 되는지**를 알아야해」 → 「**도면상에 엣지 작업 모습이 보이게 해줘**」
-   ⚠ **담는 꼴은 고르개 그대로 면수(W·D) 다.** 10-08 에 사장님이 못 박으셨다 — 「엣지설정은 이전설정으로」 는
-      **고르개** 이야기이고 **접촉에 따른 자동 설정은 건들면 안 된다**. 면 이름을 담지 않고,
-      **그릴 때만** 면수에서 어느 변인지 풀어낸다(기본값은 `엣지기본표` 가 낸다).
-   이름은 **판 기준**이다 — 재단판을 눕혀 놓고 가로가 L(결 길이) · 세로가 W(결 폭)다.
-   「W 면」 = 판의 **상·하** · 「D 면」 = 판의 **좌·우**. §4.9846 의 엇갈림과 딱 맞는다(상·하를 깎으면 세로가 준다).
+/* ── 엣지가 **어느 변**인가 — 도면에 그리기 위한 것뿐이다 (10-07) ──
+   요청
+   ⚠ **담는 꼴은 고르개 그대로 면수(W·D) 다.** 10-08 에 사용자가 확정했다 — 「엣지설정은
+      이전설정으로」 는 **고르개** 이야기이고 **접촉에 따른 자동 설정은 건들면 안 된다**. 면 이름을 담지
+      않고, **그릴 때만** 면수에서 어느 변인지 풀어낸다(기본값은 `엣지기본표` 가 낸다). 이름은 **판
+      기준**이다 — 재단판을 눕혀 놓고 가로가 L(결 길이) · 세로가 W(결 폭)다. 「W 면」 = 판의 **상·하**
+      · 「D 면」 = 판의 **좌·우**. §4.9846 의 엇갈림과 딱 맞는다(상·하를 깎으면 세로가 준다).
    ⚠ 세상 기준(앞·뒤)으로 두지 마라 — 측판은 판 상·하가 세상 앞·뒤인데 **문짝은 눕혀 그려 세상 좌·우**다. */
 const 엣지면이름 = ['상','하','좌','우'], 엣지W면 = ['상','하'], 엣지D면 = ['좌','우'];
-/* 10-09 사장님 말씀 — 「**서랍재 D의 경우 d면의 한부분은 마이다와 접촉되어 있기 때문에 엣지 작업을 하지 않습니다.
-   -또한 d면의 마이다 반대족의 경우 실제 물리적 현실에서 보이지 않는 부분이기때문에 엣지 작업을 하지 않습니다.**」
-   **접촉 자동세팅의 기본값을 사장님이 바로잡아 주신 것이다**(§4.9842 는 마이다를 접촉 상대로 안 봐서 D 2 로 냈다).
-   ⚠ W 면은 말씀에 없다 — 건드리지 않았다. ⚠ 고르개로 고르시면 그 값이 이긴다(`엣지()` 가 담긴 값을 먼저 본다). */
+/* **접촉 자동세팅의 기본값을 사용자가 바로잡은 것이다**(§4.9842 는 마이다를 접촉 상대로 안 봐서 D 2
+   로 냈다).
+   ⚠ W 면은 요청에 없다 — 건드리지 않았다. ⚠ 고르개로 고르면 그 값이 이긴다(`엣지` 가 담긴 값을 먼저
+   본다). */
 const 엣지빼는면 = { 서랍재D: 엣지D면 };
 /* 재단 치수(T·L·W)가 어느 축(X=폭·Y=깊이·Z=높이)인지 맞춰 본다 — 부속마다 눕는 방향이 다르다.
    `엣지기본면` 과 3D 엣지 살이 **같은 자를 쓴다** — 따로 적으면 둘이 어긋난다. */
@@ -1208,7 +1171,7 @@ const 엣지변 = 이름 => {
 /* 드러난 면 — **선 모델에서 잰다.** `buildModel` 은 한 글자도 안 건드렸다(치수·DXF 가 안 움직인다).
    ⚠ 문짝·마이다는 접촉 상대가 아니다 — 열리는 것이라 모서리를 영영 안 가린다.
    ⚠ 틈 2mm 까지는 닿은 것으로 본다 — 이동선반 좌우 1mm 같은 끼움 유격이 있다.
-   ⚠ 끼우기 뒷판은 홈 안쪽선까지 채운 것으로 본다(사장님 「가공홈의 끝까지 뒷판이 들어왔다는 가정」). */
+   ⚠ 끼우기 뒷판은 홈 안쪽선까지 채운 것으로 본다(요청). */
 function 엣지기본면(m){
   const 표 = {};
   if (!m || !m.parts) return 표;
@@ -1233,11 +1196,11 @@ function 엣지기본면(m){
   산것.forEach(p => {
     const 본 = 본이름(p.name); if (표[본]) return;
     const a = 판축(p, p._d0); if (!a) return;
-    // 뒷판 얇은 두께는 엣지를 아예 안 한다 — 면도 없고 RT 도 「RT없음」(0)이다(10-07 사장님 말씀 · §4.9845)
+    // 뒷판 얇은 두께는 엣지를 아예 안 한다 — 면도 없고 RT 도 「RT없음」(0)이다(10-07 · §4.9845)
     const 얇 = p.name === '뒷판' && 엣지안함두께.some(t => Math.abs(t - p.cut.T) < 1e-6);
     const 면 = 얇 ? [] : [...(닿나(p,a.W,0) ? [] : ['상']), ...(닿나(p,a.W,1) ? [] : ['하']),
                           ...(닿나(p,a.L,0) ? [] : ['좌']), ...(닿나(p,a.L,1) ? [] : ['우'])];
-    const 뺄 = 엣지빼는면[본] || [];                 // 사장님이 바로잡아 주신 자리 — 서랍재D 의 D면(10-09)
+    const 뺄 = 엣지빼는면[본] || [];                 // 사용자가 바로잡은 자리 — 서랍재D 의 D면(10-09)
     표[본] = { 면: 엣지면이름.filter(x => 면.includes(x) && !뺄.includes(x)), RT: 얇 ? 0 : 엣지기본.RT };
   });
   return 표;
@@ -1276,14 +1239,11 @@ function 엣지넣기(o){
 function 곳간읽기(){
   규칙 = { ...규칙기본 }; 만든부속 = []; 지난부속 = [];
   손질 = { 숨김:[], 지움:[], 복제:{} }; 결설정 = {}; 엣지설정 = {}; 상태넣기(null);
-  /* **처음 고르는 품목이면 수납장 한 벌을 통째로 베껴 온다** (10-02 관리자 · 사장님 말씀
-     「지금까지 세팅한 **수납장을 기준으로** … 일단 **현재 수납장과 동일하게**」).
-     ⚠ 나는 처음에 **공장 기본값**에서 시작하게 짰다 — 사장님 글자는 「현재 수납장과 동일하게」 다(§0).
-     **한 번만 베낀다** — 그 품목 칸이 한 번이라도 담긴 뒤로는 안 베낀다. 안 그러면
-     서랍장에서 고치신 것이 수납장 것으로 되돌아간다.
-     **담긴 글(문자열)을 그대로 옮긴다** — 아래에서 품목마다 따로 `JSON.parse` 하므로
-     두 품목이 **같은 객체를 함께 쥐는 일이 없다**(한쪽을 고치면 다른 쪽이 따라 바뀌는 그 사고).
-     수납장에 담긴 것이 아무것도 없으면 아무것도 안 베끼고 `규칙기본` 에서 시작한다. */
+  /* **처음 고르는 품목이면 수납장 한 벌을 통째로 베껴 온다** (10-02 관리자 · 요청).
+     ⚠ **공장 기본값**이 아니라 현재 수납장 값에서 시작한다(§0). **한 번만 베낀다** — 그 품목 칸이 한 번이라도 담긴 뒤로는 안 베낀다. 안 그러면 서랍장에서
+     고친 것이 수납장 것으로 되돌아간다. **담긴 글(문자열)을 그대로 옮긴다** — 아래에서 품목마다 따로
+     `JSON.parse` 하므로 두 품목이 **같은 객체를 함께 쥐는 일이 없다**(한쪽을 고치면 다른 쪽이 따라
+     바뀌는 그 사고). 수납장에 담긴 것이 아무것도 없으면 아무것도 안 베끼고 `규칙기본` 에서 시작한다. */
   try {
     if (지금품목 !== '수납장' && localStorage.getItem(칸('규칙')) === null)
       ['규칙','부속','손질','지난부속','결','상태','엣지'].forEach(k => {
@@ -1295,10 +1255,10 @@ function 곳간읽기(){
 try {
   const r = JSON.parse(localStorage.getItem(칸('규칙')) || 'null');
   if (r && typeof r === 'object') 규칙 = { ...규칙기본, ...r };
-  /* 10-01 사장님 말씀 — 「뒷판 들어감」(`홈뒤살`)이 「우라홈」 이 되었다. **재던 자리가 다르다** —
-     홈뒤살은 홈의 **뒤쪽 벽**까지였고 우라홈은 홈의 **안쪽 마감선**까지다.
-     옛 값은 **숫자 그대로** 받는다(9 → 9). 홈폭을 더해 옮기면 그 값이 뒷판 두께를 타는데
-     사장님 말씀이 「뒷판 두께와 무관」 이라 그 길은 틀렸다. 옛 열쇠는 버린다. */
+  /* 10-01 요청(`홈뒤살`)이 「우라홈」 이 되었다. **재던 자리가 다르다** — 홈뒤살은 홈의 **뒤쪽
+     벽**까지였고 우라홈은 홈의 **안쪽 마감선**까지다. 옛 값은 **숫자 그대로** 받는다(9 → 9). 홈폭을
+     더해 옮기면 그 값이 뒷판 두께를 타는데 사용자 요청이 「뒷판 두께와 무관」 이라 그 길은 틀렸다. 옛
+     열쇠는 버린다. */
   /* 10-01 — `걸레앞` 이 「전면밴드유격」 이 되었다. **숫자 그대로** 받는다(재는 자리가 0 → 하판 앞면으로
      바뀌었지만 하판 앞면은 기본 0 이라 같은 자리다). 옛 열쇠는 버린다. */
   if (규칙.걸레앞 !== undefined){
@@ -1325,14 +1285,13 @@ try {
   if (h && typeof h === 'object') 손질 = { 숨김:Array.isArray(h.숨김) ? h.숨김 : [],
                                            지움:Array.isArray(h.지움) ? h.지움 : [],
                                            복제:(h.복제 && typeof h.복제 === 'object') ? h.복제 : {} };
-  // 옛 문짝 자리 열쇠(`문짝@2,-18,85` 처럼)는 한 번만 턴다 — 사장님 말씀(09-22)
-  // 「아웃도어 선택시 도어 자체가 사라진다」 가 이것이다. 인도어 자리에서 숨기거나 지운 것이
-  // 아웃도어 자리 열쇠와 안 맞아 한쪽에서만 사라졌다. 이제는 짝 번호 열쇠(`문짝@짝:0`)를 쓴다.
+  // 옛 문짝 자리 열쇠(`문짝@2,-18,85` 처럼)는 한 번만 턴다 — (09-22). 인도어 자리에서
+  // 숨기거나 지운 것이 아웃도어 자리 열쇠와 안 맞아 한쪽에서만 사라졌다. 이제는 짝 번호
+  // 열쇠(`문짝@짝:0`)를 쓴다.
   const g = JSON.parse(localStorage.getItem(칸('결')) || 'null');
   if (g && typeof g === 'object') Object.keys(g).forEach(k => { if (결방향값.includes(g[k])) 결설정[k] = g[k]; });
   엣지넣기(JSON.parse(localStorage.getItem(칸('엣지')) || 'null'));
-  /* 10-02 사장님 말씀: 「수납장과 서랍장은 … **동일 외경입력치를 적용받지 않습니다.**
-     품목변환시 **각각의 입력에 맞는 제품도면**이 나타나야 합니다」. 그래서 `state` 를 곳간의 **여섯째**로 태웠다.
+  /* `state` 를 곳간의 **여섯째**로 태웠다.
      ⚠ 곁딸림 — `state` 는 이 집에서 **원래 아무 데도 안 담기던 값**이다(§7.5).
         이제 담기므로 **새로 열면 외경·두께·단수가 그대로 살아난다.** 담지 않고는 품목마다 다를 수가 없다. */
   상태넣기(JSON.parse(localStorage.getItem(칸('상태')) || 'null'));
@@ -1367,9 +1326,9 @@ function 담기(){
   마지막한벌 = 글;
   되돌림단추();
 }
-/* 품목을 바꾼다 — 그 품목의 한 벌을 통째로 다시 읽는다.
-   **보던 품목 것을 먼저 담는다**(안 담으면 날아간다). 안 저장한 수치도 턴다 — 다른 품목에 묻으면 안 된다.
-   `state` 도 곳간의 여섯째라 여기서 그 품목 것으로 갈린다 (10-02 사장님 말씀 · §4.9872). */
+/* 품목을 바꾼다 — 그 품목의 한 벌을 통째로 다시 읽는다. **보던 품목 것을 먼저 담는다**(안 담으면
+   날아간다). 안 저장한 수치도 턴다 — 다른 품목에 묻으면 안 된다. `state` 도 곳간의 여섯째라 여기서 그
+   품목 것으로 갈린다 (10-02 · §4.9872). */
 function 품목바꾸기(새){
   if (!품목값.includes(새) || 새 === 지금품목) return;
   담기();                             // 보시던 품목의 한 벌(상태까지 여섯)을 먼저 담는다
@@ -1383,14 +1342,13 @@ function 품목바꾸기(새){
 }
 
 const state = { 품목:지금품목, W:800, D:400, H:1800, Ttop:18, Tside:18, Tshelf:18, Tshelf2:18, Tdoor:18, Tbot:18, Tplinth:18, TB:2.7, shelves:3, shelvesM:0, plinth:80, topStyle:'inset', botStyle:'inset', 밴드꼴:'하판아래', backMode:'cover', doors:2, doorMode:'out',
-  /* 10-05 사장님 말씀 — 서랍재 세 가지. 「서랍의 기본 소재의 두께는 **12mm**」 라 셋 다 12 다.
-     서랍바닥은 「뒷판과 같은 원리로 **끼우기/덮기**」 — 홈 시작점을 기본값으로 주셨으니 **끼우기가 기본**이다(내가 정했다). */
+  /* 10-05 — 서랍재 세 가지. 「서랍의 기본 소재의 두께는 **12mm**」 라 셋 다 12 다. 서랍바닥은 「뒷판과
+     같은 원리로 **끼우기/덮기**」 — 홈 시작점을 기본값으로 주었으니 **끼우기가 기본**이다(내가
+     정했다). */
   Tsw:12, Tsd:12, Tsb:12, 서랍바닥꼴:'insert', explode:0, 분해모드:'분해',   // 10-06 — 기본은 「분해」(§4.9850)
   보링:'' };   // 11-02 — 체결방식. '' = 없음 · 값은 `보링값` 안의 것만(§4.98270)
-/* 10-02 사장님 말씀: 「**수납장과 서랍장은 다른개념의 제품이므로 동일 외경입력치를 적용받지 않습니다.
-   품목변환시 각각의 입력에 맞는 제품도면이 나타나야 합니다.**」
-   그래서 `state` 를 **곳간의 여섯째**로 태웠다 — `cabinet-studio.<품목>.상태`.
-   **처음 고르는 품목은 수납장 것을 베껴 시작한다**(§4.9876 의 그 길에 `상태` 를 같이 태웠다).
+/* `state` 를 **곳간의 여섯째**로 태웠다 — `cabinet-studio.<품목>.상태`. **처음 고르는 품목은 수납장
+   것을 베껴 시작한다**(§4.9876 의 그 길에 `상태` 를 같이 태웠다).
    ⚠ **곁딸림** — `state` 는 이 집에서 **원래 아무 데도 안 담기던 값**이다(§7.5).
       이제 담기므로 **새로 열면 외경·두께·단수가 그대로 살아난다.** 담지 않고는 품목마다 다를 수가 없다. */
 const 상태열쇠 = Object.keys(state).filter(k => k !== '품목');
@@ -1411,13 +1369,12 @@ function 상태넣기(o){
   if (!보링값.includes(state.보링)) state.보링 = '';     // 모르는 체결방식은 버린다(§4.98270)
 }
 곳간읽기();                      // 지금 품목의 한 벌을 읽는다 — 상태까지 여섯이다
-/* 10-02 사장님 말씀: 「**과거의 설정으로 한단계씩 되돌아 갈 수 있는 버튼**을 만들어 주세요」.
-   관리자가 10-02 에 규격을 정했다 — 그대로다.
+/* 관리자가 10-02 에 규격을 정했다 — 그대로다.
    - **한 걸음 = `담기()` 한 번.** 이 집에서 설정이 굳는 자리는 거기 하나다. 다른 데 걸지 않는다.
    - **되돌릴 한 벌 = 그 품목의 여섯**(규칙·부속·손질·지난부속·결·상태). 통째로 되돌린다.
    - **품목마다 따로 쌓는다** — `cabinet-studio.<품목>.역사`. 수납장에서 되돌려도 서랍장 역사는 그대로다.
    - **스무 걸음**까지. 넘치면 오래된 것부터 버린다.
-   - **앞으로 가기(redo)는 없다** — 사장님이 안 시키셨다.
+   - **앞으로 가기(redo)는 없다** — 사용자가 안 요청했다.
    - **되돌리기 자체는 역사에 안 쌓인다** — 안 그러면 두 번 누르면 제자리로 온다. */
 const 역사최대 = 20;
 let 마지막한벌 = null, 되돌림중 = false;
@@ -1440,13 +1397,12 @@ function 되돌림단추(){
   const 있나 = 역사읽기().length > 0;
   document.querySelectorAll('#btnUndo').forEach(b => { b.disabled = !있나; });
 }
-/* 10-02 사장님 말씀 — 「**하판올림 옵션은 전면밴드 사이즈높이 설정과 겹치므로 삭제**해 주세요」.
-   둘이 **하판 밑면에 똑같이 먹던 값**이라(`bz = plinth + 하판올림`) 한 칸이 두 가지로 쥐고 있었다.
+/* 둘이 **하판 밑면에 똑같이 먹던 값**이라(`bz = plinth + 하판올림`) 한 칸이 두 가지로 쥐고 있었다.
    그래서 **한쪽으로 합친다** — 담긴 `하판올림` 을 `plinth`(전면밴드 높이)에 **더하고** 열쇠를 버린다.
-   ⚠ **그냥 지우면 사장님 도면의 하판이 그만큼 뚝 떨어진다.** 합치면 도면이 한 톨도 안 바뀐다.
-   **한 번만 돈다** — 옮긴 뒤 열쇠가 사라지므로 두 번 더해질 일이 없다.
-   `plinth` 는 `state`, `하판올림` 은 `규칙` 이라 **곳간 칸이 다르다** — 둘을 다 읽은 **뒤**에 부른다
-   (`곳간읽기()` · `설정넣기()` 의 `상태넣기()` 바로 뒤). 되돌리기 역사에 담긴 옛 한 벌도 같은 길로 지나간다. */
+   ⚠ **그냥 지우면 저장된 도면의 하판이 그만큼 내려간다.** 합치면 도면이 한 톨도 안 바뀐다. **한
+   번만 돈다** — 옮긴 뒤 열쇠가 사라지므로 두 번 더해질 일이 없다. `plinth` 는 `state`, `하판올림` 은
+   `규칙` 이라 **곳간 칸이 다르다** — 둘을 다 읽은 **뒤**에 부른다 (`곳간읽기` · `설정넣기` 의
+   `상태넣기` 바로 뒤). 되돌리기 역사에 담긴 옛 한 벌도 같은 길로 지나간다. */
 function 하판올림옮기기(){
   if (!규칙 || 규칙.하판올림 === undefined) return;
   const v = Number(규칙.하판올림);
@@ -1495,74 +1451,55 @@ function buildModel(s){
   //  끼우기(insert) — 뒷판이 몸통 안으로 들어간다. 측판·상판·하판에 홈을 파고 거기에 끼운다.
   //                  뒷판이 안에 드니 측판·상판·하판은 깊이를 다 쓴다.
   const 끼움 = s.backMode === 'insert';
-  // 09-30 사장님 말씀: 「덮기 뒷판의 두께는 외경사이즈 입력과 무관하게 해주세요.
-  // 부속이 소수점으로 떨어지면 안됩니다.」 — 그래서 **두 방식 다 몸통 깊이가 입력한 D 그대로**다.
-  // 전에는 덮기에서 `D - TB` 로 잡아 2.7T 뒷판의 `.3` 이 측판·상판·하판·선반에 다 번졌다(397.3).
-  // 덮기 뒷판은 이제 몸통 뒤끝(`y = CD`) **바깥**에 얹힌다 — 그만큼 실제 외경이 깊어지고,
-  // 그 값은 `외경` 으로 따로 내보내 도면·화면에 적는다.
+  // 그래서 **두 방식 다 몸통 깊이가 입력한 D 그대로**다. 전에는 덮기에서 `D - TB` 로 잡아 2.7T 뒷판의
+  // `.3` 이 측판·상판·하판·선반에 다 번졌다(397.3). 덮기 뒷판은 이제 몸통 뒤끝(`y = CD`) **바깥**에
+  // 얹힌다 — 그만큼 실제 외경이 깊어지고, 그 값은 `외경` 으로 따로 내보내 도면·화면에 적는다.
   const CD = D;                              // 몸통 깊이 = 입력한 깊이 (뒷판을 빼지 않는다)
-  /* 10-01 사장님 말씀: 「우라홈 … 은 뒷판의 끼임을 위해 측판및 상판등에 가공되는 홈의 시작점부터
-     부속의 마감까지의 거리입니다. 즉 **뒷판의 두께, 가공 홈의 넓이들과 관계없이** 해당 부속의 마감에서
-     시작하여 홈 가공의 **안쪽 마감선**까지의 길이 … 고정선반·이동선반의 사이즈는 뒷판 끼임 위치와
-     관계없이 이 홈 가공의 시작선부터 전면 마감부까지의 거리로 계산됩니다」.
-     그래서 **홈 안쪽선(`홈앞`)이 기준**이다 — 거기서 홈폭만큼 뒤로 파고, 선반은 거기서 멈춘다.
-     전에는 `홈뒤` 가 기준이라 선반이 뒷판 두께만큼 짧았다. */
+  /* **홈 안쪽선(`홈앞`)이 기준**이다 — 거기서 홈폭만큼 뒤로 파고, 선반은 거기서 멈춘다. 전에는 `홈뒤` 가
+     기준이라 선반이 뒷판 두께만큼 짧았다. */
   const 홈폭 = TB + 규칙.홈유격, 홈앞 = D - 규칙.우라홈, 홈뒤 = 홈앞 + 홈폭;
   // `뒤살` = 부속 뒤 마감 ~ 홈 **뒤쪽 벽** (= 우라홈 − 홈폭). 도면이 그 자리를 재는 데 쓴다.
   const 홈 = 끼움 ? { 깊이:규칙.홈깊이, 폭:홈폭, 앞:홈앞, 뒤:홈뒤, 뒤살:D - 홈뒤 } : null;
   // 선반은 **홈 안쪽선**에서 멈춘다(= `CD − 우라홈`). 뒷판이 홈 어디에 끼든 안 바뀐다.
   // 덮기는 그대로 몸통 깊이가 끝이다 — 홈이 없다.
   const 선반끝 = 끼움 ? 홈앞 : CD;
-  // 상판과 하판은 **한 벌의 논리**다 (09-28 사장님 말씀: 「하판도 상판과 마찬가지로 측판아래위치 /
-  // 측판사이위치 / 등 상판 위치논리만 변경되어 동일하게 작동하게」). 위아래만 뒤집힌다.
-  //   측판 사이   판이 측판 안으로 들어간다 — 측판이 그 끝까지 서고 판은 안폭만 쓴다
-  //   측판 위·아래 판이 측판 끝을 덮는다 — 측판이 그만큼 짧아지고 판은 W 를 다 쓴다
-  // 상판 것을 그대로 뒤집어 쓴다. 두 벌로 갈라 쓰지 마라 — 나중에 어긋난다.
+  // 상판과 하판은 **한 벌의 논리**다 (09-28). 위아래만 뒤집힌다. 측판 사이 판이 측판 안으로 들어간다 —
+  // 측판이 그 끝까지 서고 판은 안폭만 쓴다 측판 위·아래 판이 측판 끝을 덮는다 — 측판이 그만큼 짧아지고
+  // 판은 W 를 다 쓴다 상판 것을 그대로 뒤집어 쓴다. 두 벌로 갈라 쓰지 않는다 — 나중에 어긋난다.
   const 위덮 = topStyle === 'overlay', 아래덮 = botStyle === 'under';
-  // 09-28 사장님 말씀 — 0.5mm 단위 유격. 기본이 다 0 이라 안 건드리면 예전 도면 그대로다.
-  //   측들   판이 측판 끝을 덮을 때 측판이 판 바깥선에서 안으로 들어가는 길이
-  //          — 상·하가 같은 x 자리를 다투므로 **큰 쪽**을 쓴다(둘을 더하면 두 번 들어간다)
-  //   상내림 측판 사이일 때 상판 윗면이 측판 꼭지보다 낮아지는 길이
-  //   측밈   측판 앞면과 상판 앞면의 차 — **상판이 그만큼 뒤로 들어간다**
-  //          (10-01 사장님 말씀: 「측판내밈은 제품의 최대외경에 변화가 없어야해 … 사실은
-  //          상판이 들어가는 조정이 되어야 하는거지」). 측판은 겉면 자리 그대로다.
+  // 09-28 — 0.5mm 단위 유격. 기본이 다 0 이라 안 건드리면 예전 도면 그대로다. 측들 판이 측판 끝을 덮을
+  //   때 측판이 판 바깥선에서 안으로 들어가는 길이 — 상·하가 같은 x 자리를 다투므로 **큰 쪽**을
+  //   쓴다(둘을 더하면 두 번 들어간다) 상내림 측판 사이일 때 상판 윗면이 측판 꼭지보다 낮아지는 길이
+  //   측밈 측판 앞면과 상판 앞면의 차 — **상판이 그만큼 뒤로 들어간다** (10-01). 측판은 겉면 자리
+  //   그대로다.
   const 측들 = Math.max(위덮 ? 규칙.측판들임 : 0, 아래덮 ? 규칙.하판측판들임 : 0);
   const 상내림 = 위덮 ? 0 : 규칙.상판내림;
-  // 상판이 측판을 덮으면 측판 앞끝이 상판 밑에 들어가므로 「측판 내밈」 은 쓸 자리가 없다
-  // (09-30 사장님 말씀: 「상판이 측판위 옵션일때 측판에서 측판내밈 옵션은 필요없어」).
-  // **칸을 감추기만 하면 안 된다** — 담긴 값이 안 보이는 채로 도면을 계속 밀어낸다.
-  // 그래서 `상내림` 과 같은 꼴로 **셈에서도 0 으로 본다.**
-  // `규칙.측판내밈` 에 담긴 값은 **안 지운다** — 도로 「측판 사이」 로 두면 그대로 살아난다.
+  // 상판이 측판을 덮으면 측판 앞끝이 상판 밑에 들어가므로 「측판 내밈」 은 쓸 자리가 없다 (09-30). **칸을
+  // 감추기만 하면 안 된다** — 담긴 값이 안 보이는 채로 도면을 계속 밀어낸다. 그래서 `상내림` 과 같은
+  // 꼴로 **셈에서도 0 으로 본다.** `규칙.측판내밈` 에 담긴 값은 **안 지운다** — 도로 「측판 사이」 로
+  // 두면 그대로 살아난다.
   const 측밈 = 위덮 ? 0 : 규칙.측판내밈;
-  /* 10-01 사장님 말씀: 「이전의 측판들임의 개념은 … 측판의 깊이가 줄어들도록 … 상판이 측판사이일때 작동하는
-     측판내밈과 반대 작동이고 이또한 설정한 최대외경에 영향을 주어서는 안 되니 측판의 깊이가 줄어드는 거겠지」.
-     **상판이 측판 위일 때만** 선다 — 측밈(측판 사이일 때)과 서로 겹치지 않는다.
-     측판이 상판보다 그만큼 **뒤로 물러난다.** 상판은 그대로라 제품 최대 외경은 한 톨도 안 변한다. */
+  /* **상판이 측판 위일 때만** 선다 — 측밈(측판 사이일 때)과 서로 겹치지 않는다. 측판이 상판보다 그만큼
+     **뒤로 물러난다.** 상판은 그대로라 제품 최대 외경은 한 톨도 안 변한다. */
   const 측깊들 = 위덮 ? 규칙.측판깊이들임 : 0;
   const 안왼 = 측들 + Tside, 안오 = W - 측들 - Tside, 안폭 = 안오 - 안왼;
   const 상판밑 = (H - Ttop) - 상내림;         // 상판 아랫면 (= 몸통 안쪽 천장)
-  /* 10-01 사장님 말씀: 「하판의 측판아래 시 설정된 외경에 영향이 없는 측판의 아래에 위치해야 합니다.
-     이때 **전면밴드·보호대 등 구조에 영향을 주는 부속들은 사라지게** 해주세요. 하판의 측판아래 옵션시
-     기본 세팅 사이즈 및 관련부속과의 관계는 **상판과 동일하게** 세팅되는 것을 기본값으로 해주세요」.
-     그래서 「측판 아래」 에서는 전면밴드 높이를 **셈에서 0 으로 본다** — 상판 「측판 위」 의 거울이다.
-     **담긴 `state.plinth` 는 안 지운다** — 도로 「측판 사이」 로 두면 그대로 살아난다(§4.9899 와 같은 길).
+  /* 「측판 아래」 에서는 전면밴드 높이를 **셈에서 0 으로 본다** — 상판 「측판 위」 의 거울이다. **담긴
+     `state.plinth` 는 안 지운다** — 도로 「측판 사이」 로 두면 그대로 살아난다(§4.9899 와 같은 길).
      보호대는 키가 `bz` 라 저절로 0 장이 된다(`키 > 0` 일 때만 선다 · §4.87). */
   const 걸레높이 = 아래덮 ? 0 : plinth;
-  /* 10-02 사장님 말씀: 「하판이 측판사이 인경우 전면밴드에 두가지 형태를 선택하게 해줘 **하판아래/하판커버**
-     두가지 이고 하판아래는 지금과 같은 방식이고 **하판커버는 전면밴드가 하판의 전면을 막는 스타일**이야.
-     이때 **전면밴드의 유격에 따라 하판의 깊이가 조정**되어야 하고 이때의 옵션으로 **전면밴드유격은 전면밴드가
-     0.5mm단위로 하판의 위로 위치** 하게 해줘. 이때 **전면밴드의 설정 사이즈는 변동이 되면 안 되고** 실상은
-     **전면밴드 뒤로 숨은 하판이 아래로 내려가는** 형태가 되는거지」.
+  /* 10-02.
      ⚠⚠ **`bz` 는 「자리」 고 밴드 높이는 「높이」 다. 한 변수가 둘을 겸하게 두지 마라**(§0).
      하판아래에서는 둘이 같은 값이라 안 드러났다 — **하판커버에서 갈라진다.**
      이 집에서 같은 덫에 세 번째로 걸린 자리다(밴드키 · 이동단 · 이번). */
   const 커버 = !아래덮 && 걸레높이 > 0 && s.밴드꼴 === '하판커버';
   /* 하판 밑면 높이(자리). 하판커버면 밴드 윗면(`걸레높이`)에서 유격만큼 내려온 자리가 하판 **윗면**이라
-     거기서 하판 두께를 더 내린 자리가 밑면이다. 유격을 키우면 하판이 더 내려간다 — 「하판이 아래로 내려가는 형태」.
-     **0 밑으로는 안 내려간다** — 붙잡는 것은 셈에서만이고 **담긴 숫자는 사장님이 넣으신 그대로** 둔다(보호대유격과 같은 길). */
+     거기서 하판 두께를 더 내린 자리가 밑면이다. 유격을 키우면 하판이 더 내려간다 — 「하판이 아래로
+     내려가는 형태」. **0 밑으로는 안 내려간다** — 붙잡는 것은 셈에서만이고 **담긴 숫자는 사용자가 넣은
+     그대로** 둔다(보호대유격과 같은 길). */
   const bz = 커버 ? Math.max(0, 걸레높이 - 규칙.밴드커버유격 - Tbot) : 걸레높이;
-  // 전면밴드 **높이** — 하판커버에서는 사장님 설정값(`plinth`) 그대로다(「설정 사이즈는 변동이 되면 안 되고」).
-  // 하판아래는 예전 그대로 `bz` 를 따라간다(§4.9884 — 관리자가 두기로 한 것).
+  // 전면밴드 **높이** — 하판커버에서는 사용자 설정값(`plinth`) 그대로다(「설정 사이즈는 변동이 되면 안
+  // 되고」). 하판아래는 예전 그대로 `bz` 를 따라간다(§4.9884 — 관리자가 두기로 한 것).
   const 밴드키 = 커버 ? 걸레높이 : bz;
   // 측판 두 끝 — 상판이 위를 덮으면 그만큼 짧고, 하판이 아래를 받치면 그 위에서 선다
   const 측위끝 = 위덮 ? H - Ttop : H, 측아랫끝 = 아래덮 ? bz + Tbot : 0;
@@ -1570,9 +1507,9 @@ function buildModel(s){
   const parts = [];
   const add = (name,x,y,z,w,d,h,dir,cut) => parts.push({name,x,y,z,w,d,h,dir,cut,pid:parts.length});
   /* 측판은 **겉면 자리 그대로**다 — 앞면 y 0, 깊이 CD. 전에는 `-측밈` 으로 끌어내 제품 깊이가 커졌다.
-     이제 **상판이 측밈 만큼 뒤로 들어간다** — 그래서 둘 사이 관계(측판이 상판보다 측밈 만큼 앞)는 그대로이고
-     **제품 최대 외경은 한 톨도 안 커진다**(10-01 사장님 말씀).
-     **하판은 건드리지 않았다** — 사장님이 「상판」 이라고 글자 그대로 말씀하셨다. */
+     이제 **상판이 측밈 만큼 뒤로 들어간다** 둘 사이 관계(측판이 상판보다 측밈 만큼 앞)는 그대로이고
+     **제품 최대 외경은 한 톨도 안 커진다** (10-01). **하판은 건드리지 않았다** — 사용자가 「상판」
+     이라고 글자 그대로 요청했다. */
   const 측깊 = CD - 측깊들;                  // 측판 깊이 — 뒤로 물러난 만큼 짧아진다
   add('측판', 안왼-Tside, 측깊들, 측아랫끝, Tside, 측깊, sideH, [-1,0,0], {L:sideH, W:측깊, T:Tside, grain:'세로'});
   parts[parts.length-1].쪽 = 'L';            // 정면에서 바라봐 왼쪽(11-28) — 꼬리표일 뿐 치수·이름은 그대로
@@ -1582,17 +1519,14 @@ function buildModel(s){
   const 상깊 = CD - 측밈;                    // 상판 깊이 — 뒤로 들어간 만큼 짧아진다
   add('상판', tx, 측밈, 상판밑, tw, 상깊, Ttop, [0,0,1], {L:tw, W:상깊, T:Ttop, grain:'가로'});
   const bx = 아래덮 ? 0 : 안왼, bwid = 아래덮 ? W : 안폭;   // 상판의 tx·tw 를 뒤집은 것이다
-  /* 10-01 사장님 말씀: 「하판 옵션 측판사이 일때 하판의 전면부는 **측판과 맞는게 기본세팅** 입니다. 이는 상판의
-     측판위 옵션 상태에서 측판들임으로 측판 사이즈 변경시 **유동적으로 변경**되는것이 기본세팅이며, 하판의
-     측판사이 옵션시 **하판유격** 옵션이 생성되어 **측판의 안쪽으로 0.5mm단위로 줄어들게** 할 수 있어야 합니다」.
-     그래서 **하판 앞면 = 측판 앞면(`측깊들`) + 하판유격** 이다 — 측판이 물러나면 하판이 따라간다.
-     갈래를 둘로 나누지 않는다 — 상판이 측판 사이면 `측깊들` 이 0 이라 저절로 하판유격만 먹는다.
-     「측판 아래」 는 하판이 측판을 받치는 자리라 사장님 말씀(「측판사이 일때」) 밖이다 — 앞면 0 그대로다. */
+  /* **하판 앞면 = 측판 앞면(`측깊들`) + 하판유격** 이다 — 측판이 물러나면 하판이 따라간다. 갈래를 둘로
+     나누지 않는다 — 상판이 측판 사이면 `측깊들` 이 0 이라 저절로 하판유격만 먹는다. 「측판 아래」 는
+     하판이 측판을 받치는 자리라 사용자 요청(「측판사이 일때」) 밖이다 — 앞면 0 그대로다. */
   const 하깊들 = 아래덮 ? 0 : 규칙.하판유격;
   /* 하판커버면 밴드가 앞을 막으니 하판은 **밴드 뒤**에서 시작한다 — 깊이가 밴드 두께만큼 줄어든다.
-     ⚠ 10-03 사장님 판정 「**전면밴드는 측판보다 앞설 수 없어**」 로 밴드 앞면이 `측깊들` 이 되었다(아래 전면밴드 줄).
-     **그래서 여기도 `측깊들` 을 같이 더해야 한다** — 안 더하면 밴드 뒤와 하판 앞이 `측깊들` 만큼 겹친다.
-     겹친 판은 도면에 안 보이고 현장에서 안 들어간다. **두 줄은 한 벌이다. 따로 고치지 마라.** */
+     ⚠ (10-03) 판정으로 밴드 앞면이 `측깊들` 이 되었다(아래 전면밴드 줄). **그래서 여기도 `측깊들` 을
+     같이 더해야 한다** — 안 더하면 밴드 뒤와 하판 앞이 `측깊들` 만큼 겹친다. 겹친 판은 도면에 안
+     보이고 현장에서 안 들어간다. **두 줄은 한 벌이다. 따로 고치지 않는다.** */
   const 하판앞 = 아래덮 ? 0 : (커버 ? 측깊들 + Tplinth : 측깊들 + 하깊들), 하깊 = CD - 하판앞;
   add('하판', bx, 하판앞, bz, bwid, 하깊, Tbot, [0,0,-1], {L:bwid, W:하깊, T:Tbot, grain:'가로'});
   const innerH = 상판밑 - (bz + Tbot);
@@ -1607,14 +1541,11 @@ function buildModel(s){
   const 도어물림 = (doors > 0 && s.doorMode === 'in' && 규칙.인선반줄임) ? Tdoor : 0;
   const 선반깊이 = 선반끝 - 도어물림;
   /* ───────── 도어 칸은 **선반보다 먼저** 잡는다 (10-05) ─────────
-     사장님 말씀: 「**가로대의 기본 위치는 마이다와 마이다 사이에 가로대의 정 중앙 선이 오는 위치**로해줘」.
      가로대가 마이다 틈을 봐야 하므로 **셈만** 위로 올렸다.
      ⚠ **세우는 자리(`add`)는 한 줄도 안 옮겼다** — 조각 차례가 바뀌면 짝 열쇠(§4.865)가 통째로 어긋난다.
      그래서 여기서는 값만 내고, 도어는 예전 그 자리에서 선다. */
   let 앞으로 = 0;                            // 도어가 몸통 앞으로 나온 길이 (도면 치수선이 쓴다)
-  /* 10-02 사장님 말씀: 「**서랍장 품목의 도어의 명칭은 마이다 입니다. 마이다는 8개까지 분할이 가능하며
-     분할시 현재 설정된 도어의 높이에서 각 분할 마이다 간 4mm의 빈공간이 생기며 동일사이즈로 분할** 되게
-     해주세요. 도어의 인도어 아웃도어 와 **동일 개념의 외부/내부** 선택이 가능하게 해주세요」.
+  /* 10-02.
      - 수납장 문짝은 **좌우로** 나뉘고(0·1·2), 서랍장 마이다는 **위아래로** 나뉜다(0~8).
      - 4mm 는 이미 쓰고 있는 `규칙.도어사이`(기본 4) 그대로다 — 같은 뜻이라 값을 새로 만들지 않았다.
      - 담는 열쇠도 `state.doors` 그대로다. **수납장은 셈에서 2 를 넘지 않게 본다**(단추가 0·1·2 뿐이다) —
@@ -1622,7 +1553,7 @@ function buildModel(s){
   const 도어명 = 부속이름('문짝', s.품목), 세로분할 = 도어명 === '마이다';
   const 서랍칸 = [];                           // 마이다마다 [아랫끝 z, 높이] — 아래 서랍이 이것을 쓴다
   const 문수 = Math.min(doors, 세로분할 ? 8 : 2);
-  /* 10-06 사장님 말씀 — 마이다의 「측판유격」. **마이다를 좌우로 안쪽으로만 민다**(음수로 측판 밖을 못 나간다).
+  /* 10-06 — 마이다의 「측판유격」. **마이다를 좌우로 안쪽으로만 민다**(음수로 측판 밖을 못 나간다).
      **실제로 먹은 값을 따로 들고 있는다** — 아래 서랍이 **같은 값만큼** 같이 들어가기 때문이다
      (「마이다의 이동에 맞춰 서랍이 이동하며 … 서랍재의 사이징에 영향이 가야 합니다」).
      ⚠ **칸을 다 먹지 않게 셈에서만 붙잡는다** — 담긴 숫자는 그대로 둔다(§4.9899 의 그 길). */
@@ -1631,21 +1562,19 @@ function buildModel(s){
   if (문수 > 0){
     const n = 문수, gap = 규칙.도어사이;
     let x0, x1, z0, z1, dy;
-    if (s.doorMode === 'in'){                // 인도어 — 몸통 안. 다는 쪽 2mm, 맞닿는 나머지 면 3mm
-      // 사장님 말씀(09-28): 「이 옵션은 삭제해주고 관련 로직도 모두 삭제해줘」 — 좌·우 고르개를 없앴다.
-      // 재 보니 좌·우는 **재단 치수를 하나도 안 바꾸고** 자리만 1mm 옮겼다. 그래서 예전 기본값(좌)만 남긴다.
+    if (s.doorMode === 'in'){                // 인도어 — 몸통 안. 다는 쪽 2mm, 맞닿는 나머지 면 3mm (09-28) — 좌·우 고르개를 없앴다. 재 보니
+      // 좌·우는 **재단 치수를 하나도 안 바꾸고** 자리만 1mm 옮겼다. 그래서 예전 기본값(좌)만 남긴다.
       const 왼 = 규칙.인경첩, 오 = 규칙.인나머지;
       x0 = 안왼 + 왼; x1 = 안오 - 오;
-      // 10-02 사장님 말씀: 「도어옵션에 도어의 상 하부 유격높이를 조정하는 옵션을 만들어 주세요」.
       // 전에는 위·아래가 `인나머지`(좌우와 한 값)에 묶여 있어 위만 따로 못 고쳤다. 열쇠를 갈랐다 —
-      // `인나머지` 는 이제 **경첩 반대쪽(좌우)만** 잰다. 기본값이 셋 다 3 이라 도면은 한 톨도 안 바뀐다.
+      // `인나머지` 는 이제 **경첩 반대쪽(좌우)만** 잰다. 기본값이 셋 다 3 이라 도면은 한 톨도 안
+      // 바뀐다.
       z0 = bz + Tbot + 규칙.인아래; z1 = 상판밑 - 규칙.인위;
       dy = 0;                                // 몸통 앞면 안쪽에 앉는다
     } else {                                 // 아웃도어 — 몸통 외경에서 좌우·위 2mm, 아래는 전면밴드와 만나 5mm
       x0 = 규칙.아웃좌우; x1 = W - 규칙.아웃좌우;
       z0 = bz + (걸레높이 > 0 ? 규칙.아웃아래걸레 : 규칙.아웃아래없음); z1 = H - 규칙.아웃위;
-      // 사장님 말씀(09-28): 「아웃도어시 도어는 몸통과 완전히 붙은게 아닌 **2mm 의 경첩유격**이 있게 기본설정」.
-      // 그래서 몸통 앞면에서 `아웃경첩` 만큼 띄우고 그 앞에 도어를 세운다. 도어 재단 치수는 안 바뀐다.
+      // 몸통 앞면에서 `아웃경첩` 만큼 띄우고 그 앞에 도어를 세운다. 도어 재단 치수는 안 바뀐다.
       dy = -(Tdoor + 규칙.아웃경첩); 앞으로 = Tdoor + 규칙.아웃경첩;   // 몸통 앞으로 나온 길이 = 유격 + 두께
     }
     // 10-06 — 마이다만 좌우로 안쪽으로 민다. 수납장 문짝은 `세로분할` 이 거짓이라 한 톨도 안 바뀐다.
@@ -1664,23 +1593,22 @@ function buildModel(s){
   if (도어칸 && 세로분할)
     for (let k = 1; k < 도어칸.n; k++) 마이다틈.push(도어칸.z0 + k*도어칸.dh + (k - 0.5)*도어칸.gap);
   /* 틈과 가로대를 짝짓는다 — **차례대로 하나씩** 맞추면 수가 다를 때 선반끼리 **서로 넘어가 겹친다**
-     (마이다 2 · 가로대 3 에서 첫째가 941.5 로 올라가 둘째 940 을 넘어섰다 — 재서 잡았다).
-     그래서 §4.9879 의 **가운데 맞춤**(Bresenham)을 그대로 쓴다 — 적은 쪽을 많은 쪽에 고르게 흩어
-     짝짓는 것이라 **차례가 안 뒤집히고 한 틈에 둘이 안 들어간다.**
-     틈이 더 많으면 가로대마다 틈을 고르고, 가로대가 더 많으면 **틈마다 가로대를 고른다** —
-     못 고른 가로대는 **예전 자리(고른 나눔) 그대로**다. 수량은 사장님이 정하신다. */
+     (마이다 2 · 가로대 3 에서 첫째가 941.5 로 올라가 둘째 940 을 넘어섰다 — 재서 잡았다). 그래서
+     §4.9879 의 **가운데 맞춤**(Bresenham)을 그대로 쓴다 — 적은 쪽을 많은 쪽에 고르게 흩어 짝짓는
+     것이라 **차례가 안 뒤집히고 한 틈에 둘이 안 들어간다.** 틈이 더 많으면 가로대마다 틈을 고르고,
+     가로대가 더 많으면 **틈마다 가로대를 고른다** — 못 고른 가로대는 **예전 자리(고른 나눔)
+     그대로**다. 수량은 사용자가 정한다. */
   const 틈배정 = [];
   if (마이다틈.length && shelves > 0){
     const G = 마이다틈.length, N = shelves;
     if (G >= N) for (let i = 0; i < N; i++) 틈배정[i] = 마이다틈[Math.round((i + 0.5) * G / N - 0.5)];
     else for (let j = 0; j < G; j++) 틈배정[Math.round((j + 0.5) * N / G - 0.5)] = 마이다틈[j];
   }
-  /* 10-02 사장님 말씀: 「이동선반의 기본 생성 위치는 설정된 고정 선반의 **적절한 사이 사이** 로 해주세요」.
-     전에는 `i >= shelves` 라 아래에 고정이 몰리고 위에 이동이 몰렸다. 이제 **고르게 흩어** 놓는다.
-     자리 하나하나를 고르는 자 — `j` 번째 이동선반은 `round((j+0.5)·N/M − 0.5)` 번 자리에 선다.
-     양 끝에 반 칸씩 남기고 가운데를 고르게 가른다(Bresenham 의 가운데 맞춤).
-     **칸 나눔(`pitch`)은 한 글자도 안 건드렸다** — 고정·이동을 합쳐 고르게 나누던 그대로다.
-     M = 0 이거나 M = N 이면 집합이 비거나 다 차서 **고치기 전과 한 톨도 같다.** */
+  /* 전에는 `i >= shelves` 라 아래에 고정이 몰리고 위에 이동이 몰렸다. 이제 **고르게 흩어** 놓는다. 자리
+     하나하나를 고르는 자 — `j` 번째 이동선반은 `round((j+0.5)·N/M − 0.5)` 번 자리에 선다. 양 끝에 반
+     칸씩 남기고 가운데를 고르게 가른다(Bresenham 의 가운데 맞춤). **칸 나눔(`pitch`)은 한 글자도 안
+     건드렸다** — 고정·이동을 합쳐 고르게 나누던 그대로다. M = 0 이거나 M = N 이면 집합이 비거나 다
+     차서 **고치기 전과 한 톨도 같다.** */
   const 이동자리 = new Set();
   for (let j = 0; j < 이동단; j++) 이동자리.add(Math.round((j + 0.5) * 단수 / 이동단 - 0.5));
   /* 옮길 자리를 **미리 다 셈해 둔다** — 옆 선반을 넘는 것은 안 옮긴다.
@@ -1720,21 +1648,18 @@ function buildModel(s){
   for (let i = 0; i < 단수; i++){
     const 이동 = 이동자리.has(i);
     const t = 이동 ? Tshelf2 : Tshelf;
-    /* 10-03 사장님 말씀 — 「서랍장의 가로대는 깊이를 입력하는 방식이고 **선반유격은 필요없는 옵션**이야
-       가로대의 깊이 입력시 입력한 깊이의 가로대가 되어 **마이다의 안쪽에 붙는다**」.
-       그 품목의 고정선반이 깊이 입력 갈래면 **「선반유격」 을 셈에서 0 으로 본다**(칸이 안 보이므로 · §4.9899).
-       앞자리는 `도어물림` 그대로다 — **그것이 마이다 안쪽면**이다. */
+    /* 그 품목의 고정선반이 깊이 입력 갈래면 **「선반유격」 을 셈에서 0 으로 본다**(칸이 안 보이므로 ·
+       §4.9899). 앞자리는 `도어물림` 그대로다 — **그것이 마이다 안쪽면**이다. */
     const 깊이갈래 = !이동 && 깊이입력인가('고정선반', s.품목);
-    // 선반은 측판 깊이보다 이만큼 앞에서 들어간다 (09-28 사장님 말씀 · 고정·이동 따로).
+    // 선반은 측판 깊이보다 이만큼 앞에서 들어간다 (09-28 · 고정·이동 따로).
     const 들임 = 이동 ? 규칙.이동선반들임 : (깊이갈래 ? 0 : 규칙.고정선반들임);
     const 옆 = 이동 ? 규칙.이동좌우 : 0, 앞 = (이동 ? 규칙.이동앞뒤 : 0) + 들임;
     // 깊이 입력 갈래에서 값이 0 이면 **자동** — 전처럼 안쪽 끝까지다.
     const 깊이 = (깊이갈래 && 규칙.가로대깊이 > 0) ? 규칙.가로대깊이 : 선반깊이 - 앞;
     선반z += pitch;
-    /* 10-05 사장님 말씀 — 「**가로대의 기본 위치는 마이다와 마이다 사이에 가로대의 정 중앙 선이 오는 위치**로해줘」.
-       마이다 틈이 있으면 **아래에서부터 차례로** 그 틈 한가운데에 **중앙선**(`z + t/2`)을 맞춘다.
-       그래서 두께를 바꿔도 중앙선은 그 자리다 — 윗면·아랫면이 아니라 가운데를 잡기 때문이다.
-       짝짓기와 옮길 자리는 위 `틈배정`·`놓을자리` 가 미리 정한다 — 수가 달라도 차례가 안 뒤집히게.
+    /* 마이다 틈이 있으면 **아래에서부터 차례로** 그 틈 한가운데에 **중앙선**(`z + t/2`)을 맞춘다. 그래서
+       두께를 바꿔도 중앙선은 그 자리다 — 윗면·아랫면이 아니라 가운데를 잡기 때문이다. 짝짓기와 옮길
+       자리는 위 `틈배정`·`놓을자리` 가 미리 정한다 — 수가 달라도 차례가 안 뒤집히게.
        ⚠ `선반z` 는 옮기든 말든 **예전 그대로 나아간다** — 안 옮기는 선반 자리가 한 톨도 안 움직이게 하려는 것이다. */
     const 놓을z = 놓을자리[i];
     // 앞쪽에서 뺀다 — 뒤는 뒷판에 붙고 앞이 트여야 손으로 들어낼 수 있다
@@ -1743,20 +1668,20 @@ function buildModel(s){
     if (!이동){ 고정센터.push(놓을z + t/2); 고정선반자리.push([놓을z, 놓을z + t]); 고정번째++; }
     선반z += t;
   }
-  /* 전면밴드 — 10-01 사장님 말씀 둘을 **한 줄**로 받는다(관리자가 읽은 뜻이다).
-     「전면밴드유격 … 측판안으로 0.5mm 단위로 들어가 위치」 + 「기본위치는 **하판의 유격 세팅에 맞춰** 변경」
+  /* 전면밴드 — (10-01) 둘을 **한 줄**로 받는다. 「전면밴드유격 … 측판안으로 0.5mm
+     단위로 들어가 위치」 + 「기본위치는 **하판의 유격 세팅에 맞춰** 변경」
      → **재는 자리를 몸통 앞면(0)에서 `하판 앞면` 으로 옮긴다.**
         전면밴드 앞면 = 하판 앞면 + `전면밴드유격`
      하판유격을 고치면 전면밴드가 **따라 움직이고**, 측판 앞면보다 늘 안쪽이라 「측판 안으로」 도 지켜진다.
      **기본값 30 은 그대로다** — 하판유격·측판 들임이 0 이면 예전 그 자리(y 30)에 선다.
-     ⚠ **키는 `plinth` 가 아니라 하판 밑면 `bz` 다 — 사장님이 시키신 것이 아니라 관리자가 두기로 한 것이다.**
-     「하판 올림」 으로 하판이 올라가면 전면밴드가 따라 올라가 틈이 안 생긴다(재서 0 을 봤다).
-     하판 올림 0 이면 `bz = 걸레높이` 라 예전과 한 톨도 같다.
-     10-02 — 하판커버에서는 **앞을 막는 것이 이 꼴의 뜻**이라 `전면밴드유격`(앞뒤)을 안 쓰고 **앞면에 딱 선다**.
-     키도 `bz` 가 아니라 `밴드키` 다 — 하판만 내려가고 밴드는 사장님이 넣으신 그대로 선다.
-     ⚠ 10-03 사장님 판정: 「**전면밴드는 측판보다 앞설 수 없어**」. 그래서 그 「앞면」 은 몸통 맨 앞(0)이 아니라
-     **측판 앞면(`측깊들`)** 이다. 전에는 `0` 이라 `측판깊이들임` 을 켠 만큼 밴드가 측판보다 앞섰다(§4.9871-밴드꼴).
-     **꼴의 뜻은 그대로다 — 앞을 막는 자리만 측판에 맞춘 것이다.** 바로 위 `하판앞` 과 한 벌이니 같이 본다. */
+     ⚠ **키는 `plinth` 가 아니라 하판 밑면 `bz` 다 — 사용자가 요청한 것이 아니라 관리자가 두기로 한
+     것이다.** 「하판 올림」 으로 하판이 올라가면 전면밴드가 따라 올라가 틈이 안 생긴다(재서 0 을 봤다).
+     하판 올림 0 이면 `bz = 걸레높이` 라 예전과 한 톨도 같다. 10-02 — 하판커버에서는 **앞을 막는 것이
+     이 꼴의 뜻**이라 `전면밴드유격`(앞뒤)을 안 쓰고 **앞면에 딱 선다**. 키도 `bz` 가 아니라 `밴드키` 다
+     — 하판만 내려가고 밴드는 사용자가 넣은 그대로 선다.
+     ⚠ (10-03) 판정. 그래서 그 「앞면」 은 몸통 맨 앞(0)이 아니라 **측판 앞면(`측깊들`)** 이다.
+     전에는 `0` 이라 `측판깊이들임` 을 켠 만큼 밴드가 측판보다 앞섰다(§4.9871-밴드꼴). **꼴의 뜻은
+     그대로다 — 앞을 막는 자리만 측판에 맞춘 것이다.** 바로 위 `하판앞` 과 한 벌이니 같이 본다. */
   if (걸레높이 > 0) add('전면밴드', 안왼, 커버 ? 측깊들 : 하판앞 + 규칙.전면밴드유격, 0, 안폭, Tplinth, 밴드키, [0,-0.8,-0.5],
                         {L:안폭, W:밴드키, T:Tplinth, grain:'가로'});
   // 뒷판. 끼우기면 통 내부보다 가로·세로로 「뒷판키움」 만큼 크게 짜서 홈에 물린다.
@@ -1764,26 +1689,22 @@ function buildModel(s){
     const 키 = 규칙.뒷판키움, bw = 안폭 + 키, bh = innerH + 키;
     add('뒷판', 안왼 - 키/2, 홈뒤 - TB, bz + Tbot - 키/2, bw, TB, bh, [0,1,0], {L:bh, W:bw, T:TB, grain:'세로'});
   } else {
-    // 덮기 — 사장님 말씀(09-16): 상판 끝에서 2mm 내려오고, 양 측판 끝에서 2mm 씩 들어가고,
-    // 하판 바닥(= 하판 밑면 bz)에서 2mm 올라간다. 그만큼 전면밴드 뒤가 트인다.
+    // 덮기 — 사용자 요청(09-16): 상판 끝에서 2mm 내려오고, 양 측판 끝에서 2mm 씩 들어가고, 하판 바닥(=
+    // 하판 밑면 bz)에서 2mm 올라간다. 그만큼 전면밴드 뒤가 트인다.
     const 물 = 규칙.뒷판물림;
     const bx0 = 물, bw = W - 2*물, bz0 = bz + 물, bh = (H - 물) - bz0;
     add('뒷판', bx0, CD, bz0, bw, TB, bh, [0,1,0], {L:bh, W:bw, T:TB, grain:'세로'});
   }
-  /* 10-05 사장님 말씀 — 「**서랍장 품목 분해시 서랍과 마이다는 체결이 되어 있는 상태로 도면의 좌측으로
-     현재 간격 유지하면서 빠져나오도록**해줘 … 몸통의 분해 모습이 보이고 서랍과 마이다는 **구조변경없이
-     현 배가모양 고대로** 몸통에서만 빠져나오는 모양새」.
-     분해도는 `applyExplode()` 가 조각마다 `dir × e` 만큼 미는 것이다. 그러니 **한 덩어리로 두는 길은
-     그 덩어리의 `dir` 을 다 똑같이 두는 것** 하나뿐이다 — 같은 값이면 다 같은 거리를 가므로
-     **서로의 상대 자리가 한 톨도 안 바뀐다**(마이다끼리의 틈도, 서랍과 제 마이다의 자리도).
-     **왼쪽은 −X 다**(측판 왼짝이 `[-1,0,0]` 인 그 축).
-     ⚠ 크기는 **셈해서 낸다**(10-06 사장님 말씀: 「분해된 측판과 겹치지 않도록 서랍부를 더 멀리」).
-     **1.7 로는 어떤 분해 값에서도 왼 측판이 서랍 덩어리 **속**에 박혀 있었다**(겹침 18mm = 측판 두께 · 재서 잡았다) —
-     덩어리가 몸통만큼 넓어서 1.7 과 1 의 차(0.7·e)로는 몸통 폭 `W` 를 못 넘기 때문이다.
-     그래서 **슬라이더 절반(0.5)에서 덩어리 오른끝이 왼 측판 왼끝을 60mm 지나도록** 거꾸로 푼 값이다 —
-       `(크기 − 1) × (0.5 × max(H,W) × 0.28) = W + 60`
-     `applyExplode` 의 `e` 식(`max(H,W) × 0.28`)을 그대로 뒤집은 것이라 **어떤 치수에서도 절반에서 빠져나온다.**
-     기본값에서 **4.41** 이고, 분해 0 이면 `dir × 0` 이라 **고치기 전과 한 톨도 같다.**
+  /* 분해도는 `applyExplode` 가 조각마다 `dir × e` 만큼 미는 것이다. 그러니 **한 덩어리로 두는 길은 그
+     덩어리의 `dir` 을 다 똑같이 두는 것** 하나뿐이다 — 같은 값이면 다 같은 거리를 가므로 **서로의 상대
+     자리가 한 톨도 안 바뀐다**(마이다끼리의 틈도, 서랍과 제 마이다의 자리도). **왼쪽은 −X 다**(측판
+     왼짝이 `[-1,0,0]` 인 그 축).
+     ⚠ 크기는 **셈해서 낸다** (10-06). **1.7 로는 어떤 분해 값에서도 왼 측판이 서랍 덩어리 **속**에
+     박혀 있었다**(겹침 18mm = 측판 두께 · 재서 잡았다) — 덩어리가 몸통만큼 넓어서 1.7 과 1 의
+     차(0.7·e)로는 몸통 폭 `W` 를 못 넘기 때문이다. 그래서 **슬라이더 절반(0.5)에서 덩어리 오른끝이 왼
+     측판 왼끝을 60mm 지나도록** 거꾸로 푼 값이다 — `(크기 − 1) × (0.5 × max(H,W) × 0.28) = W + 60`
+     `applyExplode` 의 `e` 식(`max(H,W) × 0.28`)을 그대로 뒤집은 것이라 **어떤 치수에서도 절반에서
+     빠져나온다.** 기본값에서 **4.41** 이고, 분해 0 이면 `dir × 0` 이라 **고치기 전과 한 톨도 같다.**
      ⚠ **이 한 값을 다섯 곳이 함께 쓴다. 따로 적지 마라** — 하나만 달라도 덩어리가 찢어진다.
      ⚠ 분해도는 **보기만**이다. 부속서는 그대로 서랍재W·서랍재D·서랍바닥 셋이 따로 나온다(§4.9855). */
   const 왼덩이 = [-(1 + (W + 60) / Math.max(1, Math.max(H, W) * 0.28 * 0.5)), 0, 0];
@@ -1793,24 +1714,22 @@ function buildModel(s){
     for (let k = 0; k < n; k++){
       add(도어명, 세로분할 ? x0 : x0 + k*(dw+gap), dy, 세로분할 ? z0 + k*(dh+gap) : z0,
           dw, Tdoor, dh, 세로분할 ? 왼덩이 : [0,-1.7,0], {L:dh, W:dw, T:Tdoor, grain:'세로'});
-      // 인도어 ↔ 아웃도어 로 바꾸면 문짝 자리(x,y,z)가 통째로 달라진다. 자리 열쇠만 쓰면
-      // 한쪽에서 숨기거나 지운 것이 다른 쪽에서 되살아나고 되돌아오면 또 사라진다
-      // — 사장님 말씀(09-22) 「아웃도어 선택시 도어 자체가 사라진다」 가 이것이다.
-      // 그래서 짝 번호로 붙잡는 열쇠를 따로 붙인다(밴드의 단 열쇠와 같은 길).
+      // 인도어 ↔ 아웃도어 로 바꾸면 문짝 자리(x,y,z)가 통째로 달라진다. 자리 열쇠만 쓰면 한쪽에서 숨기거나
+      // 지운 것이 다른 쪽에서 되살아나고 되돌아오면 또 사라진다 — (09-22). 그래서 짝
+      // 번호로 붙잡는 열쇠를 따로 붙인다(밴드의 단 열쇠와 같은 길).
       parts[parts.length-1].단열쇠 = `${도어명}@짝:${k}`;
       if (!세로분할 && n === 2) parts[parts.length-1].쪽 = k === 0 ? 'L' : 'R';   // 두 짝일 때만 왼(k0)·오(k1) — 한 장은 확인 안 됨
       // 10-06 — 「동작」 이 **아래 칸부터 하나씩** 열려면 번호가 있어야 한다(§4.9850).
       // `k` 는 아래에서 위로 도는 그 차례라 **0 이 제일 아래 칸**이다. 치수는 한 톨도 안 쓴다.
       if (세로분할) parts[parts.length-1].서랍번호 = k;
-      /* 10-06 사장님 말씀 — 「수납장 품목의 동작의 경우 **양쪽 도어가 열리는 모습**을 보여주면 되는데
-         **기본 110** 열리는 모습을 보여주면 됩니다」(§4.9850-도어).
-         두 짝이면 **바깥으로 열리게** 왼짝은 왼끝, 오른짝은 오른끝에 경첩이 선다. 한 짝이면 왼끝이다
-         (이 집은 경첩이 「좌」 하나다 · §4.94). 서랍장 마이다는 서랍이라 안 붙인다. */
+      /* 10-06 요청(§4.9850-도어). 두 짝이면 **바깥으로 열리게** 왼짝은 왼끝, 오른짝은 오른끝에 경첩이 선다.
+         한 짝이면 왼끝이다 (이 프로그램은 경첩이 「좌」 하나다 · §4.94). 서랍장 마이다는 서랍이라 안
+         붙인다. */
       if (!세로분할) parts[parts.length-1].경첩 = (n === 1 || k === 0) ? 'L' : 'R';
       if (세로분할) 서랍칸.push([z0 + k*(dh+gap), dh]);        // 10-05 — 마이다마다 서랍 하나
     }
   }
-  /* ───────── 서랍 (10-05 사장님 말씀) ─────────
+  /* ───────── 서랍 (10-05) ─────────
      「서랍장 상태에서 발생되는 기본 부속에 서랍이 있어야 합니다. 서랍은 **각 마이다의 하부 끝에서 21mm 올라간
      지점 부터** 위치하며 좌우 양 끝은 **측판으로부터 13mm씩** 공간이 생기도록 사이징된다 - 이공간은 측판과 서랍
      사이에 **볼레일 철물**이 들어가야 하는 여유공간이다. 서랍의 기본높이는 마이다의 총높이에서 **하부 21mm
@@ -1818,16 +1737,15 @@ function buildModel(s){
      **서랍재D**(폭을 결정) 부속들로 구성된다. 조립방식은 서랍의 **좌우에 서랍재D**가 양쪽에 위치하면 그 사이로
      **서랍재W 2개가 각각 전면 후면**에 배치된다 … 바닥판은 … **뒷판과 같은 원리**로 끼우기/덮기 … **서랍재의
      바닥으로 부터 20mm** 지점에서 홈가공이 시작 … **- 50mm의값**」
-     ⚠ **「서랍」 이라는 부속은 세우지 않는다** — 사장님 말씀: 「부속명 서랍 자체는 … 부속서에는 나타나지 않지만
-        해당 서랍을 구성하는 서랍재는 나타나야 하며」. 그래서 **세 부속만** 선다. 이름을 세우면 부속서에 뜬다.
-     ⚠ **실제 내부깊이는 새로 셈하지 않는다 — `선반깊이` 가 이미 그것이다.** 사장님 예시의
-        「측판이 480이고 마이다가 측판을 침범하지 않는 옵션이라면 480-우라홈가공(20mm), 마이다가 측판안으로
-        들어오면 480-마이다두께-우라홈(20mm)」 이 곧 `선반끝(= D − 우라홈) − 도어물림(= 마이다 두께)` 이다.
-        베끼지 말고 그 값을 쓴다(관리자) — 안 그러면 우라홈을 고칠 때 두 자리가 어긋난다. */
+     ⚠ **「서랍」 이라는 부속은 세우지 않는다** — **세 부속만** 선다. 이름을 세우면
+        부속서에 뜬다.
+     ⚠ **실제 내부깊이는 새로 셈하지 않는다 — `선반깊이` 가 이미 그것이다.** 사용자 예시의 「측판이
+        480이고 마이다가 측판을 침범하지 않는 옵션이라면 480-우라홈가공(20mm), 마이다가 측판안으로
+        들어오면 480-마이다두께-우라홈(20mm)」 이 곧 `선반끝(= D − 우라홈) − 도어물림(= 마이다 두께)`
+        이다. 베끼지 말고 그 값을 쓴다(관리자) — 안 그러면 우라홈을 고칠 때 두 자리가 어긋난다. */
   if (!품목밖('서랍재W', s.품목) && 서랍칸.length){
     const 레일 = 규칙.서랍레일, 위틈 = 규칙.서랍위유격, 아래틈 = 규칙.서랍아래유격;
-    /* 10-06 사장님 말씀 — 「**마이다의 이동에 맞춰 서랍이 이동하며 이 서랍의 이동에 따라 서랍재의
-       사이징에 영향이 가야 합니다**」. 그래서 서랍이 **마이다가 들어간 그 값만큼(`마이다민`) 같이** 들어간다.
+    /* 서랍이 **마이다가 들어간 그 값만큼(`마이다민`) 같이** 들어간다.
        ⚠ **더하는 값(델타)이지 새 기준이 아니다** — 레일 자리(13)는 **측판 안쪽면에서** 재던 그대로다.
           마이다 좌우 끝을 새 기준으로 삼으면 유격 0 에서도 서랍이 옮겨가 **기본값이 달라진다**(재서 잡았다).
           그래서 **둘이 같은 틈을 두 번 먹지 않는다** — 측판에서 서랍까지가 `레일 + 측판유격` 이 된다.
@@ -1843,10 +1761,9 @@ function buildModel(s){
     const s홈 = 바닥끼움 ? { 깊이:규칙.홈깊이, 폭:s홈폭, 시작:규칙.서랍홈시작 } : null;
     const s홈글 = s홈 ? `홈 ${fmt(s홈.깊이)}×${fmt(s홈.폭)}` : '';
     const 재컷 = (L, 키, T) => ({L, W:키, T, grain:'가로', 비고:s홈글, 서랍홈:s홈});
-    /* 10-05 사장님 말씀 — 「서랍재는 분해하지 않고 **서랍의 조립된 모습**을 보여줘」,
-       그리고 같은 날 **「서랍과 마이다는 체결된 채 도면의 좌측으로 … 현 배가모양 고대로」**(나중 말씀이 이긴다).
-       그래서 **마이다와 똑같은 `왼덩이`** 를 쓴다 — 같은 값이라 같은 거리를 가고,
-       서랍끼리도 서랍↔마이다도 **상대 자리가 한 톨도 안 바뀐 채** 통째로 왼쪽으로 나간다.
+    /* 그리고 같은 날 **「서랍과 마이다는 체결된 채 도면의 좌측으로 … 현 배가모양 고대로」**(나중 요청이
+       이긴다). 그래서 **마이다와 똑같은 `왼덩이`** 를 쓴다 — 같은 값이라 같은 거리를 가고, 서랍끼리도
+       서랍↔마이다도 **상대 자리가 한 톨도 안 바뀐 채** 통째로 왼쪽으로 나간다.
        ⚠ **보이는 것만의 이야기다.** `dir` 은 분해도와 측판 홈 면 가르기에만 쓰이고
        부속서·부품표·재단은 한 글자도 안 본다 — **서랍재는 부속서에 그대로 따로따로 나온다**(관리자가 못 박았다). */
     const 안흩어짐 = 왼덩이;          // 마이다와 **같은 값** — 그래서 한 덩어리로 같이 나간다
@@ -1880,36 +1797,33 @@ function buildModel(s){
       for (let i = 처음조각; i < parts.length; i++) parts[i].서랍번호 = 칸번째;
     });
   }
-  // 만든 부속 가운데 사장님이 자리를 일러 주신 것 — 「밴드」 (09-16 고쳐 주신 규칙).
-  // 측판과 측판 사이에 정사이즈로 들어가고, **하판 위로 올라탄다**.
-  // 재단은 두 방식 모두 같다 — 가로 = 내부 폭, 세로 = 전면밴드 + 하판 두께(기본값 764 × 98).
-  //   덮기   — 가구 안쪽에서 뒷판과 맞닿는다(측판 안쪽 끝선과 맞춤)
-  //   끼우기 — 뒷판 바깥(뒤)에 올라탄다. 두꺼우면 측판 뒤끝을 넘어 튀어나온다.
+  // 만든 부속 가운데 사용자가 자리를 정한 것 — 「밴드」 (09-16 고쳐 준 규칙). 측판과 측판 사이에
+  // 정사이즈로 들어가고, **하판 위로 올라탄다**. 재단은 두 방식 모두 같다 — 가로 = 내부 폭, 세로 =
+  // 전면밴드 + 하판 두께(기본값 764 × 98). 덮기 — 가구 안쪽에서 뒷판과 맞닿는다(측판 안쪽 끝선과 맞춤)
+  // 끼우기 — 뒷판 바깥(뒤)에 올라탄다. 두꺼우면 측판 뒤끝을 넘어 튀어나온다.
   const 넘침들 = {};                          // 자리있는부속 이름 → 측판 뒤끝을 넘어 나온 길이
   let 밴드넘침 = 0;
-  // 보호대 — 사장님 말씀(09-17): 「측판의 바닥에서 하판까지 위치에 채워지는 부속.
-  // 사이즈는 측판 바닥에서 하판 **바닥**까지로 조절된다.」 그래서 키가 `bz` 다(하판 두께를 안 먹는다).
-  // 밴드 「하」 는 `bz + Tbot` 이라 하판 두께까지 먹는다 — 그 한 가지가 다르다.
-  // 앞뒤(y) 자리는 사장님이 「밴드와 비슷한 개념」 이라고만 하셨다 — 우선 밴드와 같은 규칙으로 둔다.
+  // 보호대 — (09-17) 그래서 키가 `bz` 다(하판 두께를 안 먹는다). 밴드 「하」 는 `bz + Tbot` 이라 하판
+  // 두께까지 먹는다 — 그 한 가지가 다르다. 앞뒤(y) 자리는 사용자가 「밴드와 비슷한 개념」 이라고만
+  // 했다 — 우선 밴드와 같은 규칙으로 둔다.
   만든부속.forEach(c => {
     if (c.이름 !== '보호대') return;
     const 폭 = 안폭, 키 = bz;                  // 측판 바닥(0) ~ 하판 바닥(bz)
     if (!(키 > 0)) return;                     // 전면밴드 0 이면 설 자리가 없다
-    /* 09-30 사장님 말씀: 「보호대의 경우 기존 두께가 안쪽으로 늘어나면 되는데 굳이 15mm로 변경할 필요가 있을까?」
-       전에는 끼우기에서 `홈뒤`(391)부터 뒤로 뻗어 측판 뒤끝(400)을 9mm 넘었고, 그래서 두께가 15 로 깎였다.
-       **이제 덮기·끼우기 둘 다 뒤끝에 맞춘다** — 두께는 사장님이 고르시는 그대로 두고 **자리를 앞으로 물린다.**
-       그래서 넘침이 언제나 0 이고 경고가 아예 안 뜬다. **밴드는 이 규칙과 무관하다(§4.8 그대로).** */
-    /* 10-02 사장님 말씀: 「보호대 위치를 현재의 측판끝에서 0.5mm단위로 **안쪽으로 이동**시킬 수 있는 옵션 부를 만들어 주세요」.
-       `보호대유격` 만큼 **앞으로(안으로)** 물린다. 기본 0 이라 예전 자리 그대로다 — 뒤끝에 딱 맞는다.
+    /* 전에는 끼우기에서 `홈뒤`(391)부터 뒤로 뻗어 측판 뒤끝(400)을 9mm 넘었고, 그래서 두께가 15 로 깎였다.
+       **이제 덮기·끼우기 둘 다 뒤끝에 맞춘다** — 두께는 사용자가 고르는 그대로 두고 **자리를 앞으로
+       물린다.** 그래서 넘침이 언제나 0 이고 경고가 아예 안 뜬다. **밴드는 이 규칙과 무관하다(§4.8
+       그대로).** */
+    /* `보호대유격` 만큼 **앞으로(안으로)** 물린다. 기본 0 이라 예전 자리 그대로다 — 뒤끝에 딱 맞는다.
        두께·폭·키는 한 톨도 안 바뀐다. 넘침은 그대로 0 이고 더 물리면 더 들어가므로 경고는 영영 안 뜬다. */
-    // 앞을 넘지 못하게 붙잡는다 — 음수 자리에 부속이 서면 도면이 깨진다(관리자 10-02).
-    // 붙잡는 것은 셈에서만이고 **담긴 숫자는 사장님이 넣으신 그대로** 둔다.
+    // 앞을 넘지 못하게 붙잡는다 — 음수 자리에 부속이 서면 도면이 깨진다(관리자 10-02). 붙잡는 것은
+    // 셈에서만이고 **담긴 숫자는 사용자가 넣은 그대로** 둔다.
     const y = Math.max(0, CD - c.T - 규칙.보호대유격);
     넘침들['보호대'] = Math.max(0, (y + c.T) - CD);   // 늘 0 이다 — 뒤끝에 맞추고 안으로만 물리므로
     add('보호대', 안왼, y, 0, 폭, c.T, 키, [0,-1,0], {L:폭, W:키, T:c.T, grain:'가로'});
   });
-  // 중측판 (12-04 사장님 말씀) — 하판(지판) 윗면에서 상판 밑면까지 세로로 선다.
-  // 임시: 좌우 자리는 안폭을 고르게 나눈 곳(한 장이면 가운데), 앞뒤는 선반과 같은 깊이. 장수 = 원장 수량(없으면 1).
+  // 중측판 (12-04) — 하판(지판) 윗면에서 상판 밑면까지 세로로 선다. 임시: 좌우 자리는 안폭을 고르게 나눈
+  // 곳(한 장이면 가운데), 앞뒤는 선반과 같은 깊이. 장수 = 원장 수량(없으면 1).
   const 중측들 = [];
   만든부속.filter(c => 중측인가(c.이름)).forEach(c => { for (let i = 0, n = 원장치수(c) ? 원장치수(c).qty : 1; i < n; i++) 중측들.push(c); });
   if (innerH > 0 && 중측들.length){
@@ -1920,10 +1834,9 @@ function buildModel(s){
       const 원 = 원장치수(c); if (원) 규격다름(parts[parts.length-1], 원.L, 원.W);
       x += c.T; });
   }
-  // 밴드가 오르내릴 수 있는 칸과, 「걸리는」 자리 (밴드 아랫끝 기준).
-  // 사장님 말씀(09-17): 덮기에서 뒷판 라인을 따라 위아래로 자유롭게, 단 하판·상판을 벗어나지 않게.
-  /* 10-02 사장님 말씀: 「**밴드의 높이 사이즈를 0.5단위로 변경**할 수 있는 옵션부를 추가해 주세요.
-     현재 설정된 사이즈가 기본 세팅값입니다」.
+  // 밴드가 오르내릴 수 있는 칸과, 「걸리는」 자리 (밴드 아랫끝 기준). 사용자 요청(09-17): 덮기에서 뒷판
+  // 라인을 따라 위아래로 자유롭게, 단 하판·상판을 벗어나지 않게.
+  /* 10-02.
      ⚠ 전에는 `밴드키` 한 변수가 **두 가지 다른 일**을 했다 — 「자리」(하판 윗면)와 「높이」.
      안 가르고 높이만 고치면 **밴드가 하판에서 떠오른다.** 그래서 둘로 갈랐다(관리자가 짚었다).
        `밴드바닥` = 자리 (하판 윗면 `bz + Tbot`) — 높이를 고쳐도 **안 따라간다**
@@ -1952,15 +1865,15 @@ function buildModel(s){
       // 숨김·지움이 풀린다 — 그래서 단(段)으로 붙잡는 열쇠를 따로 붙인다.
       // 「중」 은 선반마다 여럿이라 단으로는 서로 못 가린다. 그건 예전처럼 자리로 둔다(덮기에선 안 서고 안 움직인다).
       if (단이름 !== '중') q.단열쇠 = `밴드@단:${단이름}`; };
-    // 끌어 옮긴 자리는 `c.옮김[단]` 에 담긴다 — 덮기에서만이다. 끼우기는 말씀에 없어 그대로 둔다.
+    // 끌어 옮긴 자리는 `c.옮김[단]` 에 담긴다 — 덮기에서만이다. 끼우기는 요청에 없어 그대로 둔다.
     const 옮긴z = (단이름, 기본z) => {
       const v = (!끼움 && c.옮김) ? c.옮김[단이름] : undefined;
       return (typeof v === 'number' && isFinite(v)) ? Math.min(밴드천장, Math.max(밴드바닥, v)) : 기본z;
     };
     const 단 = 밴드단(c);
-    if (단.includes('하')) 놓기(옮긴z('하', 밴드바닥), '하');   // 여태 있던 그 자리 — 하판 위로 올라탄다
-    // 「중」 은 뒷판 끼우기일 때만이다 (09-17 사장님 말씀). 덮기에서는 밴드가 가구 안쪽(CD−두께)에
-    // 앉아 선반 깊이와 그대로 겹쳤다. 끼우기는 뒷판 바깥(홈뒤)이라 선반이 거기까지 안 나온다.
+    if (단.includes('하')) 놓기(옮긴z('하', 밴드바닥), '하');   // 여태 있던 그 자리 — 하판 위로 올라탄다 「중」 은 뒷판 끼우기일 때만이다 (09-17). 덮기에서는 밴드가
+    // 가구 안쪽(CD−두께)에 앉아 선반 깊이와 그대로 겹쳤다. 끼우기는 뒷판 바깥(홈뒤)이라 선반이
+    // 거기까지 안 나온다.
     if (단.includes('중') && 끼움) 고정센터.forEach(z => 놓기(z - 밴드높/2, '중'));   // 고정선반 센터 높이
     if (단.includes('상')) 놓기(옮긴z('상', 밴드천장), '상');   // 상판 바로 아래에 붙는다
   });
@@ -1987,7 +1900,7 @@ function buildModel(s){
     p.pid = i; p.자리 = ks[0];                                   // 새로 적을 때는 앞엣것을 쓴다
     p.숨김 = ks.some(k => 손질.숨김.includes(k));
     p.더 = ks.reduce((a, k) => a + (손질.복제[k] || 0), 0); });
-  // ── 실제 외경 — 부속을 전부 감싸는 네모 (09-30 사장님 말씀: 「실제외경을 따로 표기해 주세요」) ──
+  // ── 실제 외경 — 부속을 전부 감싸는 네모 (09-30) ──
   //   짐작으로 더하지 않는다. 그래야 규칙이 늘어도 저절로 맞는다 —
   //   덮기 뒷판(뒤로) · 아웃도어 경첩유격+도어 두께(앞으로) · 측판 내밈(앞으로) 이 다 저절로 들어간다.
   //   **숨긴 것·지운 것은 뺀다** — 실제로 서는 부속만 감싼다.
@@ -1999,16 +1912,15 @@ function buildModel(s){
   return { parts: 산것, pitch, CD, bz, 커버, 밴드키, sideH, 측아랫끝, innerH, innerW: 안폭, 안왼, 안오, 상판밑, 측밈, 측깊들, 측깊, 이동단, 문수,
            앞으로, 홈, 밴드넘침, 넘침들, 밴드바닥, 밴드천장, 밴드높, 걸림자리, 외경,
            선반깊이,     // 10-06 — 「측판의 실제 사용깊이」. 레일 고르개가 이 값을 본다(§4.9851)
-           /* 10-06 사장님 말씀 — 「**서랍설정 옵션의 레일길이와 연동되어 서랍의 시작점 부터 설정된
-              레일길이 만큼만 동작하는것이 핵심**」. 그래서 「동작」 이 **이 한 값**만 보고 연다(§4.9850).
-              고르개와 **같은 자**(`레일맞춤`)를 쓴다 — 깊이가 줄어 못 쓰게 된 레일은 들어가는 가장 긴 것이 된다. */
+           /* 「동작」 이 **이 한 값**만 보고 연다(§4.9850). 고르개와 **같은 자**(`레일맞춤`)를 쓴다 — 깊이가 줄어
+              못 쓰게 된 레일은 들어가는 가장 긴 것이 된다. */
            레일길이: 서랍칸.length ? 레일맞춤(선반깊이, 규칙.레일길이) : 0,
            서랍칸수: 서랍칸.length };
 }
 
-/* 12-04 사장님 말씀 「영림원 등록완료된 부속의 정보가 정확하게 적용된 도면」 — 도면생성으로 만든 품목(`규격적용`)은
-   부속의 재단 치수를 영림원 규격 그대로 적는다. 놓이는 자리·네모는 관계(외경·관계제어판)대로이고,
-   둘이 0.5 넘게 다르면 `다름` 에 도면 자리 치수를 담는다(부품표가 색으로 보인다). */
+/* 도면생성으로 만든 품목(`규격적용`)은 부속의 재단 치수를 영림원 규격 그대로 적는다. 놓이는 자리·네모는
+   관계(외경·관계제어판)대로이고, 둘이 0.5 넘게 다르면 `다름` 에 도면 자리 치수를 담는다(부품표가 색으로
+   보인다). */
 function 규격다름(p, w, d, T){
   if (!Number.isFinite(w) || !Number.isFinite(d)) return;
   const 곧 = Math.abs(w - p.cut.L) + Math.abs(d - p.cut.W), 뒤 = Math.abs(d - p.cut.L) + Math.abs(w - p.cut.W);
@@ -2087,12 +1999,11 @@ function buildDrawing(s, m, 치수배 = 1){
     tick(xl,y1); tick(xl,y2);
     text(글 || fmt(Math.abs(y2-y1)), xl - sg*(TH/2+8), (y1+y2)/2, TH, 'DIM', 'MC', 90, [sg,0,Math.abs(off),Math.abs(y2-y1)]);
   };
-  // 숨기기는 3D 에서만이다 — 도면에는 숨긴 부속도 다 그린다(사장님 말씀 09-17).
-  // 가려서 보시려는 것은 3D 이고, 도면은 짜는 사람이 보는 것이라 하나도 빠지면 안 된다.
+  // 숨기기는 3D 에서만이다 — 도면에는 숨긴 부속도 다 그린다(사용자 요청 09-17). 가려서 보려는 것은 3D
+  // 이고, 도면은 짜는 사람이 보는 것이라 하나도 빠지면 안 된다.
   const 목록 = m.parts;
-  /* 10-01 사장님 말씀: 「이동선반 생성시 고정선반과 도면상 고정선반과 구분될 수 있도록 도면에서 반투명 처리」.
-     **꾸밈 클래스(`굵기`)로만 준다** — 층(`OUTLINE`·`HATCH`)은 그대로라 **DXF 는 한 바이트도 안 변한다**(§2).
-     DXF 에는 투명도가 없고, 층을 새로 만들면 네 기준값이 움직인다. */
+  /* **꾸밈 클래스(`굵기`)로만 준다** — 층(`OUTLINE`·`HATCH`)은 그대로라 **DXF 는 한 바이트도 안
+     변한다**(§2). DXF 에는 투명도가 없고, 층을 새로 만들면 네 기준값이 움직인다. */
   const 옅게 = p => p.name === '이동선반' ? '옅음' : undefined;
   const 도어명 = 부속이름('문짝', s.품목);          // 서랍장에서는 「마이다」 다
   const carcass = 목록.filter(p => p.name !== '뒷판' && p.name !== 도어명);
@@ -2150,14 +2061,13 @@ function buildDrawing(s, m, 치수배 = 1){
   // 홈은 6mm 안팎이라 1:1 로는 선 하나로 뭉갠다. 여섯 배로 키워 부속마다 한 칸씩 그린다.
   // 뒤 끝을 오른쪽에 두고 그 면을 잘라 본 그림이다 — 현장에서 이 그림만 보고 홈을 팔 수 있어야 한다.
   if (m.홈){
-    /* 10-02 사장님 말씀: 「뒷판 옵션이 끼우기가 되는 경우 **실제 도면**의 상판,하판,측판등 …
-       부속들에 끼우기 옵션을 위한 **가공 정보가 표현**되어야 합니다 — 현재 프로그램이 이해하고 있는대로」.
-       ⚠ **10-06 사장님 말씀으로 다시 `쪽 = 2`(DXF 만)다** — 「**2d 도면 메인페이지에 부속의 가공모습을
-       보여줄 필요가 없습니다**」. 10-02 에 `쪽 = 0` 으로 올렸던 것을 사장님이 물리신 것이다(§0 — 나중 것이 이긴다).
-       **지우지 않았다 — 어디로 나가는지만 바꿨다.** `쪽 = 2` 는 **DXF 만**이라
-       **DXF 네 기준값이 한 바이트도 안 변하고**, 1쪽 화면·저장 SVG 에서만 빠진다.
-       **부속 쪽(2쪽부터)의 홈 가공도는 그대로 남는다** — 거기는 제 SVG 라 이 줄과 무관하다(§4.5).
-       09-17 사장님 말씀(「홈 가공도는 메인이 아니라 그 부속 정보가 있는 곳에」)과도 같은 자리로 돌아간다. */
+    /* 10-02.
+       ⚠ **(10-06) 요청으로 다시 `쪽 = 2`(DXF 만)다** — 「**2d 도면 메인페이지에 부속의 가공모습을
+       보여줄 필요가 없습니다**」. 10-02 에 `쪽 = 0` 으로 올렸던 것을 사용자가 물린 것이다(§0 — 나중
+       것이 이긴다). **지우지 않았다 — 어디로 나가는지만 바꿨다.** `쪽 = 2` 는 **DXF 만**이라 **DXF 네
+       기준값이 한 바이트도 안 변하고**, 1쪽 화면·저장 SVG 에서만 빠진다. **부속 쪽(2쪽부터)의 홈
+       가공도는 그대로 남는다** — 거기는 제 SVG 라 이 줄과 무관하다(§4.5). (09-17) 요청(「홈 가공도는
+       메인이 아니라 그 부속 정보가 있는 곳에」)과도 같은 자리로 돌아간다. */
     쪽 = 2;
     const M = 10, 보임 = 90, 간격 = 1100, gy = -1150;   // 10배 · 뒤 끝에서 90mm 만큼만 보인다
     const 칸들 = [['측판 2장', '안쪽면', Tside], ['상판', '아랫면', Ttop], ['하판', '윗면', Tbot]];
@@ -2277,20 +2187,22 @@ function buildDrawing(s, m, 치수배 = 1){
   return { P, hits, bbox:b, bboxDxf, 세로칸:m.pitch };   // 세로칸 = 선반 사이 — 세로 치수 글자를 얼마나 키울지 정한다
 }
 
-// 홈을 파는 부속 — 사장님 말씀의 「양측판, 상판, 맨바닥선반」. 이 모델에서 뒷판이 닿는 맨 아래 것은 하판이라 하판으로 본다.
+// 홈을 파는 부속 — 사용자 요청의 「양측판, 상판, 맨바닥선반」. 이 모델에서 뒷판이 닿는 맨 아래 것은
+// 하판이라 하판으로 본다.
 const 홈부속 = ['측판','상판','하판'];
 // 자리 규칙이 있어 buildModel 이 직접 세우는 만든 부속 — 부품표에서 두 번 세지 않는다.
 const 자리있는부속 = ['밴드','보호대'];
-/* 12-04 사장님 말씀 「중측판은 새로로 상판과 지판사이에 위치해」 — 이름이 중측판(L·R·번호 붙은 것 포함)인 만든 부속. */
+/* 이름이 중측판(L·R·번호 붙은 것 포함)인 만든 부속. */
 const 중측인가 = n => /^중측판(\s*[LR])?(\s*\d+)?$/.test(n);
 const 자리있나 = n => 자리있는부속.includes(n) || 중측인가(n);
-// 밴드가 설 단 — 사장님 말씀(09-17). 「상 · 중 · 하」 를 여러 개 켤 수 있고 다 끌 수도 있다.
-//   하 = 여태 있던 그 자리(하판 위) · 중 = 고정선반 센터마다 하나 · 상 = 상판 바로 아래 하나
-// 예전에 만들어 둔 밴드에는 이 값이 없다 — 그때는 「하」 하나뿐이었으므로 그렇게 읽는다.
+// 밴드가 설 단 — 사용자 요청(09-17). 「상 · 중 · 하」 를 여러 개 켤 수 있고 다 끌 수도 있다. 하 = 여태
+//   있던 그 자리(하판 위) · 중 = 고정선반 센터마다 하나 · 상 = 상판 바로 아래 하나 예전에 만들어 둔
+//   밴드에는 이 값이 없다 — 그때는 「하」 하나뿐이었으므로 그렇게 읽는다.
 const 밴드단 = c => Array.isArray(c.단) ? c.단 : ['하'];
 const 밴드단값 = ['상','중','하'];
-/* 11-02 — 「도면생성」 의 「새 부속」 은 원장 재단 치수(`c.원장` = {L, W, 수량})를 쥔다. 자리 규칙은 아직 없다 —
-   사장님이 짚어서 지시로 관계를 설명하시면 그때 세운다. 그 전까지는 부품표·부속 쪽에 **원장 치수 그대로** 적는다. */
+/* 11-02 — 「도면생성」 의 「새 부속」 은 원장 재단 치수(`c.원장` = {L, W, 수량})를 쥔다. 자리 규칙은
+   아직 없다 — 사용자가 짚어서 지시로 관계를 설명하면 그때 세운다. 그 전까지는 부품표·부속 쪽에 **원장
+   치수 그대로** 적는다. */
 const 원장치수 = c => (c && c.원장 && Number.isFinite(c.원장.L) && Number.isFinite(c.원장.W))
   ? { L:c.원장.L, W:c.원장.W, qty:(Number(c.원장.수량) > 0 ? Number(c.원장.수량) : 1) } : null;
 function bomRows(m){
@@ -2298,7 +2210,7 @@ function bomRows(m){
   const 홈글 = m.홈 ? `홈 ${fmt(m.홈.깊이)}×${fmt(m.홈.폭)}` : '';
   m.parts.forEach(p => {
     const 갈 = 쪽갈림(p), k = `${p.name}|${p.cut.L}|${p.cut.W}|${p.cut.T}` + (갈 ? `|${p.쪽}` : '');
-    // 결은 사장님이 켠 것만 적는다 — 안 켰으면 빈칸이다(§4.96)
+    // 결은 사용자가 켠 것만 적는다 — 안 켰으면 빈칸이다(§4.96)
     if (!map.has(k)) map.set(k, {name:p.name, 쪽:갈 ? p.쪽 : undefined, qty:0, 비고: (홈글 && 홈부속.includes(p.name)) ? 홈글 : '', ...p.cut, grain:결표기(본이름(p.name))});
     if (p.다름) map.get(k).다름 = p.다름;
     map.get(k).qty += 1 + (p.더 || 0);
@@ -2412,7 +2324,8 @@ function svgForFile(d){
    여기서 그리는 것은 buildDrawing 의 P 와 아무 상관이 없다 —
    내보내는 SVG·DXF 는 이 쪽들을 모른다(덮기 DXF 71,698 바이트 그대로다). */
 const A4 = { W:210, H:297, 여백:10, 칸수:3, 정보:66 };
-// 10-05 사장님 말씀 — 서랍재는 「부속의 **마이다 바로 아래부분**에 서랍재W 서랍재D 서랍바닥 의 부속으로」 나온다.
+// 10-05 — 서랍재는 「부속의 **마이다 바로 아래부분**에 서랍재W 서랍재D 서랍바닥 의 부속으로」
+// 나온다.
 const 부속차례 = ['측판','상판','하판','문짝','도어','마이다','서랍재W','서랍재D','서랍바닥','고정선반','가로대','이동선반','전면밴드','뒷판','밴드'];
 const 홈면 = { 측판:'안쪽면', 상판:'아랫면', 하판:'윗면' };   // 어느 면에 홈을 파는가 (1쪽 홈 가공도와 같다)
 // 글자 폭 어림 — 한글은 한 칸, 로마자·숫자는 0.62 칸으로 본다. 머리글이 넘칠지 재는 데만 쓴다.
@@ -2422,8 +2335,8 @@ const 줄여서 = (str, em, 넓이) => { let t = str;
   return t === str ? str : t + '…'; };
 const n2 = n => String(Math.round(n*100)/100);
 
-// 부속 도면에 실을 줄. 부품표와 같은 규칙으로 묶는다.
-// 숨긴 부속도 그대로 실는다 — 숨기기는 3D 에서만이다(사장님 말씀 09-17).
+// 부속 도면에 실을 줄. 부품표와 같은 규칙으로 묶는다. 숨긴 부속도 그대로 실는다 — 숨기기는 3D
+// 에서만이다(사용자 요청 09-17).
 function 부속행들(m){
   const map = new Map();
   m.parts.forEach(p => {
@@ -2439,19 +2352,19 @@ function 부속행들(m){
   return [...map.values()].sort((a, b) => 순(a.name) - 순(b.name));
 }
 
-/* 부속 정보 줄 — 2D 부속 쪽의 정보 칸이 적는 그 줄들이다.
-   10-06 사장님 말씀(「3d도면 상태에서 부속 선택시 해당 부속의 2D도면에서 표현된 정보가 3D 도면 우측 여백에」)으로
-   3D 우측칸도 **이 한 자리**를 쓴다. ⚠ 베껴 쓰면 둘이 어긋난다 — 줄을 더하거나 뺄 때 여기만 고친다. */
+/* 부속 정보 줄 — 2D 부속 쪽의 정보 칸이 적는 그 줄들이다. (10-06) 요청(「3d도면 상태에서 부속 선택시
+   해당 부속의 2D도면에서 표현된 정보가 3D 도면 우측 여백에」)으로 3D 우측칸도 **이 한 자리**를 쓴다. ⚠
+   베껴 쓰면 둘이 어긋난다 — 줄을 더하거나 뺄 때 여기만 고친다. */
 function 부속정보줄(r, m){
   const 줄 = [['수량', r.qty], ['가로', fmt(r.L)], ['세로', fmt(r.W)], ['두께', fmt(r.T)]];
   if (r.grain) 줄.push(['결', r.grain]);
   if (r.홈 && m.홈) 줄.push(['홈', `${fmt(m.홈.깊이)}×${fmt(m.홈.폭)}`], ['홈 자리', `뒤 끝에서 ${fmt(m.홈.뒤살)}`]);
   // 10-05 — 서랍재는 제 홈 값을 제가 들고 온다(`p.cut.서랍홈`). 재는 끝이 **바닥**이다.
   if (r.서랍홈) 줄.push(['홈', `${fmt(r.서랍홈.깊이)}×${fmt(r.서랍홈.폭)}`], ['홈 자리', `바닥에서 ${fmt(r.서랍홈.시작)}`]);
-  /* 재단 사이즈 — 엣지 가공을 하기 **전** 판의 크기다(10-06 사장님 말씀).
+  /* 재단 사이즈 — 엣지 가공을 하기 **전** 판의 크기다 (10-06).
      ⚠ 도면 치수와 같으면 `재단사이즈()` 가 null 이라 **줄이 안 붙는다** — 같은 값을 두 번 적지 않는다(§0).
         그래서 엣지를 안 켠 기본값에서는 도면이 한 톨도 안 바뀐다. */
-  /* 엣지 — **어느 변에 몇 mm** 인가 (10-07 사장님 말씀). 재단 사이즈 바로 위에 둔다 — 그것이 이 값의 결과다.
+  /* 엣지 — **어느 변에 몇 mm** 인가 (10-07). 재단 사이즈 바로 위에 둔다 — 그것이 이 값의 결과다.
      ⚠ 그림 위에 딱지를 또 붙이지 않는다 — 같은 글을 두 번 적지 않는다(§0). 자리는 굵은 변이 말해 준다. */
   const 변 = 엣지변(본이름(r.name));
   if (변.length) 줄.push(['엣지', `${변.join('·')} · ${fmt(엣지(본이름(r.name)).필름)}`]);
@@ -2476,7 +2389,7 @@ function 부속쪽SVG(행들, m){
       v = by + bh - c; if (v >= bx && v <= bx+bw) pts.push([v, by+bh]);
       if (pts.length >= 2) 선(pts[0][0], pts[0][1], pts[1][0], pts[1][1], 'ln2');
     } };
-  // 글자 클래스를 받는다 — 홈 가공도 안에서는 치수를 한 단 크게 적는다(10-06 사장님 말씀). 기본은 예전 그대로다.
+  // 글자 클래스를 받는다 — 홈 가공도 안에서는 치수를 한 단 크게 적는다 (10-06). 기본은 예전 그대로다.
   const 세로치수 = (ay,by,x,str,cls) => { 선(x-1,ay,x+2.6,ay,'dim'); 선(x-1,by,x+2.6,by,'dim'); 선(x,ay,x,by,'dim');
     o.push(`<text class="${cls || 't3'}" x="${n2(x-2.6)}" y="${n2((ay+by)/2)}" text-anchor="middle" transform="rotate(-90 ${n2(x-2.6)} ${n2((ay+by)/2)})">${esc(str)}</text>`); };
   // 머리글에 이 쪽에 든 부속 이름을 적는다 — 훑어 내리다 눈에 걸려야 한다.
@@ -2497,8 +2410,7 @@ function 부속쪽SVG(행들, m){
     // 겉면과 두께(측면)를 나란히 놓는다. 두 개가 같은 배율로 들어가게 배율을 잡는다.
     const k = Math.min((dw - 1.5) / (r.L + r.T), dh / r.W);
     const w = r.L*k, h = r.W*k, tw = r.T*k;
-    /* 10-06 사장님 말씀 — 「**2d 도면의 가공정보 도면이 너무 큽니다. 각 부속의 우측 여백에 도면에 표현된
-       부속의 크기에 맞춰 배치**해주고 사이즈표기 텍스트는 지금보다 크게 표기해 주세요」.
+    /* 10-06.
        ⚠ 배율을 **한 값으로 박지 않는다** — 그 부속 그림의 크기를 따라간다(아래 `√(w·h)`).
           그래서 큰 부속은 크게 · 작은 부속은 작게 그려진다. 전에는 어느 부속에서나 **5.6배** 하나였다.
        ⚠ 세로(`홈칸`)를 더는 안 뺏는다 — 가공도가 정보 칸 아래로 갔기 때문이다. */
@@ -2513,7 +2425,7 @@ function 부속쪽SVG(행들, m){
     const fx = dx + (dw - (w + 1.5 + tw))/2, fy = dy + (dh - h)/2;
     o.push(`<rect class="ln" x="${n2(fx)}" y="${n2(fy)}" width="${n2(w)}" height="${n2(h)}"/>`);
     o.push(`<rect class="ln" x="${n2(fx+w+1.5)}" y="${n2(fy)}" width="${n2(tw)}" height="${n2(h)}"/>`);
-    /* 엣지가 붙는 변만 굵게 (10-07 사장님 말씀 — 「도면상에 엣지 작업 모습이 보이게 해줘」).
+    /* 엣지가 붙는 변만 굵게 (10-07).
        ⚠ **두께대로는 못 그린다** — 겉면 배율에서 필름 0.45~2mm 는 0.04~0.55px 이라 겉면 선(0.63px)보다 얇다.
           그래서 **자리는 선이, 두께는 정보 칸 글이** 말한다(§4.9844 에 잰 값이 있다). */
     엣지변(본이름(r.name)).forEach(v => {
@@ -2521,8 +2433,8 @@ function 부속쪽SVG(행들, m){
                           : v === '좌' ? [fx, fy, fx, fy+h] : [fx+w, fy, fx+w, fy+h];
       o.push(`<line class="엣지" x1="${n2(ax)}" y1="${n2(ay)}" x2="${n2(bx)}" y2="${n2(by)}"/>`);
     });
-    // 결은 언제나 「결 길이」 쪽으로 간다 — 부품표의 결 길이·결 폭과 같은 뜻이다.
-    // 사장님이 결을 안 켠 부속은 **화살표도 글자도 안 그린다**(사장님 말씀 09-22).
+    // 결은 언제나 「결 길이」 쪽으로 간다 — 부품표의 결 길이·결 폭과 같은 뜻이다. 사용자가 결을 안 켠
+    // 부속은 **화살표도 글자도 안 그린다**(사용자 요청 09-22).
     if (r.grain){
       const my = fy + h/2, a = fx + w*0.30, b = fx + w*0.70;
       선(a,my,b,my,'gr'); 선(a,my,a+2.2,my-1.1,'gr'); 선(a,my,a+2.2,my+1.1,'gr');
@@ -2557,7 +2469,7 @@ function 부속쪽SVG(행들, m){
       // 값이 길면 이름을 덮는다 — 폰 크기로 재서 한 단 작은 자(`tv`)로 적는다(§4.9844)
       const 길다 = 글자폭(String(이름), 4.8) + 글자폭(String(값), 6) > (x1 - ix);
       글(이름, ix, y, 't4', 'start'); 글(값, x1, y, 길다 ? 'tv' : 't2', 'end'); });
-    // ── 이 부속의 홈 가공도 — **정보 칸 아래, 그 부속의 우측 여백** (10-06 사장님 말씀) ──
+    // ── 이 부속의 홈 가공도 — **정보 칸 아래, 그 부속의 우측 여백** (10-06) ──
     if (배 > 0){
       const sw = 보임*배, st = r.T*배;
       // 정보 줄 마지막 밑에서 시작한다 — 줄 수가 결·홈 유무로 달라지므로 재서 잡는다.
@@ -2596,16 +2508,16 @@ function 부속쪽SVG(행들, m){
   return `<svg class="pg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${A4.W} ${A4.H}" preserveAspectRatio="xMidYMid meet" stroke-linecap="round">${o.join('')}</svg>`;
 }
 
-/* ───────── 서랍 조립도 — 마이다 + 서랍 한 벌 (10-06 사장님 말씀) ─────────
-   사장님 말씀: 「**서랍장 품목의 2D 도면에 조립된 서랍(마이다+서랍)에 대한 정보가 포함 되어야 합니다.**」
-   부속 쪽은 **조각 하나하나**(마이다 · 서랍재W · 서랍재D · 서랍바닥)를 따로 보여 준다.
-   여기는 그 조각들이 **붙어 선 한 벌**이다 — 짜 맞춘 폭·깊이·높이와 한 벌에 든 장수.
+/* ───────── 서랍 조립도 — 마이다 + 서랍 한 벌 (10-06) ─────────
+   부속 쪽은 **조각 하나하나**(마이다 · 서랍재W · 서랍재D · 서랍바닥)를 따로 보여 준다. 여기는 그
+   조각들이 **붙어 선 한 벌**이다 — 짜 맞춘 폭·깊이·높이와 한 벌에 든 장수.
 
    ⚠ **치수를 새로 셈하지 않는다** — 선 조각(`m.parts`)을 그대로 감싸서 잰다(§1.5 실제 외경과 같은 길).
       베껴 쓰면 마이다측판유격(`마이다민`) · 레일 · 깊이줄임 · 바닥꼴을 고칠 때 둘이 어긋난다.
    ⚠ **조각을 합쳐서 지우는 것이 아니다** — 서랍재는 부속서에 그대로 따로따로 나온다. 이 쪽은 거기에 더하는 것이다.
-   ⚠ **맨 뒤에 한 쪽을 더한다.** 1쪽(메인)은 10-06 에 사장님이 「가공모습을 보여줄 필요 없다」 하고 물리신 자리다(§4.9852).
-      앞 쪽들의 담기(`무게합`·물려주기)를 한 톨도 건드리지 않으므로 **기존 쪽은 그대로다.** */
+   ⚠ **맨 뒤에 한 쪽을 더한다.** 1쪽(메인)은 10-06 에 사용자가 「가공모습을 보여줄 필요 없다」 하고
+      물린 자리다(§4.9852). 앞 쪽들의 담기(`무게합`·물려주기)를 한 톨도 건드리지 않으므로 **기존 쪽은
+      그대로다.** */
 function 서랍조립값(m){
   const 문 = n => 본이름(n) === '문짝';
   const 한벌 = m.parts.filter(p => p.서랍번호 === 0);          // 맨 아래 한 벌이 본이다 — 칸 높이가 다 같다
@@ -2651,7 +2563,7 @@ function 서랍조립쪽SVG(z, m){
   // 평면과 정면을 한 배율로 위아래에 놓는다. 아래 16 은 가로 치수 자리, 6 씩은 투상 이름 자리.
   const k = Math.min(칸w / Math.max(1, b.W), (칸h - 16 - 틈 - 12) / Math.max(1, b.D + b.H));
   const ox = 칸x, oy = 위 + 6, fy = oy + b.D*k + 틈 + 6;
-  // ── 평면 — 좌우에 서랍재D, 그 사이로 서랍재W 가 전·후. 사장님이 일러 주신 조립방식 그대로 보인다.
+  // ── 평면 — 좌우에 서랍재D, 그 사이로 서랍재W 가 전·후. 사용자가 정한 조립방식 그대로 보인다.
   글('평면', ox, oy - 2.4, 't5', 'start');
   z.조각.forEach(p => 네(ox + (p.x - b.x)*k, oy + (p.y - b.y)*k, p.w*k, p.d*k,
                          p.name === '서랍바닥' ? 'ln2' : 'ln'));   // 바닥판은 한 단 아래라 가는 선이다
@@ -2690,10 +2602,9 @@ function 서랍조립쪽SVG(z, m){
   열(x1 - cw, cw, '한 벌 부속', z.목록.map(r => [`${표시(r.name, undefined, r.쪽)} ${r.qty}장`, `${fmt(r.L)} × ${fmt(r.W)} × ${fmt(r.T)}`]));
   return `<svg class="pg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${A4.W} ${A4.H}" preserveAspectRatio="xMidYMid meet" stroke-linecap="round">${o.join('')}</svg>`;
 }
-/* ───────── 제품 스펙서 — 사장님이 보여 주신 양식 (10-09 사장님 말씀) ─────────
-   사장님 말씀: 「**제작도면에 스펙서를 추가해서 제시한 사진과 같은 양식의 제품스펙서가 생성되게 해줘**」
-   보여 주신 사진 — Volumen 「Aspen / Armchair AS10S」 제품 스펙서 한 장(Page 02 / 04).
-   그 양식은 여섯 켜다 — ① 머리(상표 · Product Sheet · 품명) ② 제품명 ③ 왼쪽 제품 그림 + 오른쪽 사양표
+/* ───────── 제품 스펙서 — 사용자가 보여 준 양식 (10-09) ─────────
+   보여 준 사진 — Volumen 「Aspen / Armchair AS10S」 제품 스펙서 한 장(Page 02 / 04). 그 양식은 여섯
+   켜다 — ① 머리(상표 · Product Sheet · 품명) ② 제품명 ③ 왼쪽 제품 그림 + 오른쪽 사양표
    ④ 치수 띠 ⑤ 아래 절반의 선 도면 셋(측면 · 정면 · 평면) ⑥ 바닥 글. 그 차례와 자리를 그대로 따랐다.
 
    ⚠ **값을 새로 셈하지 않는다** — 표제란(`buildDrawing`)과 부속서가 쓰는 그 값을 그대로 쓴다.
@@ -2851,21 +2762,20 @@ function 부속쪽들(m){
            && 무게합(쪽[i]) + 무게(쪽[i-1][쪽[i-1].length-1]) <= Math.min(A4.칸수, 무게합(쪽[i-1])))
       쪽[i].unshift(쪽[i-1].pop());
   const 쪽들 = 쪽.map(칸 => ({ svg: 부속쪽SVG(칸, m), 이름들: 칸.map(r => 표시(r.name, undefined, r.쪽)) }));   // 이름은 1쪽 차례가 쓴다
-  /* 10-09 사장님 말씀 — 제품 스펙서 한 쪽을 **1쪽 바로 뒤**에 둔다.
-     제품을 한눈에 보는 종이라 맨 뒤에 두면 「있는데 안 보이는」 것이 된다(§4.5).
+  /* 10-09 — 제품 스펙서 한 쪽을 **1쪽 바로 뒤**에 둔다. 제품을 한눈에 보는 종이라 맨 뒤에 두면
+     「있는데 안 보이는」 것이 된다(§4.5).
      ⚠ 부속 쪽은 **위에서 이미 다 짜였다** — 여기서 앞에 끼워도 그 그림이 한 톨도 안 흔들린다(markup md5 로 쟀다). */
   const 스펙 = 스펙값(m);
   if (스펙) 쪽들.unshift({ svg: 스펙쪽SVG(스펙, m), 이름들: ['제품 스펙서'], 스펙: true });
-  // 10-06 사장님 말씀 — 조립된 서랍(마이다+서랍) 한 쪽을 **맨 뒤에** 더한다.
-  // 앞 쪽들은 위에서 이미 다 짜였으므로 **한 톨도 안 흔들린다**. 서랍이 없으면 쪽도 없다.
+  // 10-06 — 조립된 서랍(마이다+서랍) 한 쪽을 **맨 뒤에** 더한다. 앞 쪽들은 위에서 이미 다 짜였으므로
+  // **한 톨도 안 흔들린다**. 서랍이 없으면 쪽도 없다.
   const 조립 = 서랍조립값(m);
   if (조립) 쪽들.push({ svg: 서랍조립쪽SVG(조립, m), 이름들: ['서랍 조립도'] });
   return 쪽들;
 }
 
 /* ───────── DXF 작성 (R12 / AC1009) ─────────
-   ⚠ 10-09 사장님 말씀 — 「dxf 파일 … 물음표가 나타난다」. 한글이 한 자마다 `?` 로 찍혔다.
-   까닭이 둘이고 **둘 다** 고쳤다.
+   ⚠ 한글이 한 자마다 `?` 로 찍혔다. 까닭이 둘이고 **둘 다** 고쳤다.
    ① 이 판은 **R12(AC1009)** 인데 글자를 `\U+XXXX` 로 적고 있었다. 그 이스케이프는 **AC1015 부터**다.
       R12 가 아는 길은 **머리의 `$DWGCODEPAGE` 와 그 코드페이지 바이트** 하나뿐이다.
    ② STYLE 글꼴이 `txt`(= txt.shx) 하나였다. 거기엔 한글 글리프가 없어 캐드가 `?` 를 찍는다.
@@ -2924,7 +2834,7 @@ function buildDXF(d){
   g(0,'TABLE'); g(2,'STYLE'); g(70,1);
   /* 한글 글꼴을 단다 — 본글꼴은 **맬건고딕 TTF**(윈도 비스타부터 늘 있다. 캐드가 `$DWGCODEPAGE` 로 바이트를 풀어 그린다),
      큰글꼴에는 **한글 SHX**(옛 R12 짝을 보는 캐드용). 둘 중 하나만 있어도 한글이 뜬다.
-     ⚠ `txt.shx` 하나로 두면 한글 글리프가 없어 캐드가 `?` 를 찍는다 — 10-09 사장님이 보신 그 화면이다. */
+     ⚠ `txt.shx` 하나로 두면 한글 글리프가 없어 캐드가 `?` 를 찍는다 — 10-09 사용자가 본 그 화면이다. */
   g(0,'STYLE'); g(2,'STANDARD'); g(70,0); g(40,0); g(41,1); g(50,0); g(71,0); g(42,2.5); g(3,'malgun.ttf'); g(4,'whgtxt.shx');
   g(0,'ENDTAB');
   g(0,'ENDSEC');
@@ -2956,37 +2866,36 @@ let tool = 'orbit';
 const mats = {};
 function mat(t, door, 옅음){
   const key = (옅음 ? '옅' : '') + (door ? 'door' : '') + t;
-  /* 면을 깊이로 **조금 뒤로 민다**(polygonOffset) — 10-01 사장님 말씀:
-     「부속과 부속이 만나면 지점에 … 명확한 경계선이 있어야 해」.
-     부속끼리 면이 딱 맞닿으면 한 판의 모서리선과 옆 판의 면이 **같은 깊이**에 놓여 서로 잡아먹는다
-     (z-fighting). 그래서 세운 판과 누운 판이 만나는 모서리에 선이 아예 안 보였다.
-     면만 뒤로 밀면 선이 늘 앞에 와서 또렷해진다. **치수·자리는 한 톨도 안 바뀐다 — 깊이 값만 민다.** */
-  /* 이동선반만 **면이 비친다**(10-02 관리자 지시 · 사장님 09-30 말씀 「고정선반과 구분될 수 있도록」).
-     2D 도면의 `.옅음`(opacity .4)과 짝이다. **면만 비치고 모서리선은 그대로 또렷하다** —
-     모서리선은 제 재질(edgeMat)이라 여기 손대지 않는다. `depthWrite` 는 켠 채로 둔다
-     (three 는 비치는 것을 불투명한 것 뒤에 뒤에서 앞으로 그리므로 뒤엣것이 제대로 비친다). */
+  /* 면을 깊이로 **조금 뒤로 민다**(polygonOffset) — (10-01). 부속끼리 면이 딱 맞닿으면 한 판의
+     모서리선과 옆 판의 면이 **같은 깊이**에 놓여 서로 잡아먹는다 (z-fighting). 그래서 세운 판과 누운
+     판이 만나는 모서리에 선이 아예 안 보였다. 면만 뒤로 밀면 선이 늘 앞에 와서 또렷해진다.
+     **치수·자리는 한 톨도 안 바뀐다 — 깊이 값만 민다.** */
+  /* 이동선반만 **면이 비친다**(10-02 관리자 지시 · 09-30 요청). 2D 도면의 `.옅음`(opacity .4)과 짝이다.
+     **면만 비치고 모서리선은 그대로 또렷하다** — 모서리선은 제 재질(edgeMat)이라 여기 손대지 않는다.
+     `depthWrite` 는 켠 채로 둔다 (three 는 비치는 것을 불투명한 것 뒤에 뒤에서 앞으로 그리므로 뒤엣것이
+     제대로 비친다). */
   if (!mats[key]) mats[key] = new THREE.MeshStandardMaterial({ color: door ? 0xE4CBA2 : (t < 12 ? 0xC7A874 : 0xD9B98A), roughness:0.88, metalness:0,
     polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1,
     transparent: !!옅음, opacity: 옅음 ? 0.45 : 1 });
   return mats[key];
 }
-// 모서리선 — 반투명 0.55 였던 것을 **또렷하게** 바꿨다(10-01 사장님 말씀). 색은 그대로다.
+// 모서리선 — 반투명 0.55 였던 것을 **또렷하게** 바꿨다 (10-01). 색은 그대로다.
 const edgeMat = new THREE.LineBasicMaterial({ color:0x4E3A24 });
-/* ── 3D 의 엣지 작업 — **엣지가 붙는 좁은 면을 덮는다** (10-08 사장님 말씀 「도면이라함은 2D 3D 모두 포함」) ──
+/* ── 3D 의 엣지 작업 — **엣지가 붙는 좁은 면을 덮는다** (10-08) ──
    ⚠ 필름 **두께대로 띠를 두르면 안 보인다** — 0.45~2mm 는 기본 시점에서 0.15~0.6px 다(2D 와 같은 벽 · §4.9842).
       그래서 **그 좁은 면 전체**를 덮는다. 실제로도 엣지필름은 그 면을 통째로 덮으므로 거짓이 아니다.
    ⚠ 두께는 **필름 두께 그대로 안으로** 넣는다(겉으로 안 내민다) — 도면 치수가 가공 완료 기준이라
       밖으로 붙이면 제품이 그만큼 커 보인다(§4.9846).
    ⚠ `polygonOffset` 을 **앞으로**(−1) 준다 — 판 면은 뒤로 밀려 있으므로(§4.11) 안 주면 서로 잡아먹는다. */
-/* 10-11 사장님 말씀 — 「**3d도면의 엣지 표현을 에이엠티프로그램의 엣지공정작업지시서에 나타나는
-      부속카드의 엣지작업 표현선과 동일한 색상으로 반투명하게** 표현해줘」.
+/* 10-11.
    ⚠ 색을 **지어내지 않는다** — 그 색은 에이엠티에 **이미 있는 값**이다. 찾은 자리는 한 군데다:
-      `vivivic-apps/에이엠티/에이엠티.html` 의 `_wo부속판Svg()` 가 긋는 `path.엣지면` 의
-      `stroke="#22c55e"` (10-08 사장님 「엣지부속 도면의 해당 사이즈선에 초록색 밝은 라인을 만들어 주세요」).
-      그 파일에 `.엣지면` CSS 덮어쓰기가 없다 — 색이 나는 자리가 거기 하나뿐이다.
-   ⚠ **2D 의 `--엣지`(#34C759)와 다른 값이다. 맞추지 않았다** — 사장님 말씀이 「3d도면의」 다(§4.9829).
-   ⚠ 10-09·10-11 의 「그 부속 색을 베껴 쓴다 · 색값을 여기 박아 두지 마라」(§4.9841·§4.9830)는
-      이 말씀이 물렸다. 이제 **부속마다 색이 안 갈린다** — 어느 부속이든 같은 초록이다.
+      `vivivic-apps/에이엠티/에이엠티.html` 의 `_wo부속판Svg` 가 긋는 `path.엣지면` 의
+      `stroke="#22c55e"` (10-08). 그 파일에 `.엣지면` CSS 덮어쓰기가 없다 — 색이 나는 자리가 거기
+      하나뿐이다.
+   ⚠ **2D 의 `--엣지`(#34C759)와 다른 값이다. 맞추지 않았다** — 사용자 요청이 「3d도면의」
+      다(§4.9829).
+   ⚠ 10-09·10-11 의 (§4.9841·§4.9830)는 이 요청이 물렸다. 이제 **부속마다 색이 안 갈린다** — 어느
+      부속이든 같은 초록이다.
    ⚠ 비침 0.45 는 한 톨도 안 건드렸다 — 이 집의 반투명 값이다(이동선반 3D · §4.9883). */
 const 필름투명 = 0.45;              // 이 집의 반투명 값 그대로다 — 이동선반 3D 0.45(§4.9883)
 const 엣지필름색 = 0x22C55E;        // 에이엠티 부속카드의 엣지선 색 그대로 — 색값은 여기 한 자리다
@@ -3022,8 +2931,7 @@ function 엣지살붙이기(mesh, p, base){
     const s = new THREE.Mesh(geo, 필름재질(base));
     s.position.set(자리.x, 자리.y, 자리.z);
     s.raycast = () => {};                                     // 짚기는 부속 제 몸만 받는다(`intersectObjects(…, false)`)
-    /* 10-09 사장님 말씀 — 「엣지 표현이 **각도에 따라** 시각적으로 구분되지 안습니다.
-       **엣지필름과 자재사이의 경계선** 표현이 필요합니다」.
+    /* 10-09.
        ⚠ 까닭은 `polygonOffset −1` 이다 — 필름 면이 판 면보다 **앞으로** 나와 있어
           판이 제 몸에 그려 둔 모서리선(`children[0]`)을 **덮어 버린다.** 색까지 같아지니 띠가 통째로 사라졌다.
        그래서 **필름 제 모서리선을 제 깊이에** 그린다. 선 재질(`edgeMat`)·색·굵기는 그대로다 —
@@ -3073,7 +2981,7 @@ function applySel(){
     tr.classList.toggle('on', !!key && tr.dataset.key === key));
   부속정보갱신(key);                                               // 3D 우측칸
 }
-/* 3D 칸 오른쪽의 「고른 부속」 칸 — 팝업이 아니다(10-06 사장님 말씀). 고른 것이 바뀌면 글만 갈린다.
+/* 3D 칸 오른쪽의 「고른 부속」 칸 — 팝업이 아니다 (10-06). 고른 것이 바뀌면 글만 갈린다.
    ⚠ 적는 값은 2D 부속 쪽이 적는 그 줄 그대로다 — `부속행들` 과 `부속정보줄` 을 **같이** 쓴다.
       베끼면 둘이 어긋난다. 열쇠(`이름|L|W|T`)도 부품표가 쓰는 `pidKey` 그대로다.
    ⚠ 아무것도 안 고르면 **접는다** — 적을 것이 없는 칸을 띄우지 않는다(§0). */
@@ -3087,8 +2995,8 @@ function 부속정보갱신(key){
 }
 function select(pid){ selPid = (pid === null || pid === undefined) ? null : Number(pid); applySel(); }
 function cssVar(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
-// 바닥 격자는 안 보이게 해 두었다 — 사장님 말씀(09-16 「3D 도면의 바닥 경계그물이 안 보이게」).
-// 자리는 그대로 두고 보이기만 끈다. 도로 켜려면 `바닥격자` 를 true 로 두면 된다.
+// 바닥 격자는 안 보이게 해 두었다 — 사용자 요청(09-16 「3D 도면의 바닥 경계그물이 안 보이게」). 자리는
+// 그대로 두고 보이기만 끈다. 도로 켜려면 `바닥격자` 를 true 로 두면 된다.
 const 바닥격자 = false;
 function makeGrid(){
   if (grid){ scene.remove(grid); grid.geometry.dispose(); grid.material.dispose(); grid = null; }
@@ -3154,8 +3062,8 @@ function init3D(){
   renderer = new THREE.WebGLRenderer({ canvas:cv, antialias:true, alpha:true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   scene = new THREE.Scene();
-  /* 10-03 사장님 말씀: 「3d도면에서 특정구간 다른부분에 비해 확대화면이 제한되는경우가 있어」.
-     안쪽 한계를 300 → 15 로 내리면서 `near` 도 10 → 5 로 내렸다 — 안 내리면 홈을 코앞에서 볼 때 잘린다.
+  /* 안쪽 한계를 300 → 15 로 내리면서 `near` 도 10 → 5 로 내렸다 — 안 내리면 홈을 코앞에서 볼 때
+     잘린다.
      ⚠ `far/near` 비(6000)를 지키려고 `far` 도 60000 → 30000 으로 같이 줄였다. 비가 커지면 맞붙은 면이 깜빡인다.
      30000 이면 넉넉하다 — 바깥 한계가 가장 큰 설정(2400³)에서도 `extR()*3 = 15,180` 이다. */
   camera = new THREE.PerspectiveCamera(32, 1, 5, 30000);
@@ -3175,14 +3083,13 @@ function init3D(){
   삼디크기맞추기 = resize;                          // 모드를 바꿔 다시 보일 때 밖에서 부른다
   const 크기지킴 = new ResizeObserver(resize); 크기지킴.observe(wrap); 크기지킴.observe(cv); resize();
 
-  // 좌우(tTheta)는 그대로. 상하만 뒤집는다 — 끄는 손을 모델이 따라와야 한다.
-  // 아래로 끌면 모델의 윗면이 이쪽으로 넘어와 위에서 내려다보게 된다.
-  // 도는 빠르기 — 사장님 말씀(09-22) 「너무 휫휫 어라운드 범위가 커서」.
-  // 폰 폭(375px)을 한 번 쓸면 90도 돌게 잡았다: (Math.PI/2) / 375 = 0.00419. (전에는 0.006 = 129도)
+  // 좌우(tTheta)는 그대로. 상하만 뒤집는다 — 끄는 손을 모델이 따라와야 한다. 아래로 끌면 모델의 윗면이
+  // 이쪽으로 넘어와 위에서 내려다보게 된다. 도는 빠르기 — (09-22). 폰 폭(375px)을 한 번 쓸면 90도 돌게
+  // 잡았다: (Math.PI/2) / 375 = 0.00419. (전에는 0.006 = 129도)
   const 궤도속 = 0.00419;
-  // 커서 아래 점을 기준으로 돈다 — 사장님 말씀(09-22) 「커서가 멈춰진 부분 기준으로 뷰가 돌아가야」.
-  // 끌기 시작할 때 **한 번만** 겨눠 그 점을 잡고, 도는 동안 그 점이 **화면에서 안 움직이게**
-  // 기준(tTgt)을 거꾸로 셈한다. 잡을 것이 없으면 축이 없고 예전대로 지금 기준으로 돈다.
+  // 커서 아래 점을 기준으로 돈다 — (09-22). 끌기 시작할 때 **한 번만** 겨눠 그 점을 잡고, 도는 동안 그
+  // 점이 **화면에서 안 움직이게** 기준(tTgt)을 거꾸로 셈한다. 잡을 것이 없으면 축이 없고 예전대로 지금
+  // 기준으로 돈다.
   let 축 = null;                                   // { 점:세상 자리, 속:카메라 자리에서 본 같은 점 }
   const orbit = (dx,dy) => {
     cam.tTheta -= dx*궤도속;
@@ -3262,7 +3169,7 @@ function init3D(){
     return h ? h.object : null;
   };
 
-  /* ── 고른 밴드를 마우스로 끌어 올리고 내리기 (사장님 말씀 09-17) ──────────────
+  /* ── 고른 밴드를 마우스로 끌어 올리고 내리기 (사용자 요청 09-17) ──────────────
      뒷판이 **덮기**일 때만이다. 뒷판 라인(y)은 그대로 두고 위아래(z)로만 간다.
      하판 윗면 아래로도, 상판 밑면 위로도 못 간다. 하판·고정선반·상판 끝점에서 걸린다.
      고른 그 조각을 짚었을 때만 끌기가 된다 — 그래야 빈 데를 끄는 예전 「이동」 이 안 죽는다. */
@@ -3329,11 +3236,11 @@ function init3D(){
   // 가운데 버튼은 mousedown 에서 막아야 브라우저 자동 스크롤이 안 뜬다. pointerdown 으로는 안 막힌다.
   cv.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); });
   cv.addEventListener('auxclick', e => { if (e.button === 1) e.preventDefault(); });
-  /* 두 손가락으로 벌리면 확대 · 좁히면 축소 (09-30 사장님 말씀: 「줌 작동을 두손가락 벌리면 확대 좁히면 축소로 해줘요」).
-     **더하는 것이지 바꾸는 것이 아니다** — 도구줄의 「줌」 단추 · 휠 · 마우스 길은 한 줄도 안 건드렸다.
-     손가락이 **둘일 때만** 돈다. 하나는 예전 그대로라 길게 누르기(짚어서 지시)를 안 뺏는다.
-     중심은 **두 손가락 가운데**다(`zoomBy` 가 짚은 자리를 제자리에 두고 키운다).
-     `.view3d canvas` 에 `touch-action:none` 이 이미 있어 아이폰이 웹페이지를 통째로 확대하지 않는다. */
+  /* 두 손가락으로 벌리면 확대 · 좁히면 축소 (09-30). **더하는 것이지 바꾸는 것이 아니다** — 도구줄의
+     「줌」 단추 · 휠 · 마우스 길은 한 줄도 안 건드렸다. 손가락이 **둘일 때만** 돈다. 하나는 예전
+     그대로라 길게 누르기(짚어서 지시)를 안 뺏는다. 중심은 **두 손가락 가운데**다(`zoomBy` 가 짚은
+     자리를 제자리에 두고 키운다). `.view3d canvas` 에 `touch-action:none` 이 이미 있어 아이폰이
+     웹페이지를 통째로 확대하지 않는다. */
   const 손3d = new Map();
   let 핀치 = null, 핀치틀 = 0;
   const 핀치잼 = () => { const [a,b] = [...손3d.values()];
@@ -3472,7 +3379,7 @@ function init3D(){
     나옴표맞추기();          // 10-06 — 딱지는 카메라를 따라간다
   })(performance.now());
 }
-/* ───────── 3D 에도 홈을 판다 (10-02 사장님 말씀 — 「3d에는 안보여」) ─────────
+/* ───────── 3D 에도 홈을 판다 (10-02) ─────────
    홈 가공이 2D·부품표·DXF 에는 다 들어갔는데 **3D 만 민짜 상자**였다(`BoxGeometry`).
    **모델이 아는 것을 2D 만 쓰고 3D 가 안 쓰면 반쪽이다** — 가공을 더할 때는 두 쪽을 같이 본다(§0).
 
@@ -3538,10 +3445,9 @@ function 조각꼴(p, m){
   const g0 = (p.y + p.d/2) - m.홈.뒤, g1 = (p.y + p.d/2) - m.홈.앞;   // 깊이축(local Z) 에서의 홈 자리
   const aB = -p.d/2, aT = p.d/2;
   const 두께 = (p.name === '측판') ? p.w : p.h;
-  /* 10-09 사장님 말씀 — 「**엣지작업이 없다면 홈이 보여야 하지만 엣지작업이 이 자리를 지나간다면
-     이홈은 엣지필름으로 가려 졌음을 표현해 주어야 합니다**」(실제 가공에서 필름이 홈을 덮는다).
-     그래서 홈은 **엣지가 있는 면에서 필름 두께만큼 물러난다** — 물러난 자리는 필름(엣지 살)이 메운다.
-     엣지가 없는 면은 **예전 그대로 홈이 보인다.** 치수·재단·DXF 는 한 톨도 안 바뀐다(보기만이다). */
+  /* 10-09 요청(실제 가공에서 필름이 홈을 덮는다). 그래서 홈은 **엣지가 있는 면에서 필름 두께만큼
+     물러난다** — 물러난 자리는 필름(엣지 살)이 메운다. 엣지가 없는 면은 **예전 그대로 홈이 보인다.**
+     치수·재단·DXF 는 한 톨도 안 바뀐다(보기만이다). */
   const 본 = 본이름(p.name), 변 = 엣지변(본), 필 = 엣지(본).필름;
   const 필름 = 필 === 0.45 ? 0.5 : 필;              // 0.45 는 셈할 때 0.5 (§4.9846)
   const 물 = v => (변.includes(v) ? 필름 : 0);
@@ -3575,7 +3481,7 @@ function 조각꼴(p, m){
   geo.userData.선 = 선;              // 이은 자리를 걸러낸 선 — `rebuild3D` 가 이것을 쓴다
   return geo;
 }
-/* ───────── 스케치 — 3D 도면의 「캡쳐본」 이다 (10-14 · 10-15 사장님 말씀) ─────────
+/* ───────── 스케치 — 3D 도면의 「캡쳐본」 이다 (10-14 · 10-15 요청) ─────────
    10-14 「스케치 버전을 추가하여 … 제품의 형태를 파악할 수 있는 … 가벼운 도면」
    10-15 「**움직이는 도면이 아닌** 등각/정면/측면/뒤 시점에서 보는 **고정된 그림**
           — 단 부속으로 정의된 각객체를 클릭하면 이 스케치 도면에서도 해당 부속이 선택 되어야해」
@@ -3583,9 +3489,9 @@ function 조각꼴(p, m){
           보여주지말고 등각을 기본으로** 보여주면서 그림 상부에 **등각좌/등각우/ 정면/뒷면** 선택으로
           **각 그림만** 보여지게 해주세요」
 
-   ⚠ **보이는 것은 3D 와 똑같다** — 숨기는 것이 없다. 「같은 도면의 캡쳐본」 이라 하셨다.
-      10-14 의 선만 그린 와이어프레임은 이 말씀으로 물렸다(되살리려면 `f1a68ea` 의 `선덩이`·`스케치변`·
-      `스케치세우기` 셋과 그 부르는 자리 넷이다).
+   ⚠ **보이는 것은 3D 와 똑같다** — 숨기는 것이 없다. 「같은 도면의 캡쳐본」 이라 했다. 10-14 의 선만
+      그린 와이어프레임은 이 요청으로 물렸다(되살리려면 `f1a68ea` 의 `선덩이`·`스케치변`· `스케치세우기`
+      셋과 그 부르는 자리 넷이다).
    ⚠ **다른 것은 카메라뿐이다.** 돌리기·줌·이동이 없는 **붙박이 카메라**로 한 번 그린다.
       그래서 치수·분해·동작으로 모델이 바뀌면 그림이 **저절로** 따라오고, 부속 고르기도
       3D 가 하던 그대로다(붉게 칠해지는 것까지).
@@ -3619,13 +3525,12 @@ function 스케치보기바꾸기(i){
   스케치보기 = i; 스케치맞추기(); 그리자();
 }
 /* ───────── (시험 길 · **꺼져 있다**) 종이풍 — 10-15 바이글 지시 ─────────
-   사장님이 가구 카탈로그 선화 한 장을 보여 주시며 「**이런 느낌에 대해서 좀 더 알아볼 수 있을까요**」 하셨다.
-   **아직 고치라는 말씀이 아니다.** 그래서 보여 드릴 그림만 뽑는 길을 **따로 두고 꺼 둔다** —
-   주소에 `?종이=1`(선 전부) · `?종이=2`(엣지살 뺀 것)을 붙여야 켜진다.
-   **10-15 둘째 말씀으로 ① 이 물렸다** — 「소실점 유지」 라 **기본이 원근(`스케치겨눔` 의 그 화각)** 이고,
-   평행투상은 `?투상=평행` 으로만 본다(견주시게 남겨 둔 길이다).
-   **안 붙이면 아래 셈이 한 줄도 안 돈다** — 지금 화면(`1968c9d`)은 한 톨도 안 바뀐다.
-   참고 그림의 규칙 다섯 가운데 넷을 여기서 흉내 낸다 —
+   사용자가 가구 카탈로그 선화 한 장을 보여 주었다. **아직 고치라는 요청이 아니다.** 그래서 보여
+   드릴 그림만 뽑는 길을 **따로 두고 꺼 둔다** — 주소에 `?종이=1`(선 전부) · `?종이=2`(엣지살 뺀 것)을
+   붙여야 켜진다. **10-15 둘째 요청으로 ① 이 물렸다** — 「소실점 유지」 라 **기본이 원근(`스케치겨눔`
+   의 그 화각)** 이고, 평행투상은 `?투상=평행` 으로만 본다(비교용으로 남겨 둔 길이다). **안 붙이면 아래
+   셈이 한 줄도 안 돈다** — 지금 화면(`1968c9d`)은 한 톨도 안 바뀐다. 참고 그림의 규칙 다섯 가운데 넷을
+   여기서 흉내 낸다 —
      ①~~평행투상~~ → **원근 유지**(`PerspectiveCamera(32,…)` 그대로 · 새 화각을 짓지 않는다)
      ② **칠 없음** `MeshBasicMaterial` 종이색(빛을 안 탄다)
      ③ **숨은선 지움** — 면이 불투명하니 **깊이 검사가 공짜로 해 준다**(새 기하도 새 라이브러리도 없다)
@@ -3635,8 +3540,8 @@ function 스케치보기바꾸기(i){
    ⚠ 고른 부속은 **모서리선이 붉어진다**(`applySel` 이 이미 그렇게 해 둔다). 면은 종이색이라 안 붉다. */
 const 종이 = (() => { const v = new URLSearchParams(location.search).get('종이');
                       return v === '1' ? 1 : v === '2' ? 2 : 0; })();
-/* 10-15 둘째 말씀 — 「**소실점 유지하면서 지금의 느낌대로**」. 그래서 **기본이 원근**이고
-   평행투상은 견주시게 `?투상=평행` 으로만 남겨 두었다. 지우지 마라(바이글 지시). */
+/* 10-15 둘째 요청 — 「**소실점 유지하면서 지금의 느낌대로**」. 그래서 **기본이 원근**이고 평행투상은
+   비교용으로 `?투상=평행` 으로만 남겨 두었다. 지우지 않는다(바이글 지시). */
 const 종이평행 = new URLSearchParams(location.search).get('투상') === '평행';
 const 종이색 = 0xF3ECDE;                      // 따뜻한 미색 — 참고 그림의 바탕
 let 종이캠 = null, 종이면 = null;
@@ -3700,7 +3605,7 @@ function rebuild3D(m){
                       p.경첩 === 'L' ? -1 : 1, p.w] : undefined };
     group.add(mesh);
   });
-  /* 10-06 사장님 말씀 — 「동작시 **서랍측면에** 측판 끝으로 부터 몇mm 나오는지 표기해줘 **제일 하단서랍 1칸에**」.
+  /* 10-06.
      ⚠ 거리를 새로 셈하지 않는다 — **「측판 앞끝」 과 「맨 아래 서랍재D 앞면」 두 자리를 모델에서 그대로 받아**
         그 차와 `나옴`(= 레일 × 칸열림)으로 낸다. 베끼면 우라홈·도어 방식을 고칠 때 두 자리가 어긋난다(§4.9851 의 그 길).
      ⚠ 「제일 하단」 은 `서랍번호 === 0` 이다(`서랍칸` 이 아래에서 위로 돌므로 · §4.9850).
@@ -3719,15 +3624,12 @@ function rebuild3D(m){
   // 다시 맞추고 싶으시면 도구줄의 「전체」 나 Shift+Z 를 쓰시면 된다.
   if (첫판){ zoomExtents(); 첫판 = false; }
 }
-/* 10-06 사장님 말씀 — 「**분해조절에 분해/동작 두가지**를 두어 동작선택후 볼륨 조절시 제품이 동작하는 화면이
-   나오도록 … 서랍장에서의 동작은 서랍(마이다+서랍)이 **제일 아래칸 부터 하나씩** 나중에는 모든 서랍이
-   열려있는 모습으로 … **레일길이와 연동되어 서랍의 시작점 부터 설정된 레일길이 만큼만** 동작하는것이 핵심」(§4.9850).
-   ⚠ **열린 길이 = 그 모델의 레일길이.** 그 이상 못 나온다 — 이 한 가지가 말씀의 핵심이다.
+/* 10-06 요청(§4.9850).
+   ⚠ **열린 길이 = 그 모델의 레일길이.** 그 이상 못 나온다 — 이 한 가지가 요청의 핵심이다.
    ⚠ **앞은 three 의 +Z 다** — `base[2] = D/2 − (p.y + p.d/2)` 라 모델 y 가 작을수록(앞일수록) z 가 크다.
       분해에서 덩어리가 가는 **왼쪽(−X)이 아니다**(재서 확인했다). */
 const 칸열림 = (v, n, i) => Math.max(0, Math.min(1, v*n - i));   // 아래(i=0)부터 차례로 · v=1 이면 다 1
-/* 10-06 사장님 말씀 — 「**동작시 서랍측면에 측판 끝으로 부터 몇mm 나오는지 표기**해줘 제일 하단서랍 1칸에」.
-   그린 **뒤에** 부른다 — 카메라가 움직이면 딱지도 따라가야 한다(그림 고리 안 · §4.11 의 그 ⚠).
+/* 그린 **뒤에** 부른다 — 카메라가 움직이면 딱지도 따라가야 한다(그림 고리 안 · §4.11 의 그 ⚠).
    ⚠ 3D 조각으로 글자를 만들지 않았다 — 돌려도 안 눕고 글꼴이 또렷해야 읽힌다. **떠 있는 딱지**다.
    ⚠ 자리는 `.view3d` 기준이다 — 폰에서는 캔버스가 띠 밑으로 내려가 둘이 다르다(§4.9861). */
 function 나옴표맞추기(){
@@ -3748,8 +3650,7 @@ function 나옴표맞추기(){
   el.style.top  = ((a.top  - b.top ) + (1 - v.y) / 2 * a.height) + 'px';
   el.hidden = false;
 }
-/* 10-06 사장님 말씀 — 「수납장 품목의 동작의 경우 양쪽 도어가 열리는 모습을 … **기본 110** 열리는 모습」.
-   사장님이 숫자를 글자로 주셨다. 칸을 따로 만들지 않았다 — 고르개로 내려면 한 줄이다(§4.9850-도어). */
+/* 사용자가 숫자를 글자로 주었다. 칸을 따로 만들지 않았다 — 고르개로 내려면 한 줄이다(§4.9850-도어). */
 const 도어열림각 = 110;
 function applyExplode(){
   if (state.분해모드 === '동작'){
@@ -3783,7 +3684,7 @@ let drawing = null, 화면도면 = null, 모델 = null;
 function update(){
   const m = buildModel(state);
   모델 = m;
-  /* 엣지 기본세팅은 **선 모델에서 저절로 난다**(10-07·10-08 사장님 말씀) — 설정이 바뀌면 여기서 다시 난다.
+  /* 엣지 기본세팅은 **선 모델에서 저절로 난다** (10-07·10-08) — 설정이 바뀌면 여기서 다시 난다.
      ⚠ 이 한 줄을 지우지 마라. 표가 비면 모든 부속이 엣지 0 으로 떨어진다. */
   엣지기본표 = 엣지기본면(m);
   rebuild3D(m);
@@ -3810,23 +3711,21 @@ function update(){
   applySel();
   숨김바();
   표값갱신();
-  비활성갱신();                                                    // 지운 줄을 「비활성 부속」 으로 (사장님 말씀 09-22)
-  이름칸갱신();                                                    // 품목마다 이름표·사이즈 칸 (사장님 말씀 10-02)
+  비활성갱신();                                                    // 지운 줄을 「비활성 부속」 으로 (사용자 요청 09-22)
+  이름칸갱신();                                                    // 품목마다 이름표·사이즈 칸 (사용자 요청 10-02)
   제품줄갱신();                                                    // 이름칸갱신 뒤 — 제품 부속 이름을 덮어쓰지 않게
-  지우기단추갱신();                                                // 두께 줄의 × 상태 (사장님 말씀 09-17)
+  지우기단추갱신();                                                // 두께 줄의 × 상태 (사용자 요청 09-17)
   보링고르개맞추기();                                              // 11-02 — 품목·되돌리기를 따라온다 (§4.98270)
-  결단추갱신();                                                    // 두께 줄의 결 방향 단추 (사장님 말씀 09-22)
+  결단추갱신();                                                    // 두께 줄의 결 방향 단추 (사용자 요청 09-22)
   이름목록갱신();                                                  // 칸 안 드롭다운 — 도면에 있는 것은 뺀다
   밴드살피기();
   담기();                                                          // 바뀐 한 벌을 곳간에 · 한 걸음을 역사에 (10-02)
 }
 
 /* ───────── 밴드가 측판보다 튀어나오는 것을 경고한다 ─────────
-   사장님 말씀 — 「밴드 두께를 15mm 이상 선택시 측판을 넘어 튀어 나오는 것을 경고.
-   3D 가 그 자리로 확대되고 등각 시선으로 보이며 밴드가 붉게 여러 번 깜박인다.
-   무시할 수 없으므로 두께를 15mm 로 자동조정한 뒤 바뀌었음을 알린다.」
+   요청
 
-   두 가지는 관리자가 정해 사장님께 말씀드린 것이다 —
+   두 가지는 확인을 요청한 상태다 —
    ① **15 는 그냥 두고 15 를 넘을 때만** 경고한다. 15 에서 경고하고 다시 15 로 맞추면 끝없이 돈다.
    ② **정말 튀어나올 때만** 경고한다. 덮기는 밴드가 가구 안쪽에 있어 아무리 두꺼워도 안 나온다 —
       거기서 「튀어나왔다」 고 하면 거짓이 된다. 그래서 `m.밴드넘침 > 0` 일 때만 (= 끼우기) 뜬다. */
@@ -3836,11 +3735,11 @@ function 밴드살피기(){
   if (경고중) return;
   const m = 모델;
   if (!m) return;
-  /* 15mm 자동조정은 **밴드만** 받는다 (09-30 사장님 말씀).
-     09-17 에 사장님이 시키신 것은 밴드였고, 보호대에 같은 규칙을 건 것은 우리 쪽 판단이었다(§4.87).
-     보호대는 이제 자리를 앞으로 물려 넘침이 0 이므로 어떤 두께에서도 안 뜬다.
-     **`자리있는부속` 자체에서 보호대를 빼지는 않았다** — 그 목록은 부품표에서 「만든 부속」 줄을 거르는 데도 쓰여서
-     (`bomRows`·`부속행들`) 빼면 보호대가 **부품표에 두 줄로 나온다.** 그래서 이 고리만 밴드로 좁혔다. */
+  /* 15mm 자동조정은 **밴드만** 받는다 (09-30). 09-17 에 사용자가 요청한 것은 밴드였고, 보호대에 같은
+     규칙을 건 것은 우리 쪽 판단이었다(§4.87). 보호대는 이제 자리를 앞으로 물려 넘침이 0 이므로 어떤
+     두께에서도 안 뜬다. **`자리있는부속` 자체에서 보호대를 빼지는 않았다** — 그 목록은 부품표에서
+     「만든 부속」 줄을 거르는 데도 쓰여서 (`bomRows`·`부속행들`) 빼면 보호대가 **부품표에 두 줄로
+     나온다.** 그래서 이 고리만 밴드로 좁혔다. */
   for (const 이름 of ['밴드']){
     const c = 만든부속.find(x => x.이름 === 이름);
     if (!c || !(c.T > 밴드한계)) continue;             // 15 이하는 여기서 끝 — 아래는 아예 안 돈다
@@ -3921,8 +3820,7 @@ function 도면그리기(){
   // 내보내는 것(drawing)은 손대지 않는다 — DXF·저장 SVG 는 그대로다.
   화면도면 = drawing;   // 치수선 간격은 그대로 — 벌리면 치수 숫자가 투상 제목을 덮는다
   const 쪽0 = 부속쪽들(모델 || buildModel(state));
-  /* 10-10 사장님 말씀 — 「이 스펙서가 2D도면의 1페이지가 되게 해줘」.
-     **제품 스펙서가 1쪽이고 전체 도면이 2쪽으로 내려간다.** 쪽 수는 그대로다 — 차례만 바뀐다.
+  /* **제품 스펙서가 1쪽이고 전체 도면이 2쪽으로 내려간다.** 쪽 수는 그대로다 — 차례만 바뀐다.
      ⚠ `p1` 클래스는 「첫 쪽」 이 아니라 **차례(`.toc`)를 안은 전체 도면 쪽**을 가리키는 자다
         (`.svgwrap .page.p1{display:flex}` · 인쇄도 같다). 그래서 **그 쪽을 그대로 따라간다.**
      ⚠ 부속이 하나도 없으면 스펙서 쪽이 없다 — 그때는 전과 같이 **전체 도면이 1쪽**이다.
@@ -3935,8 +3833,8 @@ function 도면그리기(){
   const 차례 = `<div class="toc"><b>이 도면에 든 것 · 모두 ${총}쪽</b>`
     + 장들.map((z, i) => `<div><span>${i+1}쪽</span>${esc(z.이름)}</div>`).join('')
     + `</div>`;
-  // 쪽마다 「크게」 — 눌러서 한 쪽을 화면 가득 펼쳐 본다 (사장님 말씀 09-17).
-  // 도면 위를 그냥 톡 치는 것은 예전처럼 부속 고르기다. 그걸 뺏으면 안 되어 단추를 따로 두었다.
+  // 쪽마다 「크게」 — 눌러서 한 쪽을 화면 가득 펼쳐 본다 (사용자 요청 09-17). 도면 위를 그냥 톡 치는
+  // 것은 예전처럼 부속 고르기다. 그걸 뺏으면 안 되어 단추를 따로 두었다.
   const 크게 = (i, 이름) => `<button type="button" class="big" data-pg="${i}" data-nm="${esc(이름)}">크게</button>`;
   const w = $('#svgwrap');
   if (!w.querySelector('.pagebox'))                       // 틀은 한 번만 짠다 — 그래야 칸 크기를 잴 수 있다
@@ -3958,9 +3856,9 @@ function 도면그리기(){
   });
   $('#thumbs').querySelectorAll('button[data-th]').forEach(b =>
     b.addEventListener('click', () => 쪽고르기(+b.dataset.th)));
-  /* 11-02 — 보링 체결방식을 고르면 2D 부속 짚을 자리(.pick)에 자리 이름을 붙인다.
-     바이글 손잡이가 그 이름(「보링 · 미니픽스 · 측판」)을 짚은 것으로 가져간다 — 사장님이 그 부속의
-     보링 정의를 말씀하시면 그 자리로 지시가 들어간다. **화면 DOM 에만 붙인다** — 저장 SVG·DXF 는 그대로다. */
+  /* 11-02 — 보링 체결방식을 고르면 2D 부속 짚을 자리(.pick)에 자리 이름을 붙인다. 바이글 손잡이가 그
+     이름(「보링 · 미니픽스 · 측판」)을 짚은 것으로 가져간다 — 사용자가 그 부속의 보링 정의를 말하면 그
+     자리로 지시가 들어간다. **화면 DOM 에만 붙인다** — 저장 SVG·DXF 는 그대로다. */
   if (보링값.includes(state.보링) && 모델)
     $('#pageBox').querySelectorAll('.pick[data-pid]').forEach(r => {
       const p = 모델.parts[+r.dataset.pid]; if (p) r.dataset.area = `보링 · ${state.보링} · ${p.name}`;
@@ -4003,14 +3901,14 @@ document.addEventListener('input', e => {
     if (!Number.isFinite(v)) return;
     // 10-06 — 레일 고르개는 `select` 다. `min`·`max` 가 없어 아래 자를 그대로 대면 NaN 이 담긴다.
     if (el.tagName === 'SELECT'){ 담을값.set(el.dataset.rule, v); return; }
-    // 10-01 사장님 말씀 — 여기서 바로 안 먹인다. 「저장」 을 눌러야 먹는다.
+    // 10-01 — 여기서 바로 안 먹인다. 「저장」 을 눌러야 먹는다.
     담을값.set(el.dataset.rule, Math.min(Number(el.max), Math.max(Number(el.min), v)));
     return;
   }
   if (el.dataset.key === undefined) return;
   let v = Number(el.value);
   if (el.type === 'number'){ if (!Number.isFinite(v)) return; v = Math.min(Number(el.max), Math.max(Number(el.min), v));
-    // 상세옵션 안의 숫자 칸도 「저장」 을 눌러야 먹는다 (10-01 사장님 말씀). 끌개(range)는 예전처럼 바로 먹는다.
+    // 상세옵션 안의 숫자 칸도 「저장」 을 눌러야 먹는다 (10-01). 끌개(range)는 예전처럼 바로 먹는다.
     if (el.closest('.opt[data-opt]')){ 담을상태.set(el.dataset.key, v); return; } }
   else if (el.tagName === 'SELECT' && !(v > 0)) return;   // 목록에 없는 값이 들어오면 두께가 0 이 된다 — 그냥 무른다
   state[el.dataset.key] = v;
@@ -4028,9 +3926,8 @@ document.addEventListener('change', e => {
 document.addEventListener('change', e => {
   const el = e.target;
   if (!el) return;
-  /* 10-02 사장님 말씀 — 「품목에 서랍장을 추가해 … 품목의 선택으로 해당 품목에 맞는 새로운 관계의 제품이
-     나타나게 … 서랍장의 기본세팅은 일단 현재 수납장과 동일하게」. 그래서 **지금은 이름만 갈린다.**
-     `buildModel` 은 한 글자도 안 건드렸다 — 두 품목이 같은 셈을 쓴다. 서랍장만의 관계가 정해지면 여기서 갈린다. */
+  /* **지금은 이름만 갈린다.** `buildModel` 은 한 글자도 안 건드렸다 — 두 품목이 같은 셈을 쓴다.
+     서랍장만의 관계가 정해지면 여기서 갈린다. */
   if (el.name === '품목'){ 품목바꾸기(el.value); return; }   // 10-03 고르개라 `checked` 가 없다
   if (el.name === 'backMode' && el.checked){ state.backMode = el.value; 부속그리기(); 결단추갱신(); update(); return; }
   if (el.name === 'topStyle' && el.checked){ state.topStyle = el.value; update(); return; }
@@ -4092,8 +3989,8 @@ document.querySelectorAll('.views button').forEach(b => b.addEventListener('clic
     if (값 !== 목표) requestAnimationFrame(프레임); else { 돈다 = false; 마지막 = 0; }
   }
   function 목표로(v){ 목표 = v; if (!돈다 && 값 !== 목표){ 돈다 = true; 마지막 = 0; requestAnimationFrame(프레임); } }
-  /* 10-03 — 폰에서는 이 칸들이 **도면 아래 띠**에 있어 가리는 것이 없다(사장님 말씀).
-     거기서 조용히 사라지면 단추를 잃는다. 그래서 폰에서는 늘 보인다. */
+  /* 10-03 — 폰에서는 이 칸들이 **도면 아래 띠**에 있어 가리는 것이 없다(사용자 요청). 거기서 조용히
+     사라지면 단추를 잃는다. 그래서 폰에서는 늘 보인다. */
   const 폰띠 = () => matchMedia('(max-width:1100px)').matches;
   function 재우기(){ if (폰띠()){ 목표로(1); 시계 = setTimeout(재우기, 머무름); return; }
     if (쓰는중()){ 시계 = setTimeout(재우기, 머무름); return; } 목표로(0); }
@@ -4152,7 +4049,7 @@ $('#pmenu').querySelectorAll('button[data-act]').forEach(b => b.addEventListener
   담기(); update();
 }));
 
-/* ───────── 도면에서 고른 부속의 옵션을 그 자리에서 (10-04 사장님 말씀) ─────────
+/* ───────── 도면에서 고른 부속의 옵션을 그 자리에서 (10-04) ─────────
    「도면에서 부속선택시 옵션보기 드롭다운목록을 추가 하여 선택시 해당부속의 옵션조정 화면이 팝업되도록」
    폰에서는 입력칸 묶음이 도면 **아래**라(§4.98617) 유격 하나 고치려면 한참 내려가야 했다.
    그래서 짚은 그 자리에서 띄운다.
@@ -4278,7 +4175,7 @@ addEventListener('scroll', () => { if (메뉴짚음) 메뉴닫기(); if (숨김�
 addEventListener('resize', () => { if (메뉴짚음) 메뉴닫기(); if (숨김열림) 숨김목록닫기(); });
 
 /* ───────── 폰에서 3D 에 집중하기 ─────────
-   사장님 말씀 — 「모바일에서 3D 를 만지고 손을 떼면 조용히 설정부가 사라져 도면에 집중하게」.
+   요청.
    ① 접는 때는 **손을 뗀 뒤**다. 만지는 중에 접으면 손가락 밑에서 화면이 튄다.
    ② 한 번 접히면 그대로 둔다. 만질 때마다 폈다 접었다 하면 어지럽다.
    ③ **다시 펴는 길은 언제나 있다** — 접힌 자리에 「설정 펴기」 단추가 선다(높이 44px).
@@ -4414,7 +4311,7 @@ function 표열기(){
   표배 = 1; 표크기();
 }
 $('#btnBom').addEventListener('click', 표열기);
-$('#btnBomOpen').addEventListener('click', 표열기);   // 머리의 「부품표」 (10-01 사장님 말씀)
+$('#btnBomOpen').addEventListener('click', 표열기);   // 머리의 「부품표」 (10-01)
 $('#bomWrap').addEventListener('click', 표열기);
 $('#bClose').addEventListener('click', () => $('#bomDlg').close());
 $('#bzIn').addEventListener('click', () => { 표배 = Math.min(6, 표배*1.25); 표크기(); });
@@ -4491,14 +4388,13 @@ if (new URLSearchParams(location.search).get('viggle') === '1'){
   //    화면에 드러나지 않는 placeholder 로 사람이 읽는 이름을 붙인다.
   $('#c3d').placeholder = '3D 화면';
 
-  /* ④ 3D 화면에서 손잡이가 아예 시작조차 못 하는 기기 대비.
-     손잡이는 touchstart 를 window 캡처로 듣는다. 이 파일 어디에도 그 앞을 막는 것은
-     없다(캡처는 창→캔버스 방향이라 캔버스에 건 것으로는 막지 못한다). 그런데도 사장님
-     아이폰에서 안 된다 — 이 캔버스에 touchstart 자체가 안 오는 것으로 짐작하나 여기서는
-     사파리를 띄우지 못해 가리지 못했다.
-     그래서 touchstart 가 한 번이라도 오면 아무것도 하지 않고(두 번 몰면 손잡이 시계가
-     겹친다), 안 올 때만 손잡이가 함께 듣는 mousedown/mousemove/mouseup 으로 몰아 준다.
-     10px 자와 0.5초는 손잡이 것을 그대로 쓴다 — 여기서 흉내 내지 않는다. */
+  /* ④ 3D 화면에서 손잡이가 아예 시작조차 못 하는 기기 대비. 손잡이는 touchstart 를 window 캡처로 듣는다.
+     이 파일 어디에도 그 앞을 막는 것은 없다(캡처는 창→캔버스 방향이라 캔버스에 건 것으로는 막지
+     못한다). 그런데도 사용자 아이폰에서 안 된다 — 이 캔버스에 touchstart 자체가 안 오는 것으로
+     짐작하나 여기서는 사파리를 띄우지 못해 가리지 못했다. 그래서 touchstart 가 한 번이라도 오면
+     아무것도 하지 않고(두 번 몰면 손잡이 시계가 겹친다), 안 올 때만 손잡이가 함께 듣는
+     mousedown/mousemove/mouseup 으로 몰아 준다. 10px 자와 0.5초는 손잡이 것을 그대로 쓴다 — 여기서
+     흉내 내지 않는다. */
   const cv3d = $('#c3d');
   let 터치옴 = false, 대신몲 = false;
   const 손잡이에게 = (t,e) => cv3d.dispatchEvent(new MouseEvent(t, { clientX:e.clientX, clientY:e.clientY, bubbles:true }));
@@ -4524,13 +4420,11 @@ if (new URLSearchParams(location.search).get('viggle') === '1'){
   }, true);
 }
 
-/* ⑤ 판이 열려 있을 때도 짚어서 지시가 되게 한다 (사장님 말씀 09-17
-   「관계제어판 상태에서 짚어서메세지 보낸창에 입력을 못합니다」).
-   모달 `<dialog>` 는 브라우저가 **판 바깥을 통째로 inert** 로 만든다. 손잡이는 지시창 `.vg-sheet` 를
-   `document.body` 에 붙이므로 — 즉 판 바깥이라 — 글이 안 들어간다.
-   손잡이는 다른 저장소 것이라 못 고친다. 그래서 **그 노드를 열린 판 안으로 옮겨** 준다.
-   같은 노드를 옮기는 것이라 손잡이가 나중에 지우는 것도 그대로 된다.
-   **판 하나만의 일이 아니다** — 관계제어판·부품표·DXF·경고·도면크게보기가 다 같아서 한자리에서 다 막는다.
+/* ⑤ 판이 열려 있을 때도 짚어서 지시가 되게 한다 (09-17). 모달 `<dialog>` 는 브라우저가 **판 바깥을
+   통째로 inert** 로 만든다. 손잡이는 지시창 `.vg-sheet` 를 `document.body` 에 붙이므로 — 즉 판
+   바깥이라 — 글이 안 들어간다. 손잡이는 다른 저장소 것이라 못 고친다. 그래서 **그 노드를 열린 판
+   안으로 옮겨** 준다. 같은 노드를 옮기는 것이라 손잡이가 나중에 지우는 것도 그대로 된다. **판 하나만의
+   일이 아니다** — 관계제어판·부품표·DXF·경고·도면크게보기가 다 같아서 한자리에서 다 막는다.
    `?viggle=1` 밖에서도 돌게 위 묶음 밖에 둔다. */
 (function(){
   const 열린판 = () => {
@@ -4552,10 +4446,10 @@ if (new URLSearchParams(location.search).get('viggle') === '1'){
 })();
 
 /* ───────── 도면 한 쪽을 화면 가득 보기 ─────────
-   사장님 말씀(09-17 「여기 클릭하면 확대해서 페이지 볼 수 있는 기능」). 폰에서 도면 글자가 작아 안 보이신다.
-   도면 위를 그냥 톡 치는 것은 **예전 그대로 부속 고르기**다 — 그걸 뺏으면 안 되어 쪽마다 「크게」 단추를 두었다.
-   손가락 하나로 밀고, 두 개로 벌려 키운다(여기는 핀치가 있다). 닫으면 원래 화면 그대로 돌아온다 —
-   도면 칸은 손대지 않고 그 쪽을 베껴 와 창 안에서만 굴린다. */
+   폰에서 도면 글자가 작아 안 보인다. 도면 위를 그냥 톡 치는 것은 **예전 그대로 부속 고르기**다 —
+   그걸 뺏으면 안 되어 쪽마다 「크게」 단추를 두었다. 손가락 하나로 밀고, 두 개로 벌려 키운다(여기는
+   핀치가 있다). 닫으면 원래 화면 그대로 돌아온다 — 도면 칸은 손대지 않고 그 쪽을 베껴 와 창 안에서만
+   굴린다. */
 (function(){
   const dlg = $('#zoomDlg'), wrap = $('#zoomWrap'), box = $('#zoomBox');
   if (!dlg) return;
@@ -4645,12 +4539,12 @@ if (new URLSearchParams(location.search).get('viggle') === '1'){
    제어판은 보드선택 아래 작은 고리 하나로만 들어간다 — 평소 화면에는 규칙 숫자를 늘어놓지 않는다. */
 const 붙박이 = ['상판','측판','선반','고정선반','가로대','이동선반','도어','마이다','하판','전면밴드','뒷판','문짝'];
 const 두께값 = [12,15,18,23,24,25,28,55];
-/* 10-06 사장님 말씀 — 레일설정. 「레일의 길이는 **250/300/350/400/450/500/550** 이 있으며
-   **측판의 실제 사용깊이 보다 긴 레일은 선택할 수 없습니다**」.
+/* 10-06 — 레일설정. 「레일의 길이는 **250/300/350/400/450/500/550** 이 있으며 **측판의 실제 사용깊이
+   보다 긴 레일은 선택할 수 없습니다**」.
    ⚠ **「실제 사용깊이」 를 새로 셈하지 마라 — 서랍이 쓰는 그 `선반깊이` 가 그것이다**(§4.9855 의 그 자 · 관리자가 못 박았다).
       베끼면 우라홈·도어 방식을 고칠 때 두 자리가 어긋난다.
    ⚠ **담긴 숫자는 안 지운다**(§4.9899 의 그 길) — 깊이를 줄이시면 **들어가는 가장 긴 것**을 보이고,
-      깊이를 되돌리면 고르셨던 값이 그대로 살아난다. 조용히 틀린 값이 남지 않게 **보이는 값이 곧 쓰는 값**이다. */
+      깊이를 되돌리면 골랐던 값이 그대로 살아난다. 조용히 틀린 값이 남지 않게 **보이는 값이 곧 쓰는 값**이다. */
 const 레일값 = [250, 300, 350, 400, 450, 500, 550];
 const 레일깊이 = () => (모델 && Number.isFinite(모델.선반깊이)) ? 모델.선반깊이 : 0;
 const 고를레일 = () => 레일값.filter(v => v <= 레일깊이() + 1e-9);
@@ -4660,7 +4554,7 @@ const 레일맞춤 = (깊이, 고른값) => { const 고 = 레일값.filter(v => 
   return 고.includes(v) ? v : (고.length ? 고[고.length - 1] : 0); };
 const 쓸레일 = () => { const 고 = 고를레일(), v = Number(규칙.레일길이) || 0;
   return 고.includes(v) ? v : (고.length ? 고[고.length - 1] : 0); };   // 0 = 안 고름 · 안 들어가면 가장 긴 것
-/* 엣지설정 칸 — 그 부속의 상세옵션 안에 넷이 선다(10-06 사장님 말씀).
+/* 엣지설정 칸 — 그 부속의 상세옵션 안에 넷이 선다 (10-06).
    ⚠ **부속마다 따로**다 — 「생성된 부속 모두에 대해 각각 세팅이 가능해야」. 열쇠는 **본이름**이라
       품목을 바꿔도 같은 판을 가리킨다(결 방향과 같은 길 · §4.9874).
    ⚠ 고르개는 `.optnum` 줄이다 — 값을 고르는 칸은 23px · 그 줄은 25px 다(§0 · §4.98695).
@@ -4687,9 +4581,9 @@ const 레일칸 = () => {
     `</select></div>`;
 };
 function 부속그리기(){
-  // 밴드의 「상 · 중 · 하」 단추는 09-28 부터 **밴드의 상세옵션 안**에 있다 (사장님 말씀).
-  // 여러 개 켤 수 있고, 다시 누르면 꺼지고, 셋 다 끌 수도 있다 — 그래서 라디오가 아니라 체크다.
-  // 그리는 곳은 `줄옵션('밴드')`, 듣는 곳은 아래 document 위임이다.
+  // 밴드의 「상 · 중 · 하」 단추는 09-28 부터 **밴드의 상세옵션 안**에 있다 (사용자 요청). 여러 개 켤 수
+  // 있고, 다시 누르면 꺼지고, 셋 다 끌 수도 있다 라디오가 아니라 체크다. 그리는 곳은 `줄옵션('밴드')`,
+  // 듣는 곳은 아래 document 위임이다.
   $('#customList').innerHTML = 만든부속.map((c,i) =>
     /* 11-02 — 「도면생성」 의 「새 부속」 은 이름 옆에 `새 부속` 딱지를 단다. 바이글 손잡이가 길게 누른 자리의 글을
        그대로 베끼므로(`무엇()`) 짚으면 「이름 새 부속」 이 지시에 붙어 간다. `data-area` 는 관리자만 보는 칸(`짚은자`)에
@@ -4706,19 +4600,18 @@ function 부속그리기(){
   $('#customList').querySelectorAll('button[data-del]').forEach(el =>
     el.addEventListener('click', () => 부속지우기(만든부속[+el.dataset.del].이름)));
 }
-/* ───────── 부속 목록 · 지웠던 부속 되살리기 (사장님 말씀 09-17) ─────────
+/* ───────── 부속 목록 · 지웠던 부속 되살리기 (사용자 요청 09-17) ─────────
    「부속을 삭제하는 버튼을 모든 부속에 적용. 되살리려면 부속만들기 칸을 클릭하면
     지금까지 설정한 모든 부속이 드롭다운으로 나오고, 이미 도면에 반영된 부속은 목록에 안 보이게.」
    지우는 길이 둘이라 갈래마다 맞는 것을 쓴다 —
      만든 부속  : `만든부속` 에서 빼고 `지난부속` 에 적어 둔다(두께·단까지 기억한다)
      붙박이 부속 : 그 이름의 조각들을 `손질.지움` 에 넣는다(3D 차림표의 삭제와 같은 길이다) */
 /* ───────── 담긴 옛 자리 열쇠를 굳은 열쇠로 한 번만 옮겨 담는다 (09-22) ─────────
-   사장님 폰에는 이미 `상판@18,0,1782` 같은 **자리 열쇠**가 담겨 있다. 그냥 버리면
-   사장님이 지워 두신 것이 되살아나므로 **버리지 않고 옮긴다.**
-   지금 모델의 조각들과 자리로 맞춰 보고 그 조각의 굳은 열쇠(`상판@짝:0`)로 바꿔 적는다.
-   **못 맞추는 것만 버린다** — 그런 열쇠는 어차피 아무것도 안 가리키던 것이고,
-   그냥 두면 나중에 치수를 바꾸다 우연히 맞아 멀쩡한 부속이 사라진다.
-   `state` 는 저장하지 않으므로(§7.5) 열 때 모델은 늘 기본값이다 — 그때 먹던 열쇠가 그대로 옮겨진다. */
+   사용자 폰에는 이미 `상판@18,0,1782` 같은 **자리 열쇠**가 담겨 있다. 그냥 버리면 사용자가 지워 둔
+   것이 되살아나므로 **버리지 않고 옮긴다.** 지금 모델의 조각들과 자리로 맞춰 보고 그 조각의 굳은
+   열쇠(`상판@짝:0`)로 바꿔 적는다. **못 맞추는 것만 버린다** — 그런 열쇠는 어차피 아무것도 안 가리키던
+   것이고, 그냥 두면 나중에 치수를 바꾸다 우연히 맞아 멀쩡한 부속이 사라진다. `state` 는 저장하지
+   않으므로(§7.5) 열 때 모델은 늘 기본값이다 — 그때 먹던 열쇠가 그대로 옮겨진다. */
 function 열쇠옮기기(){
   const 옛 = k => /^[^@]*@-?\d/.test(k);
   const 있나 = 손질.숨김.some(옛) || 손질.지움.some(옛) || Object.keys(손질.복제).some(옛);
@@ -4750,22 +4643,18 @@ function 열쇠옮기기(){
 function 선단(이름){                       // 도면에 지금 서 있는 그 이름의 조각들
   return (모델 && 모델.parts) ? 모델.parts.filter(p => p.name === 이름) : [];
 }
-// 두께 설정 줄마다 붙은 × — 도면에 없는 것은 흐리게 둔다(사장님 말씀 09-17: 삭제는 두께 줄에).
-/* ───────── 상세옵션 — 부속명을 누르면 열린다 (09-28 사장님 말씀) ─────────
-   사장님 말씀: 「각 부속의 가로 세로 사이즈를 제시하고 해당 사이즈에 체크시 결방향이 적용되도록…
-   이 기능 자체를 각 부속명 클릭시 상세옵션설정이 나타나게 해서 조절… 기본값은 결 없음」.
-   그래서 09-22 에 두께 줄에 있던 「가로/세로」 알약을 **상세옵션 칸 안으로 옮겼다** — 기능은 그대로고 자리만 바뀐다.
-   담는 곳도 그대로 `결설정 = {이름:'가로'|'세로'}` 다. **값이 없으면 결 없음** — 옛 설정이 그대로 열린다(§4.96).
-   치수는 부품표 줄에서 가져온다 — **가로 = 결 길이(L) · 세로 = 결 폭(W)** 로 부속 쪽 도면 정보칸과 같은 뜻이다.
-   도면에 안 선 부속(지운 것·0개)은 잴 치수가 없어 **–** 로 둔다. 그래도 체크는 된다.
-   듣는 곳은 document 하나라 줄이 새로 그려져도 다시 걸 일이 없다. */
+// 두께 설정 줄마다 붙은 × — 도면에 없는 것은 흐리게 둔다(사용자 요청 09-17: 삭제는 두께 줄에).
+/* ───────── 상세옵션 — 부속명을 누르면 열린다 (09-28) ─────────
+   09-22 에 두께 줄에 있던 「가로/세로」 알약을 **상세옵션 칸 안으로 옮겼다** — 기능은 그대로고 자리만
+   바뀐다. 담는 곳도 그대로 `결설정 = {이름:'가로'|'세로'}` 다. **값이 없으면 결 없음** — 옛 설정이
+   그대로 열린다(§4.96). 치수는 부품표 줄에서 가져온다 — **가로 = 결 길이(L) · 세로 = 결 폭(W)** 로
+   부속 쪽 도면 정보칸과 같은 뜻이다. 도면에 안 선 부속(지운 것·0개)은 잴 치수가 없어 **–** 로 둔다.
+   그래도 체크는 된다. 듣는 곳은 document 하나라 줄이 새로 그려져도 다시 걸 일이 없다. */
 const 열린옵션 = new Set();                       // 지금 펴져 있는 부속 이름 (다시 그려도 그대로 편다)
-/* 10-01 사장님 말씀: 「부속옵션 설정부에 저장/닫기 버튼을 만들어 주세요. 이로서 수치입력후 저장 버튼을
-   누르지 않으면 적용되지 않으며 이전의 세팅을 유지 합니다」.
-   그래서 상세옵션 안의 **수치 칸**은 친 자리에서 바로 안 먹고 여기 담아 두었다가 「저장」 에서 한꺼번에 먹는다.
-   **수치만이다** — 단추·체크(상판 결합·선반 단수·덮기/끼우기·결)는 예전처럼 바로 먹는다.
-   **관계제어판(`#rTable`)도 예전 그대로**다 — 사장님이 짚으신 곳이 아니다.
-   칸이 다시 그려져도 친 값이 안 날아가게 **열쇠별로** 담는다. */
+/* 상세옵션 안의 **수치 칸**은 친 자리에서 바로 안 먹고 여기 담아 두었다가 「저장」 에서 한꺼번에
+   먹는다. **수치만이다** — 단추·체크(상판 결합·선반 단수·덮기/끼우기·결)는 예전처럼 바로 먹는다.
+   **관계제어판(`#rTable`)도 예전 그대로**다 — 사용자가 지정한 곳이 아니다. 칸이 다시 그려져도 친 값이
+   안 날아가게 **열쇠별로** 담는다. */
 const 담을값 = new Map();      // 규칙 열쇠 → 아직 저장 안 한 수치
 const 담을상태 = new Map();    // state 열쇠 → 〃 (전면밴드 같은 숫자 칸)
 // 만든 부속 제 칸(밴드 높이 같은 것) → 〃. 열쇠는 `부속이름|칸이름` 이다.
@@ -4777,11 +4666,10 @@ function 옵션치수(이름){
   const r = 모델 ? bomRows(모델).find(x => x.name === 부속이름(이름)) : null;
   return r ? { 가로:fmt(r.L), 세로:fmt(r.W) } : { 가로:'–', 세로:'–' };
 }
-/* 줄에 붙어 있던 옵션은 그 부속의 상세옵션 안으로 들어간다 (사장님 말씀 09-28):
-   「이런옵션 각 부속의 옵션 안으로 들어가 안보이게 해줘」 — 뒷판의 덮기/끼우기, 밴드의 상·중·하다.
-   칸은 접힐 때 innerHTML 을 비우므로 **markup 으로 다시 그리고 듣는 곳은 document 위임**이다.
-   글은 한 자도 더하지 않았다 — 단추 이름이 곧 제 이름이다. */
-// 0.5mm 유격 칸 하나 (09-28 사장님 말씀). 이름표와 숫자만 — 설명은 안 붙인다.
+/* 줄에 붙어 있던 옵션은 그 부속의 상세옵션 안으로 들어간다 (사용자 요청 09-28): — 뒷판의 덮기/끼우기,
+   밴드의 상·중·하다. 칸은 접힐 때 innerHTML 을 비우므로 **markup 으로 다시 그리고 듣는 곳은 document
+   위임**이다. 글은 한 자도 더하지 않았다 — 단추 이름이 곧 제 이름이다. */
+// 0.5mm 유격 칸 하나 (09-28). 이름표와 숫자만 — 설명은 안 붙인다.
 const 유격칸 = (이름표, 열쇠, 최대 = 50) =>
   `<div class="optnum"><label for="r_${열쇠}">${이름표}</label><div class="num">` +
   `<input id="r_${열쇠}" data-rule="${열쇠}" type="number" min="0" max="${최대}" step="0.5"` +
@@ -4792,39 +4680,34 @@ function 줄옵션(이름){
       [['inset','측판 사이'],['overlay','측판 위']].map(([v,글]) =>
         `<label><input type="radio" name="topStyle" value="${v}"${state.topStyle===v?' checked':''}>${글}</label>`).join('') +
       `</div>`
-      /* 10-01 사장님 말씀: 「상판유격은 상판옵션에서 조정되도록해줘」.
-         09-30 에 측판 판으로 옮겼던 것을(§4.9899) 사장님 글자대로 **상판 판으로 되돌린 것이다.**
-         담는 열쇠는 `측판들임` 그대로다 — 자리만 바뀐다. 셈은 한 줄도 안 건드렸다.
-         「측판 아래」 와 같은 x 자리를 다퉈 큰 쪽만 먹으므로(§4.988) 둘 다 뜰 때 한 마디를 붙인다. */
+      /* 09-30 에 측판 판으로 옮겼던 것을(§4.9899) 사용자 글자대로 **상판 판으로 되돌린 것이다.** 담는 열쇠는
+         `측판들임` 그대로다 — 자리만 바뀐다. 셈은 한 줄도 안 건드렸다. 「측판 아래」 와 같은 x 자리를
+         다퉈 큰 쪽만 먹으므로(§4.988) 둘 다 뜰 때 한 마디를 붙인다. */
       + (state.topStyle === 'overlay'
           ? 유격칸('상판유격', '측판들임')
             + (state.botStyle === 'under' ? '<div class="opthead"><small>「측판 들임 (하판)」 과 큰 쪽만 들어갑니다</small></div>' : '')
           : 유격칸('상부유격', '상판내림'));
-      // 「측판 들임」 은 측판 상세옵션으로 옮겼다 (09-30 사장님 말씀). 두 군데 두지 않는다.
+      // 「측판 들임」 은 측판 상세옵션으로 옮겼다 (09-30). 두 군데 두지 않는다.
   if (이름 === '하판')                       // 상판과 같은 꼴이다 — 위아래만 뒤집었다
     return `<div class="opthead">하판 결합</div><div class="seg mini" role="group" aria-label="하판 결합">` +
       [['inset','측판 사이'],['under','측판 아래']].map(([v,글]) =>
         `<label><input type="radio" name="botStyle" value="${v}"${state.botStyle===v?' checked':''}>${글}</label>`).join('') +
       `</div>` +
-      /* 10-02 사장님 말씀 — 「하판올림 옵션은 전면밴드 사이즈높이 설정과 겹치므로 삭제해 주세요」.
-         그래서 「하판 올림」 칸을 걷어냈다. 남은 「하판유격」 은 **깊이** 칸이다(앞뒤 · §4.9884). */
+      /* 「하판 올림」 칸을 걷어냈다. 남은 「하판유격」 은 **깊이** 칸이다(앞뒤 · §4.9884). */
       (state.botStyle === 'under' ? '' : 유격칸('하판유격', '하판유격'));
-  /* 측판 상세옵션 — 사장님 말씀(09-30): 「상판이 측판위로 올라갈때는 측판들임 옵션이 나타나야 합니다」.
-     「측판 들임」 은 **측판이 얼마나 들어가는가**라 측판 판에 있어야 맞다. 상판·하판 판에서 옮겨 왔다.
-     **두 군데 두지 마라** — 같은 값이 두 줄로 보이면 어느 것을 고쳤는지 헷갈린다(§0).
-     좌우 자리를 다투는 칸은 둘이다. 상판이 측판을 덮을 때(`측판들임` = 화면 이름 「상판유격」) ·
-     하판이 측판을 받칠 때(`하판측판들임`). 한 마디(「큰 쪽만 들어갑니다」)는 **그 둘 바로 아래**다 —
-     10-01 에 더한 깊이 칸(`측판깊이들임`)은 좌우와 상관없어 한 마디 **뒤**에 둔다.
+  /* 측판 상세옵션 — (09-30). 「측판 들임」 은 **측판이 얼마나 들어가는가**라 측판 판에 있어야 맞다.
+     상판·하판 판에서 옮겨 왔다. **두 군데 두지 않는다** — 같은 값이 두 줄로 보이면 어느 것을 고쳤는지
+     헷갈린다(§0). 좌우 자리를 다투는 칸은 둘이다. 상판이 측판을 덮을 때(`측판들임` = 화면 이름
+     「상판유격」) · 하판이 측판을 받칠 때(`하판측판들임`). 한 마디(「큰 쪽만 들어갑니다」)는 **그 둘
+     바로 아래**다 — 10-01 에 더한 깊이 칸(`측판깊이들임`)은 좌우와 상관없어 한 마디 **뒤**에 둔다.
      이름을 갈라 적는다 — 서로 다른 칸인데 이름이 같으면 두 줄이 똑같아 보인다. */
   if (이름 === '측판'){
     const 위 = state.topStyle === 'overlay', 아래 = state.botStyle === 'under';
-    // 상판이 측판 위면 「측판 내밈」 은 안 보인다 — 셈에서도 0 이다(09-30 사장님 말씀).
-    // 둘은 같은 x 자리를 다퉈 `Math.max` 로 **큰 쪽만 먹는다**(buildModel). 둘 다 보일 때만 한 마디 붙인다 —
-    // 안 붙이면 작은 쪽을 고치고 「고쳤는데 안 바뀐다」 가 된다. 한 쪽만 보이면 아무 말도 안 붙인다.
-    /* 10-01 사장님 말씀: 「지금 측판 들임의 개념은 측판사이의 간격을 조정하는것이니 명칭을 달리해야겠다 —
-       이것의 명칭을 **상판유격** 으로 … 상판의 사이즈가 늘어나는것이 아니라 그냥 측판의 간격이 줄어드는것일뿐」.
-       **화면 이름만 바꿨다 — 담는 열쇠는 `측판들임` 그대로**라 사장님이 저장해 두신 값이 안 깨진다.
-       그 아래 새 칸 「측판 들임」 은 **깊이**를 줄인다(`측판깊이들임`). 둘은 서로 다른 것이다. */
+    // 상판이 측판 위면 「측판 내밈」 은 안 보인다 — 셈에서도 0 이다 (09-30). 둘은 같은 x 자리를 다퉈
+    // `Math.max` 로 **큰 쪽만 먹는다**(buildModel). 둘 다 보일 때만 한 마디 붙인다 — 안 붙이면 작은
+    // 쪽을 고치고 「고쳤는데 안 바뀐다」 가 된다. 한 쪽만 보이면 아무 말도 안 붙인다.
+    /* **화면 이름만 바꿨다 — 담는 열쇠는 `측판들임` 그대로**라 사용자가 저장해 둔 값이 안 깨진다. 그
+       아래 새 칸 「측판 들임」 은 **깊이**를 줄인다(`측판깊이들임`). 둘은 서로 다른 것이다. */
     // 10-01 — 「상판유격」 은 상판 판으로 갔다(§4.9887). 여기 남은 것은 측판 제 칸 둘과 하판 쪽 하나다.
     return (위 ? '' : 유격칸('측판유격', '측판내밈'))
       + (아래 ? 유격칸('측판 들임 (하판)', '하판측판들임') : '')
@@ -4835,9 +4718,9 @@ function 줄옵션(이름){
     const k = 이름 === '고정선반' ? 'shelves' : 'shelvesM';
     return `<div class="optwide"><label for="${k}"><b id="${k}Val" class="mono">${state[k]}</b>단</label>` +
       `<input id="${k}" data-key="${k}" type="range" min="0" max="8" step="1" value="${state[k]}"></div>` +
-      /* 10-03 사장님 말씀 — 서랍장 가로대는 **깊이 칸**이고 「선반유격」 은 안 뜬다.
-         위 한도는 **800** 이다 — 깊이(`#D`) 칸의 한도와 같아 이 프로그램이 만들 수 있는 가장 깊은 값이다.
-         **`선반깊이` 같은 것으로 묶지 마라** — 설정에 따라 줄어들어 담긴 값이 몰래 깎인다(§4.9870 의 그 덫). */
+      /* 10-03 — 서랍장 가로대는 **깊이 칸**이고 「선반유격」 은 안 뜬다. 위 한도는 **800** 이다 —
+         깊이(`#D`) 칸의 한도와 같아 이 프로그램이 만들 수 있는 가장 깊은 값이다. **`선반깊이` 같은
+         것으로 묶지 않는다** — 설정에 따라 줄어들어 담긴 값이 몰래 깎인다(§4.9870 의 그 덫). */
       (이름 === '고정선반' && 깊이입력인가('고정선반')
         ? 유격칸('깊이', '가로대깊이', 800)
         : 유격칸('선반유격', 이름 === '고정선반' ? '고정선반들임' : '이동선반들임'));
@@ -4850,10 +4733,10 @@ function 줄옵션(이름){
        `H − Ttop − Tbot` 이 **190** 이라 250 보다 작아져 **지금 메우는 그 구멍이 도로 생긴다**(재서 봤다). */
     return `<div class="optwide"><div class="num"><input id="plinth" data-key="plinth" type="number" ` +
       `min="0" max="250" step="1" value="${담을상태.has('plinth') ? 담을상태.get('plinth') : state.plinth}"><span>mm</span></div></div>` +
-      /* 10-02 사장님 말씀 — 「하판이 측판사이 인경우 전면밴드에 두가지 형태를 선택하게 해줘 하판아래/하판커버」.
-         **하판이 「측판 사이」 이고 전면밴드 높이가 0 이 아닐 때만** 보인다 — 「측판 아래」 에서는 밴드가 아예 없다.
-         꼴에 따라 아래 유격 칸이 **가리키는 열쇠가 바뀐다** — 도어의 「도어 위 유격」 과 같은 길이다(§4.9882).
-         하판아래는 `전면밴드유격`(앞뒤 · 옛 `걸레앞`) · 하판커버는 `밴드커버유격`(위아래)이다. */
+      /* **하판이 「측판 사이」 이고 전면밴드 높이가 0 이 아닐 때만** 보인다 — 「측판 아래」 에서는 밴드가
+         아예 없다. 꼴에 따라 아래 유격 칸이 **가리키는 열쇠가 바뀐다** — 도어의 「도어 위 유격」 과
+         같은 길이다(§4.9882). 하판아래는 `전면밴드유격`(앞뒤 · 옛 `걸레앞`) · 하판커버는
+         `밴드커버유격`(위아래)이다. */
       (꼴보임 ? `<div class="opthead">전면밴드 꼴</div><div class="seg mini" role="group" aria-label="전면밴드 꼴">` +
         밴드꼴값.map(v =>
           `<label><input type="radio" name="밴드꼴" value="${v}"${state.밴드꼴===v?' checked':''}>${v}</label>`).join('') +
@@ -4861,7 +4744,7 @@ function 줄옵션(이름){
       유격칸('전면밴드유격', 꼴커버 ? '밴드커버유격' : '전면밴드유격', 200);
   }
   if (이름 === '문짝'){
-    // 서랍장 마이다는 **8개까지 분할**이다 (10-02 사장님 말씀). 수납장 문짝은 0·1·2 그대로.
+    // 서랍장 마이다는 **8개까지 분할**이다 (10-02). 수납장 문짝은 0·1·2 그대로.
     const 끝 = 부속이름('문짝') === '마이다' ? 8 : 2;
     const 모드 = 모드값[품목키()] || 모드값.수납장;
     return `<div class="seg mini" role="group" aria-label="${esc(부속이름('문짝'))}">` +
@@ -4872,54 +4755,49 @@ function 줄옵션(이름){
       [['out',모드.out],['in',모드.in]].map(([v,글]) =>
         `<label><input type="radio" name="doorMode" value="${v}"${state.doorMode===v?' checked':''}>${글}</label>`).join('') +
       `</div>`
-      /* 10-02 사장님 말씀: 「도어옵션에 도어의 **상 하부 유격높이**를 조정하는 옵션을 만들어 주세요.
-         옵션부의 기본 세팅값은 현재 **인도어/아웃도어에 따른 기본값**이 세팅되어 있어야 합니다」.
-         그래서 **지금 쓰는 그 열쇠**를 그대로 보인다 — 모드에 따라 칸이 가리키는 열쇠가 바뀐다.
-         아웃도어 아래는 전면밴드가 있으면 `아웃아래걸레`(5), 없으면 `아웃아래없음`(2) 이다(buildModel 과 같은 갈래).
+      /* **지금 쓰는 그 열쇠**를 그대로 보인다 — 모드에 따라 칸이 가리키는 열쇠가 바뀐다. 아웃도어 아래는
+         전면밴드가 있으면 `아웃아래걸레`(5), 없으면 `아웃아래없음`(2) 이다(buildModel 과 같은 갈래).
          관계제어판의 같은 줄 셋은 뺐다 — 같은 값을 두 군데 두지 않는다(§0 · §4.9884 와 같은 길). */
-      /* 10-02 사장님 말씀 — 「**서랍장 - 마이다 - 도어위유격 명칭을 상부유격, 도어아래유격 명칭을 하부유격**」.
-         **화면 이름만이다** — 담는 열쇠(`인위`·`아웃위`·`인아래`·`아웃아래걸레`·`아웃아래없음`)도 셈도 그대로다.
-         수납장 도어는 「도어 위 유격」·「도어 아래 유격」 그대로다. 끝(8분할)을 가르는 그 자와 같은 자를 쓴다. */
+      /* **화면 이름만이다** — 담는 열쇠(`인위`·`아웃위`·`인아래`·`아웃아래걸레`·`아웃아래없음`)도 셈도
+         그대로다. 수납장 도어는 「도어 위 유격」·「도어 아래 유격」 그대로다. 끝(8분할)을 가르는 그
+         자와 같은 자를 쓴다. */
       + 유격칸(끝 === 8 ? '상부유격' : '도어 위 유격', state.doorMode === 'in' ? '인위' : '아웃위')
       + 유격칸(끝 === 8 ? '하부유격' : '도어 아래 유격', state.doorMode === 'in' ? '인아래'
           : ((state.botStyle !== 'under' && state.plinth > 0) ? '아웃아래걸레' : '아웃아래없음'))
-      /* 10-06 사장님 말씀 — 「마이다 옵션에 측판과의 유격을 결정하는 **측판유격** 옵션을 추가해 주세요 —
-         측판 유격은 **측판보다 안쪽으로만** 들어갈 수 있으며 **0.5mm 단위**」.
-         **마이다일 때만 뜬다**(수납장 문짝에는 없다). 이름이 측판 판의 「측판유격」(`측판내밈`)과 같지만
-         **전혀 다른 값이고 다른 판**이다 — 사장님이 글자 그대로 그렇게 부르셨다(§4.9869 의 「상부유격」 과 같은 자리). */
+      /* **마이다일 때만 뜬다**(수납장 문짝에는 없다). 이름이 측판 판의 「측판유격」(`측판내밈`)과 같지만
+         **전혀 다른 값이고 다른 판**이다 — 사용자가 글자 그대로 그렇게 부른다(§4.9869 의
+         「상부유격」 과 같은 자리). */
       + (끝 === 8 ? 유격칸('측판유격', '마이다측판유격', 200) : '');
   }
-  /* 10-05 사장님 말씀 — 「서랍재의 바닥판은 … 뒷판과 같은 원리로 **끼우기/덮기**형태로 … 두께 조절이
-     가능하고 … 가공의 시작점을 서랍재의 바닥으로 부터 **20mm** 지점에서 홈가공이 시작되는 것을
-     기본세팅으로 하여 **조절이 가능**해야 합니다」. 뒷판 판과 같은 꼴이다 — 끼우기일 때만 홈 칸이 뜬다. */
+  /* 뒷판 판과 같은 꼴이다 — 끼우기일 때만 홈 칸이 뜬다. */
   if (이름 === '서랍바닥')
     return `<div class="seg mini" role="group" aria-label="서랍바닥 조립">` +
       [['cover','덮기'],['insert','끼우기']].map(([v,글]) =>
         `<label><input type="radio" name="서랍바닥꼴" value="${v}"${state.서랍바닥꼴===v?' checked':''}>${글}</label>`).join('') +
       `</div>` + (state.서랍바닥꼴 === 'insert' ? 유격칸('홈시작', '서랍홈시작', 200) : '');
-  /* 10-05 사장님 말씀 — 「조립된 서랍 자체의 구조 관계는 **서랍설정** 이라는 메뉴를 부속추가 아래에 두어」.
-     네 값이다 — 마이다 하부에서 올라간 틈 · 상부 틈 · 측판에서 좌우로 띄우는 볼레일 자리 · 깊이에서 빼는 값. */
+  /* 네 값이다 — 마이다 하부에서 올라간 틈 · 상부 틈 · 측판에서 좌우로 띄우는 볼레일 자리 · 깊이에서 빼는
+     값. */
   if (이름 === '서랍설정')
     return 유격칸('상부유격', '서랍위유격', 200) + 유격칸('하부유격', '서랍아래유격', 200)
       + 유격칸('레일유격', '서랍레일', 200) + 레일칸() + 유격칸('깊이유격', '서랍깊이줄임', 200);
   if (이름 === '뒷판')
-    // 10-01 사장님 말씀: 「우라홈은 뒷판 끼우기 옵션 적용시 뒷판의 옵션조정에 나타나게 해줘」.
-    // 줄 밑에 홀로 서 있던 칸(`#backInWrap`)을 여기로 들였다 — 부속마다 있는 옵션은 그 부속 판 안이다(§4.94).
+    // 줄 밑에 홀로 서 있던 칸(`#backInWrap`)을 여기로 들였다 — 부속마다 있는 옵션은 그 부속 판
+    // 안이다(§4.94).
     return `<div class="seg mini" role="group" aria-label="뒷판 조립">` +
       [['cover','덮기'],['insert','끼우기']].map(([v,글]) =>
         `<label><input type="radio" name="backMode" value="${v}"${state.backMode===v?' checked':''}>${글}</label>`).join('') +
       `</div>` + (state.backMode === 'insert' ? 유격칸('우라홈', '우라홈', 40) : '');
-  // 10-02 사장님 말씀 — 보호대를 측판 끝에서 안으로 물리는 칸. 만든 부속이지만 자리가 정해진 부속이라
-  // 다른 부속과 같은 꼴로 제 판 안에 둔다(§4.94). 담는 곳은 `규칙` 이라 「저장」 을 눌러야 먹는다(§4.9893).
+  // 10-02 — 보호대를 측판 끝에서 안으로 물리는 칸. 만든 부속이지만 자리가 정해진 부속이라 다른 부속과
+  // 같은 꼴로 제 판 안에 둔다(§4.94). 담는 곳은 `규칙` 이라 「저장」 을 눌러야 먹는다(§4.9893).
   if (이름 === '보호대')
     return 만든부속.some(c => c.이름 === '보호대') ? 유격칸('보호대유격', '보호대유격', 200) : '';
   if (이름 === '밴드'){
     const i = 만든부속.findIndex(c => c.이름 === '밴드');
     if (i < 0) return '';
     const c = 만든부속[i], 중됨 = state.backMode === 'insert';
-    /* 10-02 사장님 말씀 — 「밴드의 높이 사이즈를 0.5단위로 변경할 수 있는 옵션부 … 현재 설정된 사이즈가 기본 세팅값」.
-       담는 곳은 **그 부속 칸**(`c.높이`)이다 — 두께(`c.T`)·단(`c.단`)이 이미 거기 있다. `규칙` 이 아니다.
-       비어 있으면 예전처럼 `bz + Tbot` 을 따라간다. **비우고 저장하면 다시 따라간다** — 되돌아갈 길이다. */
+    /* 담는 곳은 **그 부속 칸**(`c.높이`)이다 — 두께(`c.T`)·단(`c.단`)이 이미 거기 있다. `규칙` 이 아니다.
+       비어 있으면 예전처럼 `bz + Tbot` 을 따라간다. **비우고 저장하면 다시 따라간다** — 되돌아갈
+       길이다. */
     const 담긴 = 담을부속.has('밴드|높이') ? 담을부속.get('밴드|높이')
       : (Number.isFinite(Number(c.높이)) && Number(c.높이) > 0 ? c.높이 : '');
     const 지금높이 = 모델 ? fmt(모델.밴드높) : '';
@@ -4933,10 +4811,10 @@ function 줄옵션(이름){
   }
   return '';
 }
-/* 결은 「결 있음」 을 먼저 켜야 가로·세로가 나온다 (09-28 사장님 말씀):
-   「결있음 선택시 … 해당 사이즈를 선택할 수 있게 … 결있음에 체크를 안하면 이런세팅 구성조차 안나타나게」.
-   담기는 값은 그대로 `결설정 = {이름:'가로'|'세로'}` 다 — 방향을 고르기 전까지는 담을 것이 없으므로
-   「켜 두기만 한 것」 은 `결켬`(Set)이 기억한다. 새로 열면 담긴 값이 있는 것만 켜져 있다. */
+/* 결은 「결 있음」 을 먼저 켜야 가로·세로가 나온다 (09-28): 「결있음 선택시 … 해당 사이즈를 선택할 수
+   있게 … 결있음에 체크를 안하면 이런세팅 구성조차 안나타나게」. 담기는 값은 그대로 `결설정 =
+   {이름:'가로'|'세로'}` 다 — 방향을 고르기 전까지는 담을 것이 없으므로 「켜 두기만 한 것」 은
+   `결켬`(Set)이 기억한다. 새로 열면 담긴 값이 있는 것만 켜져 있다. */
 const 결켬 = new Set();
 const 결있음 = 이름 => !!결표기(이름) || 결켬.has(이름);
 const 저장닫기 = 이름 =>
@@ -4978,8 +4856,8 @@ const 판닫기 = 이름 => {                                   // 안 저장한
     if (i.dataset.edge !== undefined) 담을엣지.delete(i.dataset.edge);
     if (i.dataset.cpart !== undefined) 담을부속.delete(i.dataset.cpart + '|' + i.dataset.cfield); });
   열린옵션.delete(이름); 결단추갱신(); };
-/* 10-01 사장님 말씀 — 「저장」 을 눌러야 수치가 먹는다. 「닫기」 는 친 것을 버리고 이전 세팅을 그대로 둔다.
-   부속명을 다시 눌러 접는 것도 닫기와 같다. */
+/* 을 눌러야 수치가 먹는다. 「닫기」 는 친 것을 버리고 이전 세팅을 그대로 둔다. 부속명을 다시 눌러 접는
+   것도 닫기와 같다. */
 document.addEventListener('click', e => {
   const t = e.target.closest ? e.target : null;
   if (!t) return;
@@ -5025,14 +4903,14 @@ document.addEventListener('change', e => {
   if (el.checked) 결설정[이름] = el.value; else delete 결설정[이름];
   결단추갱신(); 담기(); update();
 });
-/* ───────── 비활성 부속 — 지운 것만 목록 아래로 모은다 (09-22 사장님 말씀) ─────────
+/* ───────── 비활성 부속 — 지운 것만 목록 아래로 모은다 (09-22) ─────────
    「이미삭제된 부속은 비활성 부속으로 목록아래에 따로 만들어 주세요」
    **설정 때문에 없는 것은 안 내린다** — 도어 0짝 · 이동선반 0단 · 전면밴드 0 은 지운 것이 아니다.
-   내리면 도어 짝수를 0 으로 두는 순간 도어 두께 칸이 저 아래로 튀어 못 찾으신다.
+   내리면 도어 짝수를 0 으로 두는 순간 도어 두께 칸이 저 아래로 튀어 못 찾는다.
    무엇이 「지운 것」 인지는 `되살릴것()` 이 이미 정확히 센다(손질.지움 + 지난부속). **그걸 그대로 쓴다.**
    줄은 **옮기기만 한다** — 다시 그리지 않으므로 두께·×·결 단추·덮기/끼우기가 그대로 먹는다.
    되살리는 길은 예전 그대로 「부속 만들기」 칸의 드롭다운이다(§4.89). 여기에 단추를 붙이지 마라. */
-/* ───────── 지운 부속은 목록에서 아예 없앤다 (10-01 사장님 말씀) ─────────
+/* ───────── 지운 부속은 목록에서 아예 없앤다 (10-01) ─────────
    「삭제된 부속은 목록에서 없애줘 비활성 부속이라고 해도 어차피 부속추가로 다시 살릴 수 있는거잖아」
    **09-22 의 「비활성 부속」 칸(§4.898)을 걷어낸 것이다.** 되살리는 길은 예전 그대로 「부속추가」 다(§4.89).
    ⚠ **설정 때문에 없는 것은 안 없앤다** — 도어 0짝 · 이동선반 0단 · 전면밴드 0 은 지운 것이 아니다.
@@ -5041,10 +4919,9 @@ document.addEventListener('change', e => {
    되살리면 제자리에 그대로 돌아온다.
    ⚠ `hidden` 으로는 안 된다 — `.field.gr{display:grid}` 가 `[hidden]` 을 이긴다(§7.5 의 그 탈).
    그래서 **인라인 `style.display`** 다. */
-/* 줄의 **이름표**와 **두께(사이즈) 칸**을 그 품목에 맞춘다 (10-02 사장님 말씀:
-   「서랍장 품목의 고정선반의 명칭은 **가로대** 입니다 — 이 가로대의 **사이즈는 0.5mm단위로 임의 입력**할 수 있습니다」).
-   §4.9895 에 적어 둔 대로 사장님이 「사이즈 입력칸」 이라 부르시는 것은 **줄의 두께 고르개**다.
-   그래서 그 고르개를 숫자 칸으로 갈아 끼운다. **담는 열쇠(`Tshelf`)·`data-*` 는 한 글자도 안 건드린다.**
+/* 줄의 **이름표**와 **두께(사이즈) 칸**을 그 품목에 맞춘다 (10-02). §4.9895 에 적어 둔 대로 사용자가
+   「사이즈 입력칸」 이라 부르는 것은 **줄의 두께 고르개**다. 그래서 그 고르개를 숫자 칸으로 갈아
+   끼운다. **담는 열쇠(`Tshelf`)·`data-*` 는 한 글자도 안 건드린다.**
    ⚠ 손이 얹힌 칸은 갈지 않는다 — 치는 중에 노드를 갈면 치던 것을 놓친다(§4.94 와 같은 자물쇠). */
 /* 외경 띠(폭·깊이·높이)의 보이는 값을 `state` 에 맞춘다 — **품목을 바꿀 때만** 부른다.
    `update()` 에서 부르면 치는 중에 값이 되돌아간다(§4.94 의 그 자물쇠와 같은 까닭).
@@ -5052,8 +4929,8 @@ document.addEventListener('change', e => {
 function 상태칸맞추기(){
   document.querySelectorAll('.dims [data-key]').forEach(el => { el.value = String(state[el.dataset.key]); });
 }
-/* 품목 고르개 — 목록을 `품목값` 에서 만들고 지금 품목을 가리킨다 (10-03 사장님 말씀).
-   **품목이 늘 때 고쳐야 하는 자리가 `품목값` 하나여야 한다** — 여기서 option 을 짓는 까닭이다. */
+/* 품목 고르개 — 목록을 `품목값` 에서 만들고 지금 품목을 가리킨다 (10-03). **품목이 늘 때 고쳐야 하는
+   자리가 `품목값` 하나여야 한다** — 여기서 option 을 짓는 까닭이다. */
 /* 보링 고르개 — 단추를 `보링값` 에서 짓고 지금 품목의 `state.보링` 을 가리킨다(§4.98270).
    「없음」 을 앞에 둔다 — 고르기 전에는 체결방식이 없다. `update()` 마다 부르므로 되돌리기·품목 바꾸기도 따라온다. */
 function 보링고르개맞추기(){
@@ -5104,11 +4981,10 @@ function 이름칸갱신(){
 }
 function 비활성갱신(){
   const 죽은 = new Set(되살릴것().map(x => x.이름));
-  // 그 품목에 발생하지 않는 부속은 줄째 안 보인다 — 지움·숨김 손질과 **섞지 않는다**
-  // (사장님이 수납장에서 지워 두신 것이 서랍장에 묻으면 안 된다).
+  // 그 품목에 발생하지 않는 부속은 줄째 안 보인다 — 지움·숨김 손질과 **섞지 않는다** (사용자가
+  // 수납장에서 지워 둔 것이 서랍장에 묻으면 안 된다).
   document.querySelectorAll('.params .field[data-home]').forEach(줄 => {
-    /* 12-04 사장님 말씀 「부속매칭에서 매칭된 부속명은 보드선택의 부속으로 계속 유지」 — 제품에 없어도(지워졌어도)
-       줄은 남기고 흐리게만 한다. 도면에는 세우지 않는다. */
+    /* 제품에 없어도(지워졌어도) 줄은 남기고 흐리게만 한다. 도면에는 세우지 않는다. */
     const 본 = 줄.dataset.part, m = 부속짝[state.품목] || {}, 없다 = 죽은.has(부속이름(본));
     const 매칭 = !!(m[본] || m[본 + ' R'] || m[본 + ' L']);
     줄.style.display = (품목밖(본) || (없다 && !매칭)) ? 'none' : '';
@@ -5118,9 +4994,8 @@ function 비활성갱신(){
   const 서랍칸보임 = $('#drawerSetBox');
   if (서랍칸보임) 서랍칸보임.style.display = 품목밖('서랍재W') ? 'none' : '';
 }
-/* 12-04 사장님 말씀 「일단 보드선택에 제품으로부터 온 부속이 모두 나타나야」 — 도면생성 품목(`규격적용`)에서
-   붙박이 한 줄에 제품 부속이 여럿 걸리면(측판L·측판R …) 부속마다 한 줄씩 보인다. 첫 줄 = 붙박이 줄, 나머지 = 따름 줄
-   (두께·상세옵션은 같은 붙박이 것). */
+/* 도면생성 품목(`규격적용`)에서 붙박이 한 줄에 제품 부속이 여럿 걸리면(측판L·측판R …) 부속마다 한 줄씩
+   보인다. 첫 줄 = 붙박이 줄, 나머지 = 따름 줄 (두께·상세옵션은 같은 붙박이 것). */
 function 제품줄갱신(){
   document.querySelectorAll('.params .field.따름').forEach(e => e.remove());
   const 새 = 새품목들.find(y => y.이름 === state.품목);
@@ -5178,14 +5053,13 @@ function 되살릴것(){                              // 도면에 없는 것만
   손질.지움.forEach(k => { const n = k.split('@')[0]; if (!지운이름.includes(n)) 지운이름.push(n); });
   지운이름.forEach(n => { if (!선것.has(n) && !목록.some(x => x.이름 === n))
     목록.push({ 이름:n, 갈래:'붙박이', 쪽지:'지운 것 되돌리기' }); });
-  /* 10-03 사장님 말씀: 「**문짝과 고정선반은 서랍장 품목에서 추가될 수 있는 부속이 아니니 삭제해줘**」
-     서랍장 칸은 수납장 한 벌을 **한 번 베껴** 시작한다(§4.9876). 그래서 수납장에서 지워 두신
-     `문짝@짝:0`·`고정선반@짝:0` 이 서랍장 `손질.지움` 에 그대로 들어온다. 서랍장에서 그 이름은
-     아무것도 안 가리키는데(거기선 마이다·가로대다) **목록에는 「문짝」·「고정선반」 으로 떴다.**
-     **그 품목의 이름이 아닌 것은 목록에서 뺀다 — 담긴 열쇠는 한 글자도 안 건드린다.**
-     자는 하나다: 그 품목에서 `본이름` 으로 돌렸다가 다시 `부속이름` 으로 폈을 때 제 이름으로 돌아오는가.
-       수납장 「문짝」 → 문짝 → 문짝 ✔ · 서랍장 「마이다」 → 문짝 → 마이다 ✔ ·
-       **서랍장 「문짝」 → 문짝 → 마이다 ✘** (그래서 빠진다) · 만든 부속 「밴드」 → 밴드 → 밴드 ✔
+  /* 서랍장 칸은 수납장 한 벌을 **한 번 베껴** 시작한다(§4.9876). 그래서 수납장에서 지워 둔
+     `문짝@짝:0`·`고정선반@짝:0` 이 서랍장 `손질.지움` 에 그대로 들어온다. 서랍장에서 그 이름은 아무것도
+     안 가리키는데(거기선 마이다·가로대다) **목록에는 「문짝」·「고정선반」 으로 떴다.** **그 품목의
+     이름이 아닌 것은 목록에서 뺀다 — 담긴 열쇠는 한 글자도 안 건드린다.** 자는 하나다: 그 품목에서
+     `본이름` 으로 돌렸다가 다시 `부속이름` 으로 폈을 때 제 이름으로 돌아오는가. 수납장 「문짝」 → 문짝
+     → 문짝 ✔ · 서랍장 「마이다」 → 문짝 → 마이다 ✔ · **서랍장 「문짝」 → 문짝 → 마이다 ✘**
+     (그래서 빠진다) · 만든 부속 「밴드」 → 밴드 → 밴드 ✔
      ⚠ `품목없는부속` 에 넣는 길로 가지 마라 — 그것은 `buildModel` 도 보는 자라 **서랍이 통째로 사라진다.** */
   const 품목이름인가 = n => 부속이름(본이름(n)) === n;
   return 목록.filter(x => !품목밖(x.이름) && 품목이름인가(x.이름));
@@ -5202,11 +5076,9 @@ function 되살리기(것){
   $('#newPart').value = ''; 고르개접기();
   toast(`${것.이름} 되살렸습니다`);
 }
-/* 칸 안의 드롭다운 — 사장님 말씀(09-17): 「지금까지 만든 부속이름을 칸 안에 드롭다운 목록으로,
-   딸림말 없이 이름만, 이미 도면에 있으면 목록에 안 나타나게.」
-   브라우저가 그리는 목록(`datalist`)은 **줄 높이를 내가 못 정한다** — 집 규칙이 44px 이라 직접 그린다.
-   칸 바로 아래에 이어 붙고, 적는 대로 걸러진다. **고르면 칸에 이름만 들어가고, 되살리는 것은 「추가」 다**
-   (09-22 사장님 말씀). 새 이름을 적는 길은 그대로다. */
+/* 칸 안의 드롭다운 — (09-17) 브라우저가 그리는 목록(`datalist`)은 **줄 높이를 내가 못 정한다** — 집
+   규칙이 44px 이라 직접 그린다. 칸 바로 아래에 이어 붙고, 적는 대로 걸러진다. **고르면 칸에 이름만
+   들어가고, 되살리는 것은 「추가」 다** (09-22). 새 이름을 적는 길은 그대로다. */
 function 이름목록갱신(){
   const 칸 = $('#partNames'); if (!칸 || 칸.hidden) return;
   고르개펼치기(true);
@@ -5217,10 +5089,8 @@ function 고르개펼치기(그대로){
   const 목록 = 되살릴것().filter(x => !친 || x.이름.includes(친));
   칸.innerHTML = 목록.map((x,i) => `<button type="button" data-back="${i}" role="option">${esc(x.이름)}</button>`).join('');
   칸.querySelectorAll('button[data-back]').forEach(el => {
-    el.addEventListener('mousedown', e => e.preventDefault());       // 칸에서 초점이 안 빠지게
-    // 고르면 **칸에 넣기만 한다.** 되살리는 것은 「추가」 다 —
-    // 사장님 말씀(09-22) 「드롭다운 선택 후 추가 버튼을 누르면 다시 활성화 부속으로 추가되어야 하는데
-    // 지금은 드롭 선택과 동시에 활성화 되어버림」. 09-17 에 「고르면 바로」 로 두었던 것을 되돌린 것이다.
+    el.addEventListener('mousedown', e => e.preventDefault());       // 칸에서 초점이 안 빠지게 고르면 **칸에 넣기만 한다.** 되살리는 것은 「추가」 다 — (09-22). 09-17 에
+    // 「고르면 바로」 로 두었던 것을 되돌린 것이다.
     el.addEventListener('click', () => {
       $('#newPart').value = 목록[+el.dataset.back].이름; $('#addWarn').textContent = ''; 고르개접기();
     });
@@ -5240,7 +5110,7 @@ document.addEventListener('pointerdown', e => {
 $('#btnAdd').addEventListener('click', () => {
   const 이름 = $('#newPart').value.trim(), 알림 = $('#addWarn');
   if (!이름){ 알림.textContent = '이름을 적어 주세요'; return; }
-  // 지운 부속 이름이면 여기서 되살린다 — 고르개에서 고르든 손으로 적든 같은 길이다(사장님 말씀 09-22).
+  // 지운 부속 이름이면 여기서 되살린다 — 고르개에서 고르든 손으로 적든 같은 길이다(사용자 요청 09-22).
   // 붙박이(상판·측판 …)도 이 길로 돌아온다. 아래 「이미 있는 이름」 막이보다 **먼저** 본다.
   const 되살릴 = 되살릴것().find(x => x.이름 === 이름);
   if (되살릴){ 알림.textContent = ''; 되살리기(되살릴); return; }
@@ -5290,7 +5160,7 @@ const 관계표 = [
   // 「전면밴드 ↔ 몸통 앞면」(옛 `걸레앞`) 줄은 10-01 에 뺐다 — 전면밴드 상세옵션의 「전면밴드유격」 하나로 모았다(§4.9884).
   { 갈래:'도어', 사이:'문짝 ↔ 몸통 (아웃도어)', 말:'몸통 앞에 덧댄다. 몸통 앞면에서 경첩유격만큼 띄우므로 유격 + 도어 두께만큼 앞으로 나온다. 도어 짝수를 0 으로 두면 아예 안 짠다.',
     값:(m,s) => s.doors ? `유격 ${fmt(규칙.아웃경첩)} + 두께 ${fmt(s.Tdoor)} = ${fmt(m.앞으로)} 나옴` : '안 짬', 어디:'도어 옵션' },
-  { 갈래:'도어', 사이:'문짝 뒷면 ↔ 몸통 앞면 (아웃도어)', 말:'경첩이 들어갈 틈이다. 도어가 몸통에 딱 붙지 않는다 (사장님 말씀 09-28).',
+  { 갈래:'도어', 사이:'문짝 뒷면 ↔ 몸통 앞면 (아웃도어)', 말:'경첩이 들어갈 틈이다. 도어가 몸통에 딱 붙지 않는다 (09-28).',
     규칙:'아웃경첩', 최소:0, 최대:20, 걸음:0.1 },
   { 갈래:'도어', 사이:'문짝 ↔ 측판 바깥 (아웃도어)', 말:'측판 바깥면에서 좌우로 똑같이 뗀다.', 규칙:'아웃좌우', 최소:0, 최대:50, 걸음:0.1 },
   { 갈래:'도어', 사이:'문짝 ↔ 측판 안 (인도어)', 말:'몸통 안에 앉는다. 경첩이 달리는 쪽을 뗀다.',
@@ -5372,7 +5242,7 @@ function 제어판그리기(){
     담기(); 제어판그리기(); update();
   }));
 }
-/* ───────── 2D · 3D 모드 — 한 번에 하나만 보인다 (09-22 사장님 말씀) ─────────
+/* ───────── 2D · 3D 모드 — 한 번에 하나만 보인다 (09-22) ─────────
    「제작도면 쪽은 2D보기 변환하면 현 3d 화면 사라지고 보이게 해줘 2d 3d 모드변환 으로 둘중 하나만 보기로 하자」
    가르는 것은 `.view3d` 와 `.draw` 둘뿐이다 — **부품표는 두 모드 다 그대로 보인다.**
    처음 열면 3D 다. 단추는 두 칸에 하나씩 있어 어느 모드에서나 눈앞에 있다.
@@ -5386,8 +5256,8 @@ function 모드띠맞추기(){
   const 칸 = 보기모드 === '2d' ? document.querySelector('.draw') : document.querySelector('.v3body');
   if (칸 && 띠.parentElement !== 칸) 칸.appendChild(띠);
   const 머리 = 보기모드 === '2d' ? document.querySelector('.draw .panelhead') : null;
-  /* 10-01 사장님 말씀 — 두 모드의 자리가 같아야 한다. 칸의 **보이는 속 윗끝에서 12** 다.
-     2D 는 머리줄이 그 위에 있으므로 머리줄 높이를 더한다(폰은 머리줄이 숨어 0 이라 12 그대로). */
+  /* 10-01 — 두 모드의 자리가 같아야 한다. 칸의 **보이는 속 윗끝에서 12** 다. 2D 는 머리줄이 그 위에
+     있으므로 머리줄 높이를 더한다(폰은 머리줄이 숨어 0 이라 12 그대로). */
   띠.style.top = 머리 ? (머리.offsetHeight + 12) + 'px' : '';
 }
 function 모드바꾸기(m){
@@ -5418,7 +5288,7 @@ $('#rName').addEventListener('input', () => { 규칙.이름 = $('#rName').value;
 $('#btnUndo').addEventListener('click', 되돌리기한단계);
 
 /* ───────── 머리띠 「모바일 보기」 (10-04 관리자) ─────────
-   사장님 말씀: 「프로그램 상단 헤더에 모바일 보기를 만들어 모바일 환경에서 화면이 어떻게 처리 되는지 확인해야겠어」
+   요청
    ⚠ 폰 갈래는 `@media screen and (max-width:1100px)` 라 **창 폭**을 본다. 칸을 375 로 좁히거나
      `transform` 으로 줄여서는 **안 걸린다.** 규칙을 베껴 두 벌로 만드는 길은 금지다(한쪽만 고치면 어긋난다).
      그래서 **같은 쪽을 375px 폭 틀(iframe) 안에 띄운다** — 틀 안에서는 창 폭이 진짜로 375 라
@@ -5441,7 +5311,7 @@ $('#btnUndo').addEventListener('click', 되돌리기한단계);
   addEventListener('keydown', e => { if (e.key === 'Escape' && 판.open){ e.preventDefault(); 닫기(); } });
 })();
 
-/* ───────── 상품검색 (12-03 사장님 말씀) ─────────
+/* ───────── 상품검색 (12-03) ─────────
    「영림원에 등록완료된 제품의 부속정보를 제품명별로 NRS 에 불러와 주세요」 · 「상품검색에 나타나게 해주면 되겠네요」
    「기존의 검색 품목논리는 적용하지 않습니다 영림원에 등록완료된 제품명만 보여주면 됩니다」 — 원장 엑셀·공용 고르개(발주처·ING단품명·카테고리)는 안 쓴다.
    목록 = 입력폼 `erp_items` status=완료 · 품목자산분류(asset)=제품 · ylwGone 아님.
@@ -5540,15 +5410,15 @@ function 제품부속(제품){
   });
   $('#srchX').addEventListener('click', () => 판.close());
 })();
-/* ───────── 단가관리 (11-09 사장님 말씀) ─────────
+/* ───────── 단가관리 (11-09) ─────────
    「메인헤더에 단가관리 메뉴를 만들어 현재까지 도면에 적용된 두께별 보드의 단가를 입력할 수 있게 해주세요」
-   ⚠ 두께 목록을 코드에 박지 않는다 — **품목마다 실제로 세운 모델의 부품표(`bomRows`)에서 재단 두께(T)를 모은다.**
-     지금 품목은 지금 `모델` 을, 다른 품목은 **그 품목 곳간을 잠깐 읽어 `buildModel` 로 세워** 모으고 바로 되돌린다.
-     곳간에 `규칙` 이 아직 없는 품목(한 번도 안 연 품목)은 건너뛴다 — 도면이 선 적이 없고,
-     `곳간읽기()` 가 그때 수납장 한 벌을 베껴 담아 버리기 때문이다(그 베끼기는 사장님이 그 품목을 고르실 때 돌아야 한다).
-     엣지 필름 두께는 `bomRows` 에 안 들어 있다 — 보드가 아니다.
-   담는 곳 — `cabinet-studio.단가` = { "18": 12000, … } 한 줄. **품목마다 안 가른다**(같은 보드는 같은 값).
-   단위는 아직 안 정해졌다 — 칸 이름은 「단가」 뿐이다. */
+   ⚠ 두께 목록을 코드에 박지 않는다 — **품목마다 실제로 세운 모델의 부품표(`bomRows`)에서 재단
+     두께(T)를 모은다.** 지금 품목은 지금 `모델` 을, 다른 품목은 **그 품목 곳간을 잠깐 읽어 `buildModel`
+     로 세워** 모으고 바로 되돌린다. 곳간에 `규칙` 이 아직 없는 품목(한 번도 안 연 품목)은 건너뛴다 —
+     도면이 선 적이 없고, `곳간읽기` 가 그때 수납장 한 벌을 베껴 담아 버리기 때문이다(그 베끼기는
+     사용자가 그 품목을 고를 때 돌아야 한다). 엣지 필름 두께는 `bomRows` 에 안 들어 있다 — 보드가
+     아니다. 담는 곳 — `cabinet-studio.단가` = { "18": 12000, … } 한 줄. **품목마다 안 가른다**(같은
+     보드는 같은 값). 단위는 아직 안 정해졌다 — 칸 이름은 「단가」 뿐이다. */
 const 단가칸 = 곳간 + '.단가';
 function 단가읽기(){ try { const o = JSON.parse(localStorage.getItem(단가칸) || 'null'); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; } }
 function 보드두께모으기(){
@@ -5588,7 +5458,7 @@ function 보드두께모으기(){
   $('#priceX').addEventListener('click', () => 판.close());
 })();
 
-/* ───────── 부속매칭 (11-27 사장님 말씀) ─────────
+/* ───────── 부속매칭 (11-27) ─────────
    「NRS 에 임시로 현재 적용된 부속이름 영림원과 매칭시킬 수 있는 메뉴 … 선택목록은 영림원 품목등록쪽에서 받아올 수 있어」
    목록 = 입력폼(앱 이름 'erp-input' 로그인을 같이 쓴다) `erp_items` 중 status=완료 · 품목자산분류(asset)=반제품 · ylwGone 아님 · 품목상태(state) 「폐기」 아님(12-04).
    이름 = 품명 마지막 「_」 뒤(발주역입력/부속명통일.js 와 같은 길 — 부속명은 품명의 꼬리다). 읽기만 한다 · 금액 칸은 안 꺼낸다.
@@ -5672,15 +5542,13 @@ function 영림원부속읽기(){
 })();
 function 생성단추(){ const b = $('#srchGen'); if (b) b.disabled = !(고른상품 && 고른상품.parts.length); }
 
-/* ───────── 도면생성 — 고른 상품으로 새 품목을 만든다 (11-02 사장님 말씀) ─────────
-   사장님 말씀: 「상품이 선택되면 해당 상품의 이름으로 새로운 품목이 생성되어 … 해당 제품의 원본데이터에 따른 제품의
-   도면이 생성되면됩니다 … 도면생성을 누르면 잘모르는 부분의 설문 … 어느 품목을 참고하여 새품목을 생성할건지 …
-   각부속을 참고할 품목의 어느부속으로 정의 내릴것인지를 각 부속카드에서 드롭다운으로 … 매칭될 부속명이 없을경우
-   … 새부속으로 만들어 지게」.
-   차례 — ① 참고 품목(지금 있는 품목 이름 고르개) ② 원장 부속마다 짝(참고 품목의 부속 · 「새 부속」 · 비움=안 씀)
-   ③ 「만들기」 — 참고 품목의 곳간 일곱을 **글 그대로** 새 품목 칸으로 베끼고(서랍장 첫 베끼기와 같은 길 · §4.9876),
-      그 품목으로 바꾼 뒤 원장 값으로 두께·외경·수량을 넣는다. 짝마다 무엇을 넣는지는 `원장넣기` 한 자리다.
-   짝은 참고 품목을 고르면 `자동짝` 이 채운다(12-04 사장님 말씀) — 고쳐 고를 수 있고, 「—」 로 비운 부속은 안 쓴다. */
+/* ───────── 도면생성 — 고른 상품으로 새 품목을 만든다 (11-02) ─────────
+   차례 — ① 참고 품목(지금 있는 품목 이름 고르개) ② 원장 부속마다 짝(참고 품목의 부속 · 「새 부속」 ·
+   비움=안 씀)
+   ③ 「만들기」 — 참고 품목의 곳간 일곱을 **글 그대로** 새 품목 칸으로 베끼고(서랍장 첫 베끼기와 같은
+      길 · §4.9876), 그 품목으로 바꾼 뒤 원장 값으로 두께·외경·수량을 넣는다. 짝마다 무엇을 넣는지는
+      `원장넣기` 한 자리다. 짝은 참고 품목을 고르면 `자동짝` 이 채운다 (12-04) — 고쳐 고를 수 있고,
+      「—」 로 비운 부속은 안 쓴다. */
 const 짝본 = ['측판','상판','하판','고정선반','이동선반','문짝','전면밴드','뒷판','서랍재W','서랍재D','서랍바닥'];
 const 짝두께 = { 측판:'Tside', 상판:'Ttop', 하판:'Tbot', 고정선반:'Tshelf', 이동선반:'Tshelf2', 문짝:'Tdoor',
                  전면밴드:'Tplinth', 뒷판:'TB', 서랍재W:'Tsw', 서랍재D:'Tsd', 서랍바닥:'Tsb' };
@@ -5694,8 +5562,8 @@ function 참고부속(참){
   (Array.isArray(만든) ? 만든 : []).forEach(c => { if (c && c.이름) 목록.push({ 값:'만든:' + c.이름, 글:c.이름 }); });
   return 목록;
 }
-/* 12-04 사장님 말씀 「부속매칭에 맞게 보드선택에 적용 · 매칭 안 된 부속은 해당 부속명으로」.
-   참고 품목의 `부속짝`(NRS → 영림원)을 거꾸로 읽고, 없으면 이름이 같은 부속(측판·도어는 뒤의 L·R 허용). 그 밖은 「새 부속」. */
+/* 참고 품목의 `부속짝`(NRS → 영림원)을 거꾸로 읽고, 없으면 이름이 같은 부속(측판·도어는 뒤의 L·R
+   허용). 그 밖은 「새 부속」. */
 function 자동짝(참, 부속명){
   const 이름 = String(부속명 || '').replace(/\s/g, '');
   if (!이름) return '새 부속';
